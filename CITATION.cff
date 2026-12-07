@@ -13,4 +13,13 @@ authors:
     affiliation: "Amazon Web Services, Seoul, Republic of Korea"
 license: MIT
 repository-code: "https://github.com/jihwanw/director-interlocks-restatement-risk"
+version: "3.0"
+date-released: 2026-12-07
 doi: 10.5281/zenodo.18872816
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24919102
+    description: "Version DOI of release v3.0 (Social Networks submission)"
+  - type: doi
+    value: 10.5281/zenodo.23584371
+    description: "Version DOI of release v2.0 (superseded accounting-journal version)"

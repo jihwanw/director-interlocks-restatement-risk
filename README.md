@@ -43,7 +43,7 @@ Every module added after the design was fixed was run against expected ranges wr
 ## Releases and archive
 - `v1.0` (2026-03-05): code of a superseded version of the paper, submitted to another journal under a different title; archived at Zenodo 10.5281/zenodo.18872817.
 - `v2.0-results` (2026-10-15): the code state that produced every result in the present manuscript.
-- `v3.0` (2026-12): the Social Networks submission — module N (sorting, co-timing, decomposition, contamination, observability, event time, inference, relative scale), the sentence-level claim checker, the pre-registration ledger generator and the regenerated figures; Zenodo version DOI: [to be inserted after the release].
+- `v3.0` (2026-12-07; tag v3.0 = commit 1e75dcb): the Social Networks submission — module N (sorting, co-timing, decomposition, contamination, observability, event time, inference, relative scale), the sentence-level claim checker, the pre-registration ledger generator and the regenerated figures; Zenodo version DOI: 10.5281/zenodo.24919102 (https://doi.org/10.5281/zenodo.24919102).
 - `v2.0` (2026-10-23): the archived submission release of the accounting-journal version — the code of `v2.0-results` plus the final manuscript generators (`make_tables_*.py`, `make_definitions.py`, `split_table_notes.py`, `make_figures_design_network.py`), the numeric audit and documentation; Zenodo version DOI: 10.5281/zenodo.23584371 (https://doi.org/10.5281/zenodo.23584371). Concept DOI (always resolves to the latest version): 10.5281/zenodo.18872816.
 
 ## Licence
