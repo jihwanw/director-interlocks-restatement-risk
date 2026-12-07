@@ -1,0 +1,19 @@
+{
+ "n_opinions": 234336,
+ "lag_days": {
+  "p10": 51.0,
+  "p25": 58.0,
+  "median": 70.0,
+  "p75": 89.0,
+  "p90": 109.0,
+  "mean": 81.6
+ },
+ "lag_weeks": {
+  "median": 10.0,
+  "p25": 8.3,
+  "p75": 12.7
+ },
+ "share_within_60_days": 0.386,
+ "share_within_90_days": 0.81,
+ "definition": "file_date minus fye_ic_op, opinions with ic_is_effective in {Y,N} and both dates, filed by 2025-12-31, lags of 0-730 days"
+}

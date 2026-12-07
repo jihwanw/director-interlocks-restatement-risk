@@ -1,12 +1,29 @@
 {
-  "title": "Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure",
+  "title": "Restatement Clustering in the Board Interlock Network Is in Place Before the Director Arrives",
   "upload_type": "software",
-  "description": "Replication code for the manuscript \"Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure\" (Kim and Woo, 2026). The repository builds the dated, directed board-interlock network from Audit Analytics board-member events, estimates every number reported in the manuscript, generates every table and figure from the results JSON files, and audits the manuscript's numbers against those files. Aggregate results are included; the licensed WRDS microdata are not redistributed. The earlier release v1.0 (March 2026) belongs to a superseded version of the paper submitted under a different title.",
+  "description": "Replication code for the manuscript \"Restatement Clustering in the Board Interlock Network Is in Place Before the Director Arrives\" (Kim and Woo, 2026; submitted to Social Networks). The repository builds the dated, directed board-interlock network from Audit Analytics director and officer events, estimates every number reported in the manuscript, generates every table and figure from the results JSON files, asserts the manuscript's sentence-level claims on those files and audits its numbers against them. Aggregate results are included; the licensed WRDS microdata are not redistributed. Release v2.0 (October 2026) carries the title of the superseded accounting-journal version, \"Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure\"; release v1.0 (March 2026) belongs to an earlier version submitted under a different title.",
   "creators": [
-    {"name": "Kim, Nari", "affiliation": "Korea Institute of Procurement, Seoul, Republic of Korea", "orcid": "0009-0008-9667-622X"},
-    {"name": "Woo, Jihwan", "affiliation": "Amazon Web Services, Seoul, Republic of Korea", "orcid": "0000-0002-0424-0242"}
+    {
+      "name": "Kim, Nari",
+      "affiliation": "Korea Institute of Procurement, Seoul, Republic of Korea",
+      "orcid": "0009-0008-9667-622X"
+    },
+    {
+      "name": "Woo, Jihwan",
+      "affiliation": "Amazon Web Services, Seoul, Republic of Korea",
+      "orcid": "0000-0002-0424-0242"
+    }
   ],
   "license": "MIT",
   "access_right": "open",
-  "keywords": ["financial restatements", "board interlocks", "director networks", "homophily", "corporate governance", "Audit Analytics", "replication code"]
+  "keywords": [
+    "financial restatements",
+    "board interlocks",
+    "director networks",
+    "homophily",
+    "network diffusion",
+    "corporate governance",
+    "Audit Analytics",
+    "replication code"
+  ]
 }

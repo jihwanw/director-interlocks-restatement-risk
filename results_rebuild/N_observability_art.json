@@ -1,0 +1,645 @@
+{
+ "generated": "2026-12-06 18:40",
+ "suffix": "_art",
+ "empirical": {
+  "n": 26463,
+  "median": 1.62,
+  "share_filed_within": {
+   "1y": 0.271,
+   "2y": 0.592,
+   "3y": 0.788,
+   "5y": 0.945
+  }
+ },
+ "truncation_corrected": {
+  "method": "reverse-time product-limit estimator for right-truncated lags (Lagakos, Barraj and De Gruttola 1988), monthly grid; estimates P(L <= l | L <= max truncation time)",
+  "max_truncation_years": 42.77,
+  "median": 1.67,
+  "p75": 2.83,
+  "p90": 4.17,
+  "share_filed_within": {
+   "1y": 0.262,
+   "2y": 0.578,
+   "3y": 0.774,
+   "5y": 0.936
+  }
+ },
+ "observability_by_cohort_empirical": {
+  "2004": 1.0,
+  "2005": 1.0,
+  "2006": 1.0,
+  "2007": 1.0,
+  "2008": 1.0,
+  "2009": 0.999,
+  "2010": 0.999,
+  "2011": 0.999,
+  "2012": 0.998,
+  "2013": 0.998,
+  "2014": 0.997,
+  "2015": 0.995,
+  "2016": 0.993,
+  "2017": 0.988,
+  "2018": 0.973,
+  "2019": 0.945,
+  "2020": 0.884,
+  "2021": 0.765,
+  "2022": 0.556
+ },
+ "observability_by_cohort_corrected": {
+  "2004": 1.0,
+  "2005": 1.0,
+  "2006": 0.999,
+  "2007": 0.999,
+  "2008": 0.999,
+  "2009": 0.999,
+  "2010": 0.998,
+  "2011": 0.998,
+  "2012": 0.997,
+  "2013": 0.996,
+  "2014": 0.995,
+  "2015": 0.993,
+  "2016": 0.99,
+  "2017": 0.984,
+  "2018": 0.967,
+  "2019": 0.937,
+  "2020": 0.87,
+  "2021": 0.75,
+  "2022": 0.542
+ },
+ "latest_cohort_with_corrected_observability_ge_0.85": 2020,
+ "known_answer_controls": [
+  {
+   "control": "n",
+   "recomputed": 26463,
+   "published": 26463,
+   "pass": true
+  },
+  {
+   "control": "median",
+   "recomputed": 1.62,
+   "published": 1.62,
+   "pass": true
+  },
+  {
+   "control": "share 1y",
+   "recomputed": 0.271,
+   "published": 0.271,
+   "pass": true
+  },
+  {
+   "control": "share 2y",
+   "recomputed": 0.592,
+   "published": 0.592,
+   "pass": true
+  },
+  {
+   "control": "share 3y",
+   "recomputed": 0.788,
+   "published": 0.788,
+   "pass": true
+  },
+  {
+   "control": "share 5y",
+   "recomputed": 0.945,
+   "published": 0.945,
+   "pass": true
+  }
+ ],
+ "preregistration_check": {
+  "passed": 1,
+  "total": 5,
+  "items": {
+   "E_corrected_median_in_[1.7,2.1]": false,
+   "E_share_5y_in_[0.88,0.93]": false,
+   "E_obs_2019_in_[0.86,0.93]": false,
+   "E_obs_2020_2022_in_[0.45,0.85]": false,
+   "E_bugfirst_obs_2019_in_[0.75,empirical]": true
+  }
+ },
+ "onsets_from_2004_on": {
+  "why": "the onset era of the paper's cohorts; the all-onset distribution includes pre-2004 misstated periods with much longer lags (Amendment N2', 2026-12-06)",
+  "lag_by_onset_era_median_years_all_feed": {
+   "before_2000": 3.24,
+   "2000_2003": 2.56,
+   "2004_2011": 1.61,
+   "2012_2019": 1.34,
+   "2020_2025": 1.19
+  },
+  "share_of_feed_lag_observations_before_2004": 0.2359,
+  "empirical": {
+   "n": 20220,
+   "median": 1.37,
+   "share_filed_within": {
+    "1y": 0.327,
+    "2y": 0.676,
+    "3y": 0.866,
+    "5y": 0.978
+   }
+  },
+  "truncation_corrected": {
+   "median": 1.42,
+   "share_filed_within": {
+    "1y": 0.319,
+    "2y": 0.665,
+    "3y": 0.857,
+    "5y": 0.974
+   }
+  },
+  "observability_by_cohort_corrected": {
+   "2004": 1.0,
+   "2005": 1.0,
+   "2006": 1.0,
+   "2007": 1.0,
+   "2008": 1.0,
+   "2009": 1.0,
+   "2010": 1.0,
+   "2011": 1.0,
+   "2012": 1.0,
+   "2013": 1.0,
+   "2014": 1.0,
+   "2015": 0.999,
+   "2016": 0.999,
+   "2017": 0.997,
+   "2018": 0.989,
+   "2019": 0.973,
+   "2020": 0.927,
+   "2021": 0.824,
+   "2022": 0.617
+  },
+  "destination_firms_only": {
+   "n": 10263,
+   "truncation_corrected": {
+    "median": 1.42,
+    "share_filed_within": {
+     "1y": 0.344,
+     "2y": 0.676,
+     "3y": 0.843,
+     "5y": 0.967
+    }
+   },
+   "observability_by_cohort_corrected": {
+    "2019": 0.967,
+    "2020": 0.918,
+    "2021": 0.821,
+    "2022": 0.628
+   }
+  },
+  "latest_cohort_with_corrected_observability_ge_0.85": 2020
+ },
+ "by_group_N8": {
+  "units": "destination misstated-period onsets in the three-year post window of appointment-direction pairs formed 2004-2022 (one row per pair x onset); lag = filing minus begin, years; truncation time = horizon minus begin",
+  "groups": {
+   "pooled_post_window_onsets": {
+    "n_onsets": 9431,
+    "n_pairs": 6266,
+    "empirical": {
+     "median": 1.15,
+     "share_filed_within": {
+      "1y": 0.47,
+      "2y": 0.773,
+      "3y": 0.901,
+      "5y": 0.987
+     }
+    },
+    "truncation_corrected": {
+     "median": 1.17,
+     "share_filed_within": {
+      "1y": 0.465,
+      "2y": 0.764,
+      "3y": 0.894,
+      "5y": 0.984
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 1.0,
+     "2017": 0.999,
+     "2018": 0.994,
+     "2019": 0.984,
+     "2020": 0.951,
+     "2021": 0.878,
+     "2022": 0.715
+    }
+   },
+   "any__exposed": {
+    "n_onsets": 6880,
+    "n_pairs": 4504,
+    "empirical": {
+     "median": 1.11,
+     "share_filed_within": {
+      "1y": 0.486,
+      "2y": 0.781,
+      "3y": 0.904,
+      "5y": 0.987
+     }
+    },
+    "truncation_corrected": {
+     "median": 1.17,
+     "share_filed_within": {
+      "1y": 0.481,
+      "2y": 0.774,
+      "3y": 0.898,
+      "5y": 0.985
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 1.0,
+     "2017": 0.999,
+     "2018": 0.994,
+     "2019": 0.984,
+     "2020": 0.953,
+     "2021": 0.883,
+     "2022": 0.725
+    }
+   },
+   "any__clean": {
+    "n_onsets": 2551,
+    "n_pairs": 1762,
+    "empirical": {
+     "median": 1.23,
+     "share_filed_within": {
+      "1y": 0.427,
+      "2y": 0.751,
+      "3y": 0.891,
+      "5y": 0.986
+     }
+    },
+    "truncation_corrected": {
+     "median": 1.33,
+     "share_filed_within": {
+      "1y": 0.42,
+      "2y": 0.74,
+      "3y": 0.882,
+      "5y": 0.983
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 1.0,
+     "2017": 0.999,
+     "2018": 0.994,
+     "2019": 0.983,
+     "2020": 0.946,
+     "2021": 0.865,
+     "2022": 0.686
+    }
+   },
+   "recent__exposed": {
+    "n_onsets": 4322,
+    "n_pairs": 2815,
+    "empirical": {
+     "median": 1.13,
+     "share_filed_within": {
+      "1y": 0.479,
+      "2y": 0.775,
+      "3y": 0.896,
+      "5y": 0.984
+     }
+    },
+    "truncation_corrected": {
+     "median": 1.17,
+     "share_filed_within": {
+      "1y": 0.476,
+      "2y": 0.771,
+      "3y": 0.892,
+      "5y": 0.983
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 1.0,
+     "2017": 0.999,
+     "2018": 0.994,
+     "2019": 0.983,
+     "2020": 0.95,
+     "2021": 0.879,
+     "2022": 0.722
+    }
+   },
+   "recent__clean": {
+    "n_onsets": 5109,
+    "n_pairs": 3451,
+    "empirical": {
+     "median": 1.16,
+     "share_filed_within": {
+      "1y": 0.463,
+      "2y": 0.771,
+      "3y": 0.905,
+      "5y": 0.989
+     }
+    },
+    "truncation_corrected": {
+     "median": 1.17,
+     "share_filed_within": {
+      "1y": 0.455,
+      "2y": 0.759,
+      "3y": 0.895,
+      "5y": 0.986
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 1.0,
+     "2017": 0.998,
+     "2018": 0.994,
+     "2019": 0.985,
+     "2020": 0.952,
+     "2021": 0.877,
+     "2022": 0.709
+    }
+   },
+   "size_tercile_1": {
+    "n_onsets": 2673,
+    "n_pairs": 2018,
+    "empirical": {
+     "median": 1.2,
+     "share_filed_within": {
+      "1y": 0.437,
+      "2y": 0.743,
+      "3y": 0.888,
+      "5y": 0.985
+     }
+    },
+    "truncation_corrected": {
+     "median": 1.25,
+     "share_filed_within": {
+      "1y": 0.429,
+      "2y": 0.731,
+      "3y": 0.877,
+      "5y": 0.982
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 1.0,
+     "2017": 0.998,
+     "2018": 0.992,
+     "2019": 0.977,
+     "2020": 0.938,
+     "2021": 0.855,
+     "2022": 0.682
+    }
+   },
+   "size_tercile_2": {
+    "n_onsets": 2679,
+    "n_pairs": 1775,
+    "empirical": {
+     "median": 1.15,
+     "share_filed_within": {
+      "1y": 0.47,
+      "2y": 0.766,
+      "3y": 0.896,
+      "5y": 0.976
+     }
+    },
+    "truncation_corrected": {
+     "median": 1.17,
+     "share_filed_within": {
+      "1y": 0.463,
+      "2y": 0.755,
+      "3y": 0.887,
+      "5y": 0.973
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 0.999,
+     "2017": 0.997,
+     "2018": 0.99,
+     "2019": 0.978,
+     "2020": 0.944,
+     "2021": 0.871,
+     "2022": 0.712
+    }
+   },
+   "size_tercile_3": {
+    "n_onsets": 2660,
+    "n_pairs": 1515,
+    "empirical": {
+     "median": 0.85,
+     "share_filed_within": {
+      "1y": 0.515,
+      "2y": 0.813,
+      "3y": 0.906,
+      "5y": 0.994
+     }
+    },
+    "truncation_corrected": {
+     "median": 0.92,
+     "share_filed_within": {
+      "1y": 0.511,
+      "2y": 0.808,
+      "3y": 0.901,
+      "5y": 0.994
+     }
+    },
+    "observability_by_cohort_corrected": {
+     "2004": 1.0,
+     "2005": 1.0,
+     "2006": 1.0,
+     "2007": 1.0,
+     "2008": 1.0,
+     "2009": 1.0,
+     "2010": 1.0,
+     "2011": 1.0,
+     "2012": 1.0,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 1.0,
+     "2016": 1.0,
+     "2017": 1.0,
+     "2018": 0.998,
+     "2019": 0.992,
+     "2020": 0.962,
+     "2021": 0.898,
+     "2022": 0.751
+    }
+   },
+   "size_tercile_cuts_log_assets": [
+    6.57,
+    8.838
+   ],
+   "share_of_post_onsets_with_size": 0.8495,
+   "any__exposed_minus_clean": {
+    "corrected_median_years": -0.16,
+    "corrected_observability_2019": 0.001
+   },
+   "recent__exposed_minus_clean": {
+    "corrected_median_years": 0.0,
+    "corrected_observability_2019": -0.002
+   }
+  },
+  "reweighted_mature_cohorts_formed_by_2019": {
+   "n_pairs": 27006,
+   "any": {
+    "unweighted_control": {
+     "pre_gap_pp": 1.646,
+     "diff_in_gaps_pp": 0.691,
+     "se_pp": 0.957,
+     "upper_limit_pp": 2.265
+    },
+    "published": {
+     "pre_gap_pp": 1.646,
+     "diff_in_gaps_pp": 0.691,
+     "se_pp": 0.957
+    },
+    "reweighted_group_observability": {
+     "pre_gap_pp": 1.646,
+     "diff_in_gaps_pp": 0.693,
+     "se_pp": 0.958,
+     "upper_limit_pp": 2.268
+    },
+    "reweighted_pooled_observability": {
+     "pre_gap_pp": 1.646,
+     "diff_in_gaps_pp": 0.695,
+     "se_pp": 0.958,
+     "upper_limit_pp": 2.27
+    },
+    "shift_of_change_group_vs_unweighted_pp": 0.002,
+    "shift_of_change_group_vs_pooled_pp": -0.002,
+    "shift_of_upper_limit_group_vs_unweighted_pp": 0.003,
+    "mean_post_observability_exposed_clean": [
+     0.9979,
+     0.9981
+    ],
+    "mean_pre_observability_exposed_clean": [
+     1.0,
+     1.0
+    ]
+   },
+   "recent": {
+    "unweighted_control": {
+     "pre_gap_pp": 1.589,
+     "diff_in_gaps_pp": 1.496,
+     "se_pp": 0.854,
+     "upper_limit_pp": 2.901
+    },
+    "published": {
+     "pre_gap_pp": 1.589,
+     "diff_in_gaps_pp": 1.496,
+     "se_pp": 0.854
+    },
+    "reweighted_group_observability": {
+     "pre_gap_pp": 1.588,
+     "diff_in_gaps_pp": 1.479,
+     "se_pp": 0.855,
+     "upper_limit_pp": 2.886
+    },
+    "reweighted_pooled_observability": {
+     "pre_gap_pp": 1.589,
+     "diff_in_gaps_pp": 1.477,
+     "se_pp": 0.855,
+     "upper_limit_pp": 2.884
+    },
+    "shift_of_change_group_vs_unweighted_pp": -0.017,
+    "shift_of_change_group_vs_pooled_pp": 0.002,
+    "shift_of_upper_limit_group_vs_unweighted_pp": -0.015,
+    "mean_post_observability_exposed_clean": [
+     0.9985,
+     0.9976
+    ],
+    "mean_pre_observability_exposed_clean": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "preregistration_check_N8": {
+  "passed": 11,
+  "total": 13,
+  "items": {
+   "N2_exposed_minus_clean_median_within_0.3y_any": true,
+   "N2_exposed_minus_clean_median_within_0.3y_recent": true,
+   "N2_group_obs_2019_in_[0.90,0.96]": false,
+   "N2_shift_below_0.3pp_any": true,
+   "N2_shift_below_0.3pp_recent": true,
+   "N2_size_tercile_medians_within_0.4y": true,
+   "N2_bugfirst_group_medians_in_[1.0,3.0]": false,
+   "N2_bugfirst_group_obs_2019_in_[0.80,1.00]": true,
+   "N2_bugfirst_shift_below_1pp": true,
+   "N2p_obs_2020_from_2004_in_[0.90,0.96]": true,
+   "N2p_obs_2021_from_2004_in_[0.80,0.90]": true,
+   "N2p_obs_2022_from_2004_in_[0.60,0.80]": true,
+   "N2p_corrected_median_from_2004_in_[1.3,1.5]": true
+  }
+ }
+}

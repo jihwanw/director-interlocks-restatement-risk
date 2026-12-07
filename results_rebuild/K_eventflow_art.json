@@ -1,0 +1,15 @@
+{
+ "all_dno_events": 568332,
+ "non_board_member_events_removed": 279354,
+ "board_member_events_not_start_or_end_unused": 14672,
+ "board_member_start_or_end_events": 274306,
+ "identity_check": "all - non_board - unused == start_or_end (asserted against K_rebuild)",
+ "unused_board_member_actions": {
+  "Re-elected": 11278,
+  "Nominated": 3207,
+  "Retracted Resignation": 84,
+  "Personal Leave": 53,
+  "Administrative Leave": 30,
+  "Change Misreported": 20
+ }
+}

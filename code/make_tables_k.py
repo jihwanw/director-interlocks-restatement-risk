@@ -36,7 +36,7 @@ def star(t): return "***" if abs(t) > 2.576 else "**" if abs(t) > 1.96 else "*" 
 K0, R, K1, K2, K3, K4, K5, K7 = (K["K0_edges"], K["restatements"], K["K1_pairs"], K["K2_panel"], K["K3_cohorts_fixed_window"], K["K4_h5"], K["K5_survival"], K["K7_firm_counts"])
 NET = K["K4_network_by_year"]; EW = K1["equal_window_3y"]; NV = K1["never_restated_destinations"]; CL = K1["clean_destinations_no_history"]
 R5 = K1["exposure_recent_5y"]; SV = K1["exposure_served_during_misstatement"]; E08 = K1["equal_window_formed_2008plus"]; BD = K1["both_directions_pooled"]
-BC = K1.get("blank_check_flag"); XS = K1.get("excluding_blank_check_firms"); EP = K1["exposure_present_expost"]; OB = K1["observable_pre_window_both_firms_3y_in_feed"]; AW = K1["appointment_weighted"]; ET = K1["event_time_gaps"]; CS = K1.get("common_shock_controls", {}); RH = K1["receptivity_heterogeneity"]; PF = K1["exposure_present_at_filing"]; PX = K1["prior_exposure_stock"]; SCO = K1["strict_clean_origins"]; NK = K2["nickell_check"]; T20 = K2["onset_rows_2005_2020"]; E19 = K1["onset_formed_by_2019"]; ATW = K1["attrition_after_window"]
+BC = K1.get("blank_check_flag"); XS = K1.get("excluding_blank_check_firms"); EP = K1["exposure_present_expost"]; OB = K1["observable_pre_window_both_firms_3y_in_feed"]; AW = K1["appointment_weighted"]; ET = K1["event_time_gaps"]; CS = K1.get("common_shock_controls", {}); RH = K1["receptivity_heterogeneity"]; assert RH["n_with_size"] == RH["size_bottom_tercile"]["n_rows"] + RH["size_middle_tercile"]["n_rows"] + RH["size_top_tercile"]["n_rows"]; PF = K1["exposure_present_at_filing"]; PX = K1["prior_exposure_stock"]; SCO = K1["strict_clean_origins"]; NK = K2["nickell_check"]; T20 = K2["onset_rows_2005_2020"]; E19 = K1["onset_formed_by_2019"]; ATW = K1["attrition_after_window"]
 def fe_row(lbl, d_):
     pre_ = f"${d_['pre_gap_pp']:+.2f}$" + (f" ({d_['se_pre_pp']:.2f})" if 'se_pre_pp' in d_ else "")
     return f"{lbl} & {pre_} & ${d_['pre_gap_pp']+d_['diff_in_gaps_pp']:+.2f}$ & {dd(d_)} \\\\\n"
@@ -59,8 +59,8 @@ Director tenure spells (board seats) & {K0['spells']:,} \\
 \quad closed by a departure / open at the horizon & {K0['event_flow']['spells_closed_by_a_departure']:,} / {K0['event_flow']['spells_open_at_horizon']:,} \\
 Directors holding at least one interlock & {DC['directors_with_interlocks']:,} \\
 \quad median / 90th percentile / maximum number of firms per director & {DC['median_firms']:.0f} / {DC['p90_firms']:.0f} / {DC['max_firms']} \\
-\quad share of directors interlocked with more than 6 firms & {pc(DC['share_directors_gt6'])}\% \\
-\quad share of all interlock lifecycles they generate & {pc(DC['share_edges_from_directors_gt6'])}\% \\
+\quad share of directors interlocked with more than 6 firms (conflict-aware name key; {pc(KF['director_firm_counts']['share_directors_gt6'])}\% under the first-and-last-name key) & {pc(DC['share_directors_gt6'])}\% \\
+\quad share of all interlock lifecycles they generate (same key; {pc(KF['director_firm_counts']['share_edges_from_directors_gt6'])}\% under the first-and-last-name key) & {pc(DC['share_edges_from_directors_gt6'])}\% \\
 \quad share of their seats in fund, partnership or REIT-family registrants (directors with 2--6 firms in parentheses) & {pc(RT['seat_shares_directors_gt6']['fund_partnership_reit_family'])}\% ({pc(RT['seat_shares_directors_2to6']['fund_partnership_reit_family'])}\%) \\
 \quad share of their seats in shell or blank-check registrants & {pc(RT['seat_shares_directors_gt6']['shell_or_blank_check'])}\% ({pc(RT['seat_shares_directors_2to6']['shell_or_blank_check'])}\%) \\
 \quad share with a surname shared by more than 150 distinct director names & {pc(RT['share_directors_common_surname_gt150_directors_gt6'])}\% ({pc(RT['share_directors_common_surname_gt150_directors_2to6'])}\%) \\
@@ -109,6 +109,8 @@ network, and the growth in the first rows is partly a coverage effect. Analyses 
 
 # ── T3 clustering (P1) ──────────────────────────────────────────────────────────────────
 a = K1; lc = a["left_censoring_robustness_formed_2008plus"]; da = a["destination_firm_adjusted"]
+_k5a, _k5r = K["K5_survival"]["prior_any"], K["K5_survival"]["prior_5y"]   # 2026-12-06 (round 5 borrowed MF4): window length by exposure, stated in the note (claim C64)
+assert _k5a["cox_any_dissolution"]["ci95"][1] < 1 < _k5r["cox_any_dissolution"]["ci95"][0] and _k5a["km_prior"]["median"] > _k5a["km_clean"]["median"] and _k5r["km_prior"]["median"] < _k5r["km_clean"]["median"], "Table A.2 note: window direction by exposure"
 w("tab_cluster.tex", rf"""\begin{{table}}[htbp]\centering\footnotesize
 \caption{{Does restatement risk cluster along appointment ties? Destination (appointing-board) restatement rates by origin exposure.}}
 \label{{tab:cluster}}
@@ -118,6 +120,7 @@ Outcome (destination firm) & Exposed & Clean & Gap, pp (SE) \\\midrule
 Restatement filed in window & {pc(a['outcome_file_in_window']['exposed_rate'],2)}\% & {pc(a['outcome_file_in_window']['clean_rate'],2)}\% & {g(a['outcome_file_in_window'])} \\
 Misstated period begins in window & {pc(a['outcome_onset_in_window']['exposed_rate'],2)}\% & {pc(a['outcome_onset_in_window']['clean_rate'],2)}\% & {g(a['outcome_onset_in_window'])} \\
 \quad exposure $=$ origin restated within 5 years before the tie: filed & {pc(a['outcome_file_in_window_exposed5y']['exposed_rate'],2)}\% & {pc(a['outcome_file_in_window_exposed5y']['clean_rate'],2)}\% & {g(a['outcome_file_in_window_exposed5y'])} \\
+\quad exposure $=$ origin restated within 5 years before the tie: misstated period begins & {pc(a['outcome_onset_in_window_exposed5y']['exposed_rate'],2)}\% & {pc(a['outcome_onset_in_window_exposed5y']['clean_rate'],2)}\% & {g(a['outcome_onset_in_window_exposed5y'])} \\
 \quad interlocks formed 2008 or later: filed & {pc(lc['file']['exposed_rate'],2)}\% & {pc(lc['file']['clean_rate'],2)}\% & {g(lc['file'])} \\
 \quad each interlock counted in both directions (undirected design): filed & {pc(BD['life_plus1y_file']['exposed_rate'],2)}\% & {pc(BD['life_plus1y_file']['clean_rate'],2)}\% & {g(BD['life_plus1y_file'])} \\
 \midrule
@@ -129,7 +132,10 @@ Misstated period ever begins after an inbound interlock, adjusted & & & ${da['on
 \begin{{tablenotes}}\footnotesize\item Exposed $=$ the origin firm (the director's earlier board) filed a restatement before the interlock formed. Standard errors in Panel A are cluster-robust
 in two dimensions, origin firm and destination firm \citep{{cameron2011}}. Panel B uses HC1 standard errors in a linear probability model with the log number of inbound
 interlocks, log(1 $+$ inbound exposure-years) and first-tie-year dummies. ``Clean'' origins include firms that restated only after the tie formed. The undirected row counts
-each interlock twice, once in each direction, as static designs that cannot tell origin from destination implicitly do.\end{{tablenotes}}\end{{threeparttable}}\end{{table}}""")
+each interlock twice, once in each direction, as static designs that cannot tell origin from destination implicitly do. The length of the life-plus-one-year window differs by exposure
+(Appendix Tables~\ref{{tab:survival}} and \ref{{tab:survival2}}): exposed interlocks last longer than clean ones under any exposure (any-cause dissolution hazard ratio {_k5a['cox_any_dissolution']['hr']:.2f}; Kaplan--Meier medians
+{_k5a['km_prior']['median']:.1f} against {_k5a['km_clean']['median']:.1f} years) and end sooner under recent exposure ({_k5r['cox_any_dissolution']['hr']:.2f}; {_k5r['km_prior']['median']:.1f} against {_k5r['km_clean']['median']:.1f}), so the any-exposure gaps accumulate over more time
+for exposed pairs and are if anything overstated as level gaps, and the recent-exposure gaps understated; the equal-window comparison of Table~\ref{{tab:clean}} removes this difference.\end{{tablenotes}}\end{{threeparttable}}\end{{table}}""")
 
 # ── T4 before and after (P2): core panels ────────────────────────────────────────────────
 dp = a["destination_prior_restatement_share"]; o19 = a["onset_formed_by_2019"]
@@ -143,6 +149,7 @@ Outcome & formation & formation & (after $-$ before) \\
  & gap, pp (SE) & gap, pp (SE) & pp (SE) \\\midrule
 \multicolumn{{4}}{{@{{}}p{{15.8cm}}@{{}}}}{{\emph{{Panel A. Exposure $=$ origin filed a restatement at any time before the tie ({pc(EW['pre_file']['n_exposed_rows']/EW['pre_file']['n_rows'])}\% of pairs exposed)}}}} \\
 {row("Restatement filed", EW["pre_file"], EW["post_file"], EW["did_file"])}{row("Misstated period begins", EW["pre_onset"], EW["post_onset"], EW["did_onset"])}{row("Severe restatement filed (fraud or SEC investigation)", EW["pre_severe"], EW["post_severe"], EW["did_severe"])}\midrule
+\quad share of destinations that had restated before the tie, exposed / clean pairs & \multicolumn{{3}}{{c}}{{{pc(K1['destination_prior_restatement_share']['exposed'])}\% / {pc(K1['destination_prior_restatement_share']['clean'])}\%}} \\\midrule
 \multicolumn{{4}}{{@{{}}p{{15.8cm}}@{{}}}}{{\emph{{Panel B. Exposure $=$ origin filed a restatement within 5 years before the tie ({pc(R5['share_exposed5y'])}\% of pairs)}}}} \\
 {row("Restatement filed", R5["pre_file"], R5["post_file"], R5["did_file"])}{row("Misstated period begins", R5["pre_onset"], R5["post_onset"], R5["did_onset"])}\midrule
 \multicolumn{{4}}{{@{{}}p{{15.8cm}}@{{}}}}{{\emph{{Panel C. Exposure $=$ the director sat on the origin board during a misstated period restated before the tie ({pc(SV['share_exposed_served'])}\% of pairs)}}}} \\
@@ -208,8 +215,8 @@ Severe exposure (origin filing flagged for fraud or SEC investigation): filed, u
 \bottomrule\end{{tabular}}}}\par\vspace{{3pt}}
 \begin{{minipage}}{{\textwidth}}\scriptsize \emph{{Notes.}} Formation-year effects are dummies for each formation year interacted with the post indicator. Because the median restatement is filed
 {R['median_years_file_minus_begin']:.1f} years after the misstated period begins, onsets late in the post-formation window of the most recent cohorts may not yet have been filed; the row restricted to
-interlocks formed by 2019 removes this truncation. {pc(EW['share_same_current_auditor'])}\% of pairs share the auditor recorded as current for both registrants in the Audit Analytics auditor table (one auditor per registrant as of the extract, not an auditor history). Exposed destinations have been in the feed longer than clean ones
-({OB['mean_dst_feed_age_exposed']:.1f} against {OB['mean_dst_feed_age_clean']:.1f} years at formation) and are larger (mean log assets {EW['mean_dst_size_exposed_clean'][0]:.2f} against {EW['mean_dst_size_exposed_clean'][1]:.2f} among Compustat-linked
+interlocks formed by 2019 reduces this truncation (about 94 percent of that cohort's post-window onsets are observable; Table~\ref{{tab:partitions}}, Panel~C). {pc(EW['share_same_current_auditor'])}\% of pairs share the auditor recorded as current for both registrants in the Audit Analytics auditor table (one auditor per registrant as of the extract, not an auditor history). Exposed destinations have been in the feed longer than clean ones
+({OB['mean_dst_feed_age_exposed']:.1f} against {OB['mean_dst_feed_age_clean']:.1f} years at formation among the pairs whose two firms were both in the feed three years before it) and are larger (mean log assets {EW['mean_dst_size_exposed_clean'][0]:.2f} against {EW['mean_dst_size_exposed_clean'][1]:.2f} among Compustat-linked
 destinations); the rows with feed-age and size controls add these variables and their interactions with post, and the subsample of Table~\ref{{tab:prepost_robust2}} that requires both firms in the feed for three years removes pairs whose pre-formation window
 precedes either firm's entry into the feed. Standard errors in parentheses; stars as in Table~\ref{{tab:prepost}}.\end{{minipage}}\end{{table}}""")
 
@@ -250,29 +257,38 @@ def crow(lbl, key):
     c = CL[key]; return f"{lbl} & {c['n_exposed']:,} & {g(c['post_file'])} & {g(c['post_onset'])} & {g(c['post_onset_yearFE'])} & {rt(c['post_onset'])} \\\\\n"
 cs_split_rows = ""
 if CS:
-    for lbl_, k_ in (("Origin and destination in the same 2-digit SIC industry", "clean_post_onset_recent5y_same_sic2"), ("Different industries", "clean_post_onset_recent5y_diff_sic2"),
+    for lbl_, k_ in (("Origin and destination in the same 2-digit SIC industry (current EDGAR code)", "clean_post_onset_recent5y_same_sic2"), ("Different industries", "clean_post_onset_recent5y_diff_sic2"),
                      ("Headquarters in the same state", "clean_post_onset_recent5y_same_state"), ("Different states", "clean_post_onset_recent5y_diff_state")):
         if k_ in CS: cs_split_rows += f"{lbl_} & {CS[k_]['n_rows']:,} & & {g(CS[k_])} & & {rt(CS[k_])} \\\\\n"
 NY = K1["never_restated_yearFE"]
+# 2026-12-05: the year-adjusted change for the two director-presence rows is not in K_rebuild; module N6 (rebuild_n_reviewer.py) recomputes the
+# never-filed block with the same estimator code and reproduces every published Table 6 cell (its `known_answer_controls`), so these two cells
+# are read from its full-sample block.
+import os as _os_
+_rv_path = HERE.parent / "results_rebuild" / f"N_reviewer{PRIMARY}.json"
+NF6 = json.load(open(_rv_path))["N64_mature_cohorts"]["never_filed_full_sample"]["panelA"] if _os_.path.exists(_rv_path) else None
+def dd6(ex): return dd(NF6[ex]["did_onset_cohortFE"]) if NF6 else ""
+def gpre(d): return f"${d['pre_gap_pp']:+.2f}$ ({d['se_pre_pp']:.2f})"   # 2026-12-05: year-adjusted pre-formation gap = exposure main effect of the stacked model with formation-year and formation-year x post effects
+def gpre6(ex): return gpre(NF6[ex]["did_onset_cohortFE"]) if NF6 else ""
 w("tab_clean.tex", rf"""\begin{{table}}[htbp]\centering
-\caption{{Destinations with no restatement history at the time of the appointment: the post-formation gap under three exposure definitions.}}
+\caption{{Destinations with no restatement history at the time of the appointment: the post-formation gap under four exposure definitions.}}
 \label{{tab:clean}}
 \footnotesize\setlength{{\tabcolsep}}{{3pt}}\adjustbox{{max width=\textwidth}}{{\begin{{tabular}}{{@{{}}p{{5.0cm}}ccccc@{{}}}}\toprule
  & & \multicolumn{{3}}{{c}}{{Gap in the 3 years after formation, pp (SE)}} & Onset rate, \\
 Exposure definition & Exposed pairs & Filed & Onset & Onset, year-adjusted & exposed / clean \\\midrule
 \multicolumn{{6}}{{@{{}}p{{15.8cm}}@{{}}}}{{\emph{{Panel A. Destination never filed a restatement before the tie ($N={NV['n_rows']:,}$ pairs, {pc(NV['share_of_rows'])}\% of the sample)}}}} \\
 Origin restated at any time before the tie & {NV['post_file_3y']['n_exposed_rows']:,} & {g(NV['post_file_3y'])} & {g(NV['post_onset_3y'])} & {g(NY['post_onset_yearFE_exposed'])} & {rt(NV['post_onset_3y'])} \\
-\quad pre-formation onset gap, same pairs & & & {g(NV['pre_onset_3y'])} & & \\
-\quad change, after $-$ before & & & {dd(NV['did_onset'])} & & \\
+\quad pre-formation onset gap, same pairs & & & {g(NV['pre_onset_3y'])} & {gpre(NV['did_onset_cohortFE'])} & \\
+\quad change, after $-$ before & & & {dd(NV['did_onset'])} & {dd(NV['did_onset_cohortFE'])} & \\
 Origin restated within 5 years before the tie & {R5['never_restated_post_file']['n_exposed_rows']:,} & {g(R5['never_restated_post_file'])} & {g(R5['never_restated_post_onset'])} & {g(NY['post_onset_yearFE_exposed5y'])} & {rt(R5['never_restated_post_onset'])} \\
-\quad pre-formation onset gap, same pairs & & & {g(R5['never_restated_pre_onset'])} & & \\
+\quad pre-formation onset gap, same pairs & & & {g(R5['never_restated_pre_onset'])} & {gpre(R5['never_restated_did_onset_cohortFE'])} & \\
 \quad change, after $-$ before & & & {dd(R5['never_restated_did_onset'])} & {dd(R5['never_restated_did_onset_cohortFE'])} & \\
 Director present at the origin during the misstatement & {SV['never_restated_post_file']['n_exposed_rows']:,} & {g(SV['never_restated_post_file'])} & {g(SV['never_restated_post_onset'])} & {g(NY['post_onset_yearFE_exposed_served'])} & {rt(SV['never_restated_post_onset'])} \\
-\quad pre-formation onset gap, same pairs & & & {g(SV['never_restated_pre_onset'])} & & \\
-\quad change, after $-$ before & & & {dd(SV['never_restated_did_onset'])} & & \\
+\quad pre-formation onset gap, same pairs & & & {g(SV['never_restated_pre_onset'])} & {gpre6('exposed_served')} & \\
+\quad change, after $-$ before & & & {dd(SV['never_restated_did_onset'])} & {dd6('exposed_served')} & \\
 Director present at the origin when the restatement was filed & {PF['never_restated_post_file']['n_exposed_rows']:,} & {g(PF['never_restated_post_file'])} & {g(PF['never_restated_post_onset'])} & {g(NY['post_onset_yearFE_exposed_present_at_filing'])} & {rt(PF['never_restated_post_onset'])} \\
-\quad pre-formation onset gap, same pairs & & & {g(PF['never_restated_pre_onset'])} & & \\
-\quad change, after $-$ before & & & {dd(PF['never_restated_did_onset'])} & & \\
+\quad pre-formation onset gap, same pairs & & & {g(PF['never_restated_pre_onset'])} & {gpre6('exposed_present_at_filing')} & \\
+\quad change, after $-$ before & & & {dd(PF['never_restated_did_onset'])} & {dd6('exposed_present_at_filing')} & \\
 \midrule
 \multicolumn{{6}}{{@{{}}p{{15.8cm}}@{{}}}}{{\emph{{Panel B. Destination never filed a restatement and no misstated period had begun before the tie ($N={CL['n_rows']:,}$ pairs, {pc(CL['share_of_rows'])}\%)}}}} \\
 {crow("Origin restated at any time before the tie", "exposed")}{crow("Origin restated within 5 years before the tie", "exposed5y")}{crow("Director present at the origin during the misstatement", "exposed_served")}{crow("Director present at the origin when the restatement was filed", "exposed_present_at_filing")}\midrule
@@ -283,10 +299,10 @@ Destination in the largest third (log assets $> {RH['size_tercile_cutpoints_log_
 Destination in the feed for less than 3 years & {RH['dst_in_feed_lt3y']['n_rows']:,} & {g(RH['dst_in_feed_lt3y']['post_file_recent5y'])} & {g(RH['dst_in_feed_lt3y']['post_onset_recent5y'])} & & {rt(RH['dst_in_feed_lt3y']['post_onset_recent5y'])} \\
 Destination in the feed for 3 years or more & {RH['dst_in_feed_ge3y']['n_rows']:,} & {g(RH['dst_in_feed_ge3y']['post_file_recent5y'])} & {g(RH['dst_in_feed_ge3y']['post_onset_recent5y'])} & & {rt(RH['dst_in_feed_ge3y']['post_onset_recent5y'])} \\
 {cs_split_rows}\bottomrule\end{{tabular}}}}\par\vspace{{3pt}}
-\begin{{minipage}}{{\textwidth}}\scriptsize \emph{{Notes.}} Subsamples of the pairs in Table~\ref{{tab:prepost}}; ``onset'' is a misstated period that begins in the window; ``year-adjusted'' adds formation-year effects (for the change rows, formation-year $\times$ post effects). In Panel B the gap in severe restatements filed after formation is {g(CL['exposed']['post_severe'])} for any exposure, {g(CL['exposed5y']['post_severe'])} for recent exposure, {g(CL['exposed_served']['post_severe'])} for directors present during the misstatement and {g(CL['exposed_present_at_filing']['post_severe'])} for directors present at the filing. Panel A is defined on information available at the appointment. In it the pre-formation \emph{{filing}} gap is zero by construction; the pre-formation
+\begin{{minipage}}{{\textwidth}}\scriptsize \emph{{Notes.}} Subsamples of the pairs in Table~\ref{{tab:prepost}}; ``onset'' is a misstated period that begins in the window; ``year-adjusted'' adds formation-year effects (for the pre-formation and change rows, the exposure main effect and the exposure $\times$ post coefficient of the stacked regression with formation-year and formation-year $\times$ post effects). In Panel B the gap in severe restatements filed after formation is {g(CL['exposed']['post_severe'])} for any exposure, {g(CL['exposed5y']['post_severe'])} for recent exposure, {g(CL['exposed_served']['post_severe'])} for directors present during the misstatement and {g(CL['exposed_present_at_filing']['post_severe'])} for directors present at the filing. Panel A is defined on information available at the appointment. In it the pre-formation \emph{{filing}} gap is zero by construction; the pre-formation
 onset gap is not, because a misstated period can begin before the tie and be restated after it; the change rows are the coefficient on exposed $\times$ post in the stacked regression of Table~\ref{{tab:prepost}} on these pairs.
 Panel B also removes pairs with a misstated period that began before the tie, which is known only after the fact, so it is a retrospective selection in which any post-formation gap
-concerns misstatements that began after the director arrived; ``year-adjusted'' adds formation-year effects to the onset gap, because the exposure definitions and the onset base rate both vary across formation years. Panel C splits the Panel B pairs by destination characteristics and by whether the two firms share an industry or a headquarters state (EDGAR), and reports the gap for recent exposure (origin restated within 5 years); the last column gives the onset rates of exposed and clean destinations. Two-way (origin, destination) clustered standard errors.\end{{minipage}}\end{{table}}""")
+concerns misstatements that began after the director arrived; ``year-adjusted'' adds formation-year effects to the onset gap, because the exposure definitions and the onset base rate both vary across formation years. Panel C splits the Panel B pairs by destination characteristics (the size terciles cover the {RH['n_with_size']:,} Compustat-linked pairs among the {RH['n_history_free']:,}) and by whether the two firms share an industry or a headquarters state (EDGAR), and reports the gap for recent exposure (origin restated within 5 years); the last column gives the onset rates of exposed and clean destinations. Two-way (origin, destination) clustered standard errors.\end{{minipage}}\end{{table}}""")
 
 # ── T6 cohorts ─────────────────────────────────────────────────────────────────────────
 bc = a["equal_window_by_cohort"]
@@ -516,13 +532,13 @@ w("tab_refresh.tex", rf"""\begin{{table}}[htbp]\centering\footnotesize
 \caption{{Board refresh after a restatement: recruitment from restating firms by boards that have just restated.}}
 \label{{tab:refresh}}
 \adjustbox{{max width=\textwidth}}{{\begin{{tabular}}{{p{{5.0cm}}cccc}}\toprule
- & \multicolumn{{2}}{{c}}{{Share of appointments from an exposed origin}} & & Difference with \\
+ & \multicolumn{{2}}{{c}}{{Share of pairs with an exposed origin}} & & Difference with \\
  & destination filed & other & Difference & formation-year \\
 Exposure definition & in prior 12 months & destinations & pp (SE) & effects, pp (SE) \\\midrule
 Origin restated at any time before the tie & {pc(RF['exposed_share_if_dst_filed_12m_before'])}\% & {pc(RF['exposed_share_otherwise'])}\% & ${RF['diff_pp']:+.2f}$ ({RF['se_pp']:.2f}) & ${RF['any_diff_pp_yearFE']:+.2f}$ ({RF['any_se_pp_yearFE']:.2f}) \\
 Origin restated within 5 years before the tie & {pc(RF['recent_exposed_share_if_dst_filed_12m_before'])}\% & {pc(RF['recent_exposed_share_otherwise'])}\% & ${RF['recent_diff_pp']:+.2f}$ ({RF['recent_se_pp']:.2f}) & ${RF['recent_diff_pp_yearFE']:+.2f}$ ({RF['recent_se_pp_yearFE']:.2f}) \\
 \bottomrule\end{{tabular}}}}\par\vspace{{3pt}}
-\begin{{minipage}}{{\textwidth}}\footnotesize \emph{{Notes.}} Appointment-direction pairs formed 2004--2022 ($N={EW['n_rows']:,}$); {pc(RF['share_dst_filed_12m_before'])}\% of destinations filed a restatement in the twelve months before the appointment.
+\begin{{minipage}}{{\textwidth}}\footnotesize \emph{{Notes.}} Appointment-direction pairs formed 2004--2022 ($N={EW['n_rows']:,}$); in {pc(RF['share_dst_filed_12m_before'])}\% of pairs the destination filed a restatement in the twelve months before the appointment.
 The difference is the coefficient on that indicator in a linear probability model for the exposure indicator, without and with formation-year dummies; two-way (origin, destination) clustered standard errors.\end{{minipage}}\end{{table}}""")
 
 # ── Figures ────────────────────────────────────────────────────────────────────────────

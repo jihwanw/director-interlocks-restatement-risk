@@ -1,0 +1,211 @@
+{
+ "generated": "2026-12-07 15:23",
+ "suffix": "_art",
+ "n_pairs": 34211,
+ "definitions": {
+  "rows": "appointment-direction pairs formed 2004-2022 x {pre, post} three-year windows",
+  "outcome": "a misstated period begins in the window",
+  "coefficient": "exposure x post: change in the exposed-clean difference (LPM, pp), in the log odds ratio (logit) or in the log relative risk (Poisson with robust SE)",
+  "se": "two-way clustered by origin and destination (inclusion-exclusion of one-way cluster-robust covariances without small-sample corrections)",
+  "upper_limit": "one-sided 95 percent upper limit, coefficient + 1.645 SE; relative_widening_not_excluded = exp(upper limit) - 1"
+ },
+ "known_answer_controls": [
+  {
+   "cell": "any__nofe",
+   "recomputed": [
+    0.039,
+    0.824
+   ],
+   "published": [
+    0.039,
+    0.824
+   ],
+   "pass": true
+  },
+  {
+   "cell": "any__fe",
+   "recomputed": [
+    0.192,
+    0.816
+   ],
+   "published": [
+    0.192,
+    0.816
+   ],
+   "pass": true
+  },
+  {
+   "cell": "recent__fe",
+   "recomputed": [
+    0.04,
+    0.768
+   ],
+   "published": [
+    0.04,
+    0.768
+   ],
+   "pass": true
+  }
+ ],
+ "cells": {
+  "any__nofe": {
+   "lpm": {
+    "change_pp": 0.039,
+    "se_pp": 0.824,
+    "pre_gap_pp": 1.801
+   },
+   "logit": {
+    "change": 0.031484,
+    "se": 0.049418,
+    "z": 0.64,
+    "upper_limit": 0.112776,
+    "relative_widening_not_excluded": 0.119381,
+    "lower_limit": -0.049808,
+    "pre_coef": 0.09347,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.033419,
+    "se": 0.039121,
+    "z": 0.85,
+    "upper_limit": 0.097772,
+    "relative_widening_not_excluded": 0.102712,
+    "lower_limit": -0.030935,
+    "pre_coef": 0.069107,
+    "converged": true
+   }
+  },
+  "any__fe": {
+   "lpm": {
+    "change_pp": 0.192,
+    "se_pp": 0.816,
+    "pre_gap_pp": 1.811
+   },
+   "logit": {
+    "change": 0.044898,
+    "se": 0.049804,
+    "z": 0.9,
+    "upper_limit": 0.126826,
+    "relative_widening_not_excluded": 0.135219,
+    "lower_limit": -0.03703,
+    "pre_coef": 0.094757,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.042622,
+    "se": 0.038858,
+    "z": 1.1,
+    "upper_limit": 0.106543,
+    "relative_widening_not_excluded": 0.112426,
+    "lower_limit": -0.021299,
+    "pre_coef": 0.069686,
+    "converged": true
+   }
+  },
+  "recent__nofe": {
+   "lpm": {
+    "change_pp": 1.231,
+    "se_pp": 0.759,
+    "pre_gap_pp": 2.447
+   },
+   "logit": {
+    "change": 0.117467,
+    "se": 0.043975,
+    "z": 2.67,
+    "upper_limit": 0.189806,
+    "relative_widening_not_excluded": 0.209015,
+    "lower_limit": 0.045128,
+    "pre_coef": 0.125181,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.105602,
+    "se": 0.034393,
+    "z": 3.07,
+    "upper_limit": 0.162178,
+    "relative_widening_not_excluded": 0.17607,
+    "lower_limit": 0.049025,
+    "pre_coef": 0.091811,
+    "converged": true
+   }
+  },
+  "recent__fe": {
+   "lpm": {
+    "change_pp": 0.04,
+    "se_pp": 0.768,
+    "pre_gap_pp": 1.438
+   },
+   "logit": {
+    "change": 0.024698,
+    "se": 0.044878,
+    "z": 0.55,
+    "upper_limit": 0.098523,
+    "relative_widening_not_excluded": 0.10354,
+    "lower_limit": -0.049126,
+    "pre_coef": 0.07377,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.024778,
+    "se": 0.034532,
+    "z": 0.72,
+    "upper_limit": 0.081583,
+    "relative_widening_not_excluded": 0.085004,
+    "lower_limit": -0.032027,
+    "pre_coef": 0.053713,
+    "converged": true
+   }
+  }
+ },
+ "relative_gaps": {
+  "any": {
+   "clean_rate_pre": 0.251714,
+   "clean_rate_post": 0.170416,
+   "exposed_rate_pre": 0.269724,
+   "exposed_rate_post": 0.188815,
+   "gap_pp_pre": 1.801,
+   "gap_pp_post": 1.84,
+   "relative_gap_pre": 0.071551,
+   "relative_gap_post": 0.107966,
+   "pp_change_observed_unadjusted": 0.039,
+   "pp_change_implied_by_proportional_risk": -0.582,
+   "observed_minus_implied_pp": 0.621,
+   "log_rr_change_from_rates": 0.033419
+  },
+  "recent": {
+   "clean_rate_pre": 0.254464,
+   "clean_rate_post": 0.168504,
+   "exposed_rate_pre": 0.278932,
+   "exposed_rate_post": 0.20528,
+   "gap_pp_pre": 2.447,
+   "gap_pp_post": 3.678,
+   "relative_gap_pre": 0.096157,
+   "relative_gap_post": 0.218246,
+   "pp_change_observed_unadjusted": 1.231,
+   "pp_change_implied_by_proportional_risk": -0.827,
+   "observed_minus_implied_pp": 2.057,
+   "log_rr_change_from_rates": 0.105602
+  }
+ },
+ "preregistration_check": {
+  "passed": 13,
+  "total": 15,
+  "items": {
+   "NE1_any_nofe_logrr_in_[0.02,0.06]": true,
+   "NE1_any_nofe_se_in_[0.04,0.07]": false,
+   "NE1_any_nofe_z_below_1.5": true,
+   "NE1_any_fe_logrr_in_[0.03,0.12]": true,
+   "NE1_any_fe_upper_limit_in_[0.10,0.22]": true,
+   "NE1_recent_nofe_logrr_in_[0.08,0.14]": true,
+   "NE1_recent_nofe_z_in_[1.5,2.5]": false,
+   "NE1_recent_fe_logrr_in_[0.02,0.12]": true,
+   "NE1_recent_fe_z_below_1.5": true,
+   "NE1_logit_poisson_within_0.03_every_cell": true,
+   "NE1_implied_pp_any_-0.58": true,
+   "NE1_implied_pp_recent_-0.83": true,
+   "NE1_bugfirst_no_z_above_4": true,
+   "NE1_bugfirst_fe_sign_matches_pp": true,
+   "NE1_bugfirst_logit_poisson_within_0.1": true
+  }
+ }
+}

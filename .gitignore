@@ -3,3 +3,4 @@ data/*.csv.gz
 data/*.parquet
 __pycache__/
 *.pyc
+code/audit_prose_not_in_tables.txt

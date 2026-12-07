@@ -1,6 +1,6 @@
-# Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure
+# Restatement Clustering in the Board Interlock Network Is in Place Before the Director Arrives
 
-Replication code for the manuscript of that title (Kim and Woo, 2026; submitted to *The British Accounting Review*).
+Replication code for the manuscript of that title (Kim and Woo, 2026; submitted to *Social Networks*). Earlier releases carry the title of the superseded accounting-journal version, "Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure".
 
 This repository contains the code that builds the dated, directed board-interlock network from Audit Analytics board-member events,
 estimates every number in the manuscript, generates every table and figure from the results JSON files, and audits the manuscript's
@@ -23,10 +23,18 @@ python code/rebuild_k_timing.py --sample artifacts --suffix _art_name  --aux-fil
 python code/rebuild_k_timing.py --sample artifacts --suffix _art_noest --aux-file ... --person-key name_mid --drop-estimated-dates               # variant
 python code/rebuild_l_identification.py --suffix _art --max-firms 0      # identification layer (latent exposure, falsification, event study, bounds)
 python code/rebuild_m_icfr.py --suffix _art                              # SOX 404 outcome; appointment-level analysis
-python code/make_tables_k.py; python code/make_tables_l.py; python code/make_tables_m.py; python code/make_definitions.py   # tables and figures
+python code/rebuild_n_sorting.py --suffix _art                           # module N (2026-12): appointment equation, where experienced directors go, partitions, five-year windows, revelation lag
+python code/rebuild_n_cotiming.py --suffix _art                          # co-timing of connected firms' onsets against pseudo-origin benchmarks (industry, auditor, prior filing, fiscal-year end, onset count), two-way SEs
+python code/rebuild_n_reviewer.py --suffix _art                          # Gelbach decomposition of the pre-formation gap, origin controls, mature cohorts, interaction contrasts
+python code/rebuild_n_contamination.py --suffix _art; python code/rebuild_n_observability.py --suffix _art; python code/rebuild_n_eventtime.py --suffix _art; python code/rebuild_n_inference.py --suffix _art
+python code/rebuild_n_relative.py --suffix _art                          # the pre/post comparison on a relative scale (logit and Poisson/log-relative-risk forms of the stacked model)
+python code/count_event_flow.py; python code/opinion_filing_lag.py       # the Data-section event counts and the SOX 404 opinion lag
+python code/check_claims_n6.py --suffix _art                             # sentence-level claims asserted on the result files (fails if one no longer holds)
+python code/make_tables_k.py; python code/make_tables_l.py; python code/make_tables_m.py; python code/make_tables_n.py; python code/make_prereg_ledger.py; python code/make_definitions.py; python code/split_table_notes.py   # tables and figures
 python code/audit_numbers_k.py                                           # every number in the prose traced to a JSON value
 python code/reproduce_headlines.py                                       # independent re-estimation of the headline numbers
 ```
+Every module added after the design was fixed was run against expected ranges written down beforehand; the memos and outcome notes are reproduced in the manuscript's Appendix C (`make_prereg_ledger.py` builds its table from the `preregistration_check*` blocks of the result files).
 `PRIMARY_SUFFIX` (default `_art`) selects the primary sample for the generators and audits.
 
 - `code/make_figures_design_network.py` draws the design schematic (Figure 3) and the network snapshot and ego networks (Figure 2) from the primary-sample edge lifecycles, tenure spells and restatement records, and writes the counts it prints to `results_rebuild/N_figures_design_network.json`.
@@ -35,7 +43,8 @@ python code/reproduce_headlines.py                                       # indep
 ## Releases and archive
 - `v1.0` (2026-03-05): code of a superseded version of the paper, submitted to another journal under a different title; archived at Zenodo 10.5281/zenodo.18872817.
 - `v2.0-results` (2026-10-15): the code state that produced every result in the present manuscript.
-- `v2.0` (2026-10-23): the archived submission release — the code of `v2.0-results` plus the final manuscript generators (`make_tables_*.py`, `make_definitions.py`, `split_table_notes.py`, `make_figures_design_network.py`), the numeric audit and documentation; Zenodo version DOI: 10.5281/zenodo.23584371 (https://doi.org/10.5281/zenodo.23584371). Concept DOI (always resolves to the latest version): 10.5281/zenodo.18872816.
+- `v3.0` (2026-12): the Social Networks submission — module N (sorting, co-timing, decomposition, contamination, observability, event time, inference, relative scale), the sentence-level claim checker, the pre-registration ledger generator and the regenerated figures; Zenodo version DOI: [to be inserted after the release].
+- `v2.0` (2026-10-23): the archived submission release of the accounting-journal version — the code of `v2.0-results` plus the final manuscript generators (`make_tables_*.py`, `make_definitions.py`, `split_table_notes.py`, `make_figures_design_network.py`), the numeric audit and documentation; Zenodo version DOI: 10.5281/zenodo.23584371 (https://doi.org/10.5281/zenodo.23584371). Concept DOI (always resolves to the latest version): 10.5281/zenodo.18872816.
 
 ## Licence
 MIT (see `LICENSE`). The data are licensed by their providers and are not included.

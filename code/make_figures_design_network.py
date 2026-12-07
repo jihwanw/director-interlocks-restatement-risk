@@ -166,7 +166,7 @@ log["K7_ego_ecolab"] = ego_panel(ax1, ECOLAB, T_ECO, "Ecolab", TORO, "Toro", "(b
 log["K7_ego_k12"] = ego_panel(ax2, K12, T_K12, "K12", MUFG, "MUFG Americas", "(c) K12's two-step neighbourhood, 13 Apr 2017")
 from matplotlib.lines import Line2D
 handles = [Line2D([], [], marker="o", ls="none", color="#c44e52", label="filed a restatement in the previous 5 years"),
-           Line2D([], [], marker="o", ls="none", color="#dd8452", label="misstated period under way, not yet filed"),
+           Line2D([], [], marker="o", ls="none", color="#dd8452", label="misstated period begun, not yet filed (under way or ended)"),   # 2026-12-05: latent_at() colours begin <= date < filing, so the period may already have ended
            Line2D([], [], marker="o", ls="none", color="#9aa5b1", label="neither"),
            Line2D([], [], color="black", marker=">", ls="-", label="appointment direction (origin to destination) for the focal firm's ties")]
 fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8.5, frameon=False, bbox_to_anchor=(0.5, -0.02))

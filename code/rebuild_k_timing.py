@@ -94,6 +94,8 @@ if _args.aux_file:
     dirs = dirs.drop(columns=["k"])
 n_events_all = len(dirs)
 bd = dirs[dirs["is_bdmem_pers"] == 1].copy()
+N_NON_BOARD_MEMBER_EVENTS = int(n_events_all - len(bd))                                   # 2026-12-05: the two counts the Data section states are now recorded
+N_BOARD_EVENTS_NOT_START_OR_END = int((~bd["action"].isin(START_ACTIONS | END_ACTIONS)).sum())   #   (they were hand-typed and allowlisted in audit_numbers_k.py)
 bd = bd[bd["action"].isin(START_ACTIONS | END_ACTIONS)]
 KEYSTATS = {"mode": _args.person_key}
 if _args.person_key == "name_mid":
@@ -236,7 +238,7 @@ edf.to_csv(f"data/edge_lifecycles_k{SUFFIX}.csv", index=False)
 ten.to_csv(f"data/tenure_spells_k{SUFFIX}.csv", index=False)
 inwin = edf[(edf.birth_year >= FORM_LO) & (edf.birth_year <= FORM_HI)]
 OUT["K0_edges"] = {"spells": int(len(ten)), "departure_events_without_observed_appointment": int(N_DEPARTURE_WITHOUT_APPOINTMENT),
-                   "event_flow": {"all_dno_events": int(n_events_all), "board_member_start_or_end_events": int(len(bd)), "start_events": int(bd["is_start"].sum()), "end_events": int((~bd["is_start"]).sum()),
+                   "event_flow": {"all_dno_events": int(n_events_all), "non_board_member_events_removed": N_NON_BOARD_MEMBER_EVENTS, "board_member_events_not_start_or_end_unused": N_BOARD_EVENTS_NOT_START_OR_END, "board_member_start_or_end_events": int(len(bd)), "start_events": int(bd["is_start"].sum()), "end_events": int((~bd["is_start"]).sum()),
                                   "repeat_start_events_ignored": int(N_REPEAT_START_IGNORED), "spells_closed_by_a_departure": int((~ten["censored"]).sum()), "spells_open_at_horizon": int(ten["censored"].sum()),
                                   "departures_on_the_appointment_day_ignored": int(N_DEPARTURE_SAME_DAY_IGNORED), "departures_after_horizon_spell_censored": int(N_DEPARTURE_AFTER_HORIZON),
                                   "appointments_after_horizon_no_spell": int(N_START_AFTER_HORIZON), "zero_duration_spells_dropped": int(N_ZERO_DURATION_SPELLS)}, "person_key": KEYSTATS, "aux_merge": AUX, "edge_lifecycles_all": int(len(edf)), "edge_lifecycles_2004_2023": int(len(inwin)),
