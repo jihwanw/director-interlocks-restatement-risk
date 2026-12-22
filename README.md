@@ -1,6 +1,6 @@
 # Restatement Clustering in the Board Interlock Network Begins Before the Director Arrives
 
-Replication code for the manuscript of that title (Kim and Woo, 2026; submitted to *Social Networks*). Earlier releases carry the title of the superseded accounting-journal version, "Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure".
+Replication code for the manuscript of that title (Kim and Woo, 2026; submitted to *International Review of Economics & Finance*). Release v3.0 carries the earlier title "Restatement Clustering in the Board Interlock Network Is in Place Before the Director Arrives"; releases v1.0 and v2.0 carry the title of the superseded accounting-journal version, "Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure".
 
 This repository contains the code that builds the dated, directed board-interlock network from Audit Analytics board-member events,
 estimates every number in the manuscript, generates every table and figure from the results JSON files, and audits the manuscript's
