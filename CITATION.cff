@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the manuscript and the archived release."
-title: "Restatement Clustering in the Board Interlock Network Is in Place Before the Director Arrives (replication code)"
+title: "Restatement Clustering in the Board Interlock Network Begins Before the Director Arrives (replication code)"
 type: software
 authors:
   - family-names: Kim
@@ -13,13 +13,16 @@ authors:
     affiliation: "Amazon Web Services, Seoul, Republic of Korea"
 license: MIT
 repository-code: "https://github.com/jihwanw/director-interlocks-restatement-risk"
-version: "3.0"
-date-released: 2026-12-07
+version: "3.1"
+date-released: 2026-12-22
 doi: 10.5281/zenodo.18872816
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25519046
+    description: "Version DOI of release v3.1 (International Review of Economics & Finance submission)"
+  - type: doi
     value: 10.5281/zenodo.24919102
-    description: "Version DOI of release v3.0 (Social Networks submission)"
+    description: "Version DOI of release v3.0 (superseded Social Networks submission)"
   - type: doi
     value: 10.5281/zenodo.23584371
     description: "Version DOI of release v2.0 (superseded accounting-journal version)"

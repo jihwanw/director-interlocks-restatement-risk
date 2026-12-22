@@ -1,0 +1,67 @@
+{
+  "full_any_unadj": {
+    "pre_gap_pp": 1.801,
+    "change_pp": 0.039,
+    "se_pp": 0.824,
+    "upper95_pp": 1.3943593886080128,
+    "share_pre_point": 0.978804347826087,
+    "share_pre_at_upper": 0.563629871000071
+  },
+  "full_any_fe": {
+    "pre_gap_pp": 1.811,
+    "change_pp": 0.192,
+    "se_pp": 0.816,
+    "upper95_pp": 1.534200559592401,
+    "share_pre_point": 0.9041437843235146,
+    "share_pre_at_upper": 0.5413726225792163
+  },
+  "full_recent_fe": {
+    "pre_gap_pp": 1.438,
+    "change_pp": 0.04,
+    "se_pp": 0.768,
+    "upper95_pp": 1.3032475854987304,
+    "share_pre_point": 0.972936400541272,
+    "share_pre_at_upper": 0.524578665424844
+  },
+  "mature_any_unadj": {
+    "pre_gap_pp": 1.646,
+    "change_pp": 0.691,
+    "se_pp": 0.957,
+    "upper95_pp": 2.2651249209925584,
+    "share_pre_point": 0.7043217800599059,
+    "share_pre_at_upper": 0.42085078673024867
+  },
+  "mature_any_fe": {
+    "pre_gap_pp": 1.721,
+    "change_pp": 0.988,
+    "se_pp": 0.95,
+    "upper95_pp": 2.550610945603898,
+    "share_pre_point": 0.6352897748246585,
+    "share_pre_at_upper": 0.40289249697965973
+  },
+  "mature_recent_unadj": {
+    "pre_gap_pp": 1.589,
+    "change_pp": 1.496,
+    "se_pp": 0.854,
+    "upper95_pp": 2.900704997416557,
+    "share_pre_point": 0.5150729335494327,
+    "share_pre_at_upper": 0.35392080346355365
+  },
+  "mature_recent_fe": {
+    "pre_gap_pp": 1.167,
+    "change_pp": 0.929,
+    "se_pp": 0.885,
+    "upper95_pp": 2.3846954598520527,
+    "share_pre_point": 0.5567748091603053,
+    "share_pre_at_upper": 0.3285754685872228
+  },
+  "summary": {
+    "mature_share_point_min": 0.5150729335494327,
+    "mature_share_point_max": 0.7043217800599059,
+    "mature_share_at_upper_min": 0.3285754685872228,
+    "mature_share_at_upper_max": 0.42085078673024867,
+    "mature_all_changes_positive": true,
+    "most_holds_on_point_estimates": true,
+    "most_holds_at_upper_limits": false
+  }
+}

@@ -1,4 +1,4 @@
-# Restatement Clustering in the Board Interlock Network Is in Place Before the Director Arrives
+# Restatement Clustering in the Board Interlock Network Begins Before the Director Arrives
 
 Replication code for the manuscript of that title (Kim and Woo, 2026; submitted to *Social Networks*). Earlier releases carry the title of the superseded accounting-journal version, "Director Interlocks and Restatement Risk: Appointment, Disclosure, and Departure".
 
@@ -43,6 +43,7 @@ Every module added after the design was fixed was run against expected ranges wr
 ## Releases and archive
 - `v1.0` (2026-03-05): code of a superseded version of the paper, submitted to another journal under a different title; archived at Zenodo 10.5281/zenodo.18872817.
 - `v2.0-results` (2026-10-15): the code state that produced every result in the present manuscript.
+- `v3.1` (2026-12-22): the International Review of Economics & Finance submission, retitled "Restatement Clustering in the Board Interlock Network Begins Before the Director Arrives". Generator changes only, no estimate changes: the learning row of the verdict table reports the internal-control narrowing for recent exposure; the Panel C header of the clean-destination table states which subsample the size-tercile table uses; Figure K7 labels the origin with a leader line and its legend says that arrows are appointments to the focal firm; `code/title_share.py` computes the pre-existing share of the post-formation gap (`results_rebuild/T_title_share.json`). Zenodo version DOI: 10.5281/zenodo.25519046 (https://doi.org/10.5281/zenodo.25519046).
 - `v3.0` (2026-12-07; tag v3.0 = commit 1e75dcb): the Social Networks submission — module N (sorting, co-timing, decomposition, contamination, observability, event time, inference, relative scale), the sentence-level claim checker, the pre-registration ledger generator and the regenerated figures; Zenodo version DOI: 10.5281/zenodo.24919102 (https://doi.org/10.5281/zenodo.24919102).
 - `v2.0` (2026-10-23): the archived submission release of the accounting-journal version — the code of `v2.0-results` plus the final manuscript generators (`make_tables_*.py`, `make_definitions.py`, `split_table_notes.py`, `make_figures_design_network.py`), the numeric audit and documentation; Zenodo version DOI: 10.5281/zenodo.23584371 (https://doi.org/10.5281/zenodo.23584371). Concept DOI (always resolves to the latest version): 10.5281/zenodo.18872816.
 

@@ -145,7 +145,8 @@ def ego_panel(ax, focal, date, label_focal, origin=None, label_origin=None, titl
         if o == other:   # focal appointed the director from `other`
             ax.add_patch(FancyArrowPatch(pos[other], pos[focal], arrowstyle="-|>", mutation_scale=12, lw=1.0, color="black", shrinkA=6, shrinkB=10))
     ax.annotate(label_focal, pos[focal], xytext=(9, 9), textcoords="offset points", fontsize=8.5, fontweight="bold", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
-    if origin and origin in pos: ax.annotate(label_origin, pos[origin], xytext=(8, -12), textcoords="offset points", fontsize=8.5, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+    if origin and origin in pos: ax.annotate(label_origin, pos[origin], xytext=(22, 22), textcoords="offset points", fontsize=8.5, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
+                                             arrowprops=dict(arrowstyle="-", lw=0.7, color="black", shrinkA=0, shrinkB=4))   # 2026-12-22: leader line to the origin node
     ax.set_title(title, fontsize=9.5); ax.axis("off")
     return {"date": str(date.date()), "one_step": len(one), "two_step": len(two),
             "one_step_recent": int(sum(recent_restater(n, date) for n in one)), "one_step_latent": int(sum(latent_at(n, date) and not recent_restater(n, date) for n in one)),
@@ -168,7 +169,7 @@ from matplotlib.lines import Line2D
 handles = [Line2D([], [], marker="o", ls="none", color="#c44e52", label="filed a restatement in the previous 5 years"),
            Line2D([], [], marker="o", ls="none", color="#dd8452", label="misstated period begun, not yet filed (under way or ended)"),   # 2026-12-05: latent_at() colours begin <= date < filing, so the period may already have ended
            Line2D([], [], marker="o", ls="none", color="#9aa5b1", label="neither"),
-           Line2D([], [], color="black", marker=">", ls="-", label="appointment direction (origin to destination) for the focal firm's ties")]
+           Line2D([], [], color="black", marker=">", ls="-", label="appointment to the focal firm (arrow from the origin board)")]
 fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8.5, frameon=False, bbox_to_anchor=(0.5, -0.02))
 plt.tight_layout(rect=(0, 0.04, 1, 1)); plt.savefig(FIG / "figK7_network.pdf"); plt.close(); print("wrote figK7_network.pdf")
 
