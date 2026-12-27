@@ -60,6 +60,7 @@ _ap.add_argument("--person-key", default="name", choices=["name", "name_mid"], h
 _ap.add_argument("--drop-estimated-dates", action="store_true", help="drop tenure spells whose start or end event carries is_effective_date_estimate = 1")
 _ap.add_argument("--sample", default="cap", choices=["cap", "artifacts"], help="cap = drop directors with more than --max-firms firms; artifacts = keep every director, drop lifecycles with a sponsor-family/fund/REIT or shell/blank-check registrant and (unless --keep-common-surnames) directors whose surname is shared by more than 150 names")
 _ap.add_argument("--keep-common-surnames", action="store_true")
+_ap.add_argument("--drop-appointments", default="", help="Module Q2 (2026-12-25): CSV of destination appointments (director, dst, birth) whose proxy-reported board start is earlier than the feed date; lifecycles they date are dropped")
 _args = _ap.parse_args()
 MAX_FIRMS, SUFFIX = _args.max_firms, _args.suffix
 HORIZON = pd.Timestamp("2025-12-31")      # last date with complete D&O and restatement coverage used here
@@ -233,6 +234,14 @@ if _args.sample == "artifacts":
 elif MAX_FIRMS > 0:
     edf = edf[edf.director_firms <= MAX_FIRMS].copy()
     log(f"cap: keeping directors with <= {MAX_FIRMS} firms -> {len(edf):,} edges")
+if _args.drop_appointments:   # Module Q2: drop lifecycles dated by a destination appointment that proxy statements show began earlier (PREREG_Q2, sha256 b8b1610f...)
+    _dq = pd.read_csv(_args.drop_appointments, dtype=str)
+    _dkeys = set(zip(_dq["director"], _dq["dst"].str.lstrip("0"), pd.to_datetime(_dq["birth"])))
+    _dst_ = [b_ if o_ == a_ else (a_ if o_ == b_ else None) for a_, b_, o_ in zip(edf.company_a, edf.company_b, edf.origin)]
+    _hit = pd.Series([(d_, str(x_).lstrip("0"), t_) in _dkeys for d_, x_, t_ in zip(edf.director, _dst_, edf.edge_birth)], index=edf.index)
+    SAMPLE_DEF["q2_drop_appointments"] = {"n_listed": int(len(_dkeys)), "lifecycles_dropped": int(_hit.sum())}
+    edf = edf[~_hit].copy()
+    log(f"Q2: dropped {int(_hit.sum()):,} lifecycles dated by a misdated destination appointment ({len(_dkeys):,} listed)")
 SAMPLE_DEF["n_lifecycles_after"] = int(len(edf)); OUT["sample_definition"] = SAMPLE_DEF
 edf.to_csv(f"data/edge_lifecycles_k{SUFFIX}.csv", index=False)
 ten.to_csv(f"data/tenure_spells_k{SUFFIX}.csv", index=False)

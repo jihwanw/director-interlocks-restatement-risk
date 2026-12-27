@@ -1,0 +1,82 @@
+{
+ "generated": "2026-12-26 22:25",
+ "prereg": "reviews/ten_round/PREREG_Q4_flag_validation_2026-12-26.md (sha256 c3d0df7f\u2026)",
+ "units": {
+  "flagged": 1803,
+  "control": 500
+ },
+ "A_earlier_proxy": {
+  "flagged": {
+   "n": 1803,
+   "supported": 1598,
+   "contradicted": 37,
+   "undetermined": 168,
+   "determined_share": 0.9068,
+   "supported_share_of_determined": 0.9774,
+   "wilson95": [
+    0.969,
+    0.9835
+   ]
+  },
+  "control": {
+   "n": 500,
+   "supported": 24,
+   "contradicted": 393,
+   "undetermined": 83,
+   "determined_share": 0.834,
+   "supported_share_of_determined": 0.0576,
+   "wilson95": [
+    0.039,
+    0.0842
+   ]
+  }
+ },
+ "B_feed_record": {
+  "found_event": {
+   "flagged": 1.0,
+   "control": 1.0,
+   "difference": 0.0,
+   "se": 0.0
+  },
+  "role_title": {
+   "flagged": 0.0244,
+   "control": 0.016,
+   "difference": 0.0084,
+   "se": 0.0067
+  },
+  "earlier_event": {
+   "flagged": 0.1814,
+   "control": 0.02,
+   "difference": 0.1614,
+   "se": 0.011
+  }
+ },
+ "C_second_reader": {
+  "model": "us.openai.gpt-6.2-astra",
+  "n_flagged": 1803,
+  "n_control": 500,
+  "flagged_also_earlier": 0.99,
+  "flagged_wilson95": [
+   0.9843,
+   0.9937
+  ],
+  "flagged_no_verified_year": 0.0083,
+  "control_earlier": 0.0,
+  "kappa": 0.9773
+ },
+ "preregistration_check": {
+  "items": {
+   "A_flagged_determined_share_in_[0.40,0.85]": false,
+   "A_precision_in_[0.75,0.97]": false,
+   "A_control_fp_in_[0.01,0.10]": true,
+   "BUG_A_precision_ge_0.30_and_control_fp_le_0.40": true,
+   "B_role_title_flagged_minus_control_ge_0.03": false,
+   "B_earlier_event_higher_for_flagged": true,
+   "C_agreement_in_[0.75,0.97]": false,
+   "C_control_earlier_lt_0.08": true,
+   "C_kappa_in_[0.6,0.95]": false
+  },
+  "passed": 4,
+  "total": 9
+ }
+}

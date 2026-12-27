@@ -9,155 +9,155 @@
   "N_inference_art.json"
  ],
  "claims": {
-  "C1_a_third_of_same_auditor_excess_disappears": {
-   "sentence": "a third of the same-auditor excess disappears when the benchmark firm is a client of the same auditor",
+  "C1_share_of_same_auditor_excess_removed": {
+   "sentence": "about 45 percent of the same-auditor excess disappears when the benchmark firm is a client of the same auditor",
    "holds": true,
-   "evidence": "attenuation {'mean': 0.0285, 'se': 0.0062, 'n': 839} / SIC-matched excess 0.077 = 0.370 on the 839 pairs with both benchmarks"
+   "evidence": "attenuation {'mean': 0.0358, 'se': 0.0072, 'n': 745} / SIC-matched excess 0.0799 = 0.448 on the 745 pairs with both benchmarks"
   },
   "C2_same_auditor_remains_above_different_auditor": {
-   "sentence": "the rest remains and exceeds the different-auditor excess under the same benchmark by about 1.4 standard errors",
+   "sentence": "the rest remains and exceeds the different-auditor excess under the same benchmark by 2.9 points (SE 2.2), about 1.3 standard errors",
    "holds": true,
-   "evidence": "diff 2.87 pp, SE 2.03, t 1.41 (independence SE)"
+   "evidence": "diff 2.85 pp, SE 2.22, t 1.28 (independence SE)"
   },
   "C3_all_pairs_auditor_matched_lower_than_sic_matched_same_pairs": {
    "sentence": "the auditor-matched benchmark lowers the all-pairs excess (same pairs)",
    "holds": true,
-   "evidence": "0.0264 < 0.0402 on 3690 pairs"
+   "evidence": "0.022 < 0.04 on 3319 pairs"
   },
   "C4_dst_after_lean_reverses__all": {
    "sentence": "the lean of destination onsets after origin onsets reverses once the benchmark shares the origin's prior-filing status (all connected pairs)",
    "holds": true,
-   "evidence": "SIC-matched excess +2.55 pp, prior-filing-matched -1.72 pp"
+   "evidence": "SIC-matched excess +3.18 pp, prior-filing-matched -1.31 pp"
   },
   "C4_dst_after_lean_reverses__share_none_of_sic2_state_auditor": {
    "sentence": "the lean of destination onsets after origin onsets reverses once the benchmark shares the origin's prior-filing status (pairs sharing nothing)",
    "holds": true,
-   "evidence": "SIC-matched excess +2.05 pp, prior-filing-matched -2.00 pp"
+   "evidence": "SIC-matched excess +2.88 pp, prior-filing-matched -1.40 pp"
   },
   "C5_same_auditor_dst_after_more_negative_not_reversal": {
    "sentence": "for pairs sharing an auditor the destination-after excess is negative under the prior-filing-matched benchmark (no reversal claimed)",
    "holds": true,
-   "evidence": "-4.60 pp"
+   "evidence": "-3.62 pp"
   },
-  "C6_share_none_cotiming_excess_range_0.7_to_3.4": {
-   "sentence": "a co-timing excess of 0.7 to 3.4 points, depending on the benchmark, in pairs sharing none of industry, state or auditor (eleven benchmarks: industry-matched, the eight alternative pools and the 100-draw benchmark)",
+  "C6_share_none_cotiming_excess_range": {
+   "sentence": "a co-timing excess of 0.6 to 3.4 points, depending on the benchmark, in pairs sharing none of industry, state or auditor (eleven benchmarks: industry-matched, the eight alternative pools and the 100-draw benchmark)",
    "holds": true,
-   "evidence": "values [3.42, 2.43, 1.61, 2.25, 1.82, 1.16, 3.3, 1.73, 1.86, 0.69, 3.43]"
+   "evidence": "values [3.36, 1.99, 1.36, 0.98, 1.06, 0.59, 2.46, 1.2, 1.32, 0.79, 3.16]"
   },
   "C1b_attenuation_precisely_estimated": {
    "sentence": "the same-auditor attenuation under the auditor-matched benchmark is precisely estimated (|t| > 3)",
    "holds": true,
-   "evidence": "2.85 (0.62)"
+   "evidence": "3.58 (0.72)"
   },
   "C4b_reversal_difference_precise": {
    "sentence": "the prior-filing condition moves the benchmark's destination-after share by about 4 points (SE 0.3)",
    "holds": true,
-   "evidence": "4.16 (0.30)"
+   "evidence": "4.39 (0.31)"
   },
   "C32_interaction_contrasts_text": {
-   "sentence": "same-minus-different contrasts from one regression: industry 2.0 (SE 1.4) and auditor 3.7 (1.7) for any exposure; 3.1 (1.4) and 4.8 (1.5) for recent",
+   "sentence": "same-minus-different contrasts from one regression: industry 1.3 (SE 1.4) and auditor 4.1 (1.7) for any exposure; 2.1 (1.4) and 5.3 (1.6) for recent; only the auditor contrasts exceed 1.96 standard errors",
    "holds": true,
-   "evidence": "{'sic2__pre_onset_gap_any': (2.028, 1.379), 'sic2__pre_onset_gap_recent': (3.054, 1.397), 'state__pre_onset_gap_any': (0.489, 1.596), 'state__pre_onset_gap_recent': (2.381, 1.562), 'auditor__pre_onset_gap_any': (3.674, 1.695), 'auditor__pre_onset_gap_recent': (4.824, 1.545)}"
+   "evidence": "{'sic2__pre_onset_gap_any': (1.341, 1.396), 'sic2__pre_onset_gap_recent': (2.13, 1.414), 'state__pre_onset_gap_any': (0.371, 1.631), 'state__pre_onset_gap_recent': (2.718, 1.607), 'auditor__pre_onset_gap_any': (4.059, 1.744), 'auditor__pre_onset_gap_recent': (5.342, 1.616)}"
   },
-  "C33_RV_from_FWL_about_0.008_and_0.007": {
-   "sentence": "robustness values of about 0.008 and 0.007 from the FWL partial R-squared (0.0068 and 0.0056 from the cluster-robust t statistic)",
+  "C33_RV_from_FWL": {
+   "sentence": "robustness values of about 0.007 and 0.005 from the FWL partial R-squared (0.0054 and 0.004 from the cluster-robust t statistic); all below 0.01",
    "holds": true,
-   "evidence": "0.0083, 0.0070"
+   "evidence": "0.0070, 0.0055"
   },
   "C35_same_industry_cotiming_bound": {
-   "sentence": "the same-industry co-timing excess (1.8, SE 2.0) has a one-sided upper limit of 5.2 points, above the all-pairs excess of 4.3, so it neither shows synchronisation nor excludes one as large as the all-pairs excess",
+   "sentence": "the same-industry co-timing excess (1.3, SE 2.2) has a one-sided upper limit of 4.9 points, above the all-pairs excess of 4.3, so it neither shows synchronisation nor excludes one as large as the all-pairs excess",
    "holds": true,
-   "evidence": "upper 5.17; all-pairs 4.34; t 0.90"
+   "evidence": "upper 4.88; all-pairs 4.28; t 0.57"
   },
-  "C7_quarter_of_gap_all_pairs_third_linked": {
-   "sentence": "observed sorting covariates account for a quarter of the 1.8-point any-exposure gap on all pairs (0.24) and a third of the 1.27-point gap among Compustat-linked destinations (0.31)",
+  "C7_quarter_of_gap_all_pairs_and_linked": {
+   "sentence": "observed sorting covariates account for about a quarter of the 1.9-point any-exposure gap on all pairs (0.23) and of the 1.31-point gap among Compustat-linked destinations (0.24)",
    "holds": true,
-   "evidence": "shares [0.237, 0.309]; baselines 1.811, 1.272"
+   "evidence": "shares [0.227, 0.238]; baselines 1.89, 1.308"
   },
-  "C7b_recent_exposure_14_to_22_pct": {
-   "sentence": "14 to 22 percent for recent exposure",
+  "C7b_recent_exposure_share_range": {
+   "sentence": "12 to 19 percent for recent exposure",
    "holds": true,
-   "evidence": "shares [0.143, 0.225]"
+   "evidence": "shares [0.125, 0.188]"
   },
   "C7c_recent_not_quarter_to_third": {
    "sentence": "the 'quarter to a third' sentence is scoped to any exposure (recent exposure is below a quarter)",
    "holds": true,
-   "evidence": "recent shares [0.143, 0.225]"
+   "evidence": "recent shares [0.125, 0.188]"
   },
   "C8_record_at_appointment_overlaps_outcome": {
    "sentence": "holding the record at the appointment fixed removes most of the outcome (share > 1, residual negative)",
    "holds": true,
-   "evidence": "share 1.327, full -0.45"
+   "evidence": "share 1.342, full -0.486"
   },
   "C9_filing_rates_imply_overlap": {
-   "sentence": "78 and 52 percent of destinations that filed in the previous 12 months / months 13-36 have a pre-window onset; 64 percent of pre-window onsets were filed before the appointment",
+   "sentence": "78 and 52 percent of destinations that filed in the previous 12 months / months 13-36 have a pre-window onset; 65 percent of pre-window onsets were filed before the appointment",
    "holds": true,
-   "evidence": "0.7799, 0.5233, 0.6422"
+   "evidence": "0.777, 0.5223, 0.6493"
   },
   "C10_exposed_pairs_less_often_same_industry": {
-   "sentence": "exposed pairs are 8.5 points less often in the same industry",
+   "sentence": "exposed pairs are 8.4 points less often in the same industry",
    "holds": true,
-   "evidence": "gamma -0.0848"
+   "evidence": "gamma -0.0841"
   },
   "C11_feed_age_works_the_other_way": {
    "sentence": "the destination's years in the feed work the other way (negative contribution, any and recent)",
    "holds": true,
-   "evidence": "-0.476, -0.149"
+   "evidence": "-0.468, -0.132"
   },
   "C12_residual_sits_in_shared_circles": {
    "sentence": "the remainder sits within shared industries (2.8) and shared auditors (4.4), above the different-industry, different-auditor and share-nothing residuals",
    "holds": true,
-   "evidence": "same_sic2 2.814, diff_sic2 0.949, same_aud 4.379, diff_aud 1.215, none 0.634"
+   "evidence": "same_sic2 2.4, diff_sic2 1.244, same_aud 4.782, diff_aud 1.187, none 0.793"
   },
   "C13_record_coefficient_not_an_age_artefact__exposed": {
    "sentence": "the record coefficient is not an artefact of the origin's age in the feed (falls by less than a third)",
    "holds": true,
-   "evidence": "6.076 -> 5.453 (10% fall)"
+   "evidence": "6.128 -> 5.418 (12% fall)"
   },
   "C13_record_coefficient_not_an_age_artefact__exposed5y": {
    "sentence": "the record coefficient is not an artefact of the origin's age in the feed (falls by less than a third)",
    "holds": true,
-   "evidence": "4.516 -> 4.471 (1% fall)"
+   "evidence": "3.766 -> 3.716 (1% fall)"
   },
   "C14_origin_feed_age_positive_any": {
    "sentence": "older origins have had more time to restate (origin feed age coefficient positive, any exposure)",
    "holds": true,
-   "evidence": "4.666"
+   "evidence": "4.642"
   },
   "C15_origin_size_carries_what_destination_size_carried": {
    "sentence": "the origin's size now carries what the destination's size carried before",
    "holds": true,
-   "evidence": "src 1.129, 1.834; dst 0.129, 0.033"
+   "evidence": "src 1.059, 1.796; dst 0.149, 0.025"
   },
   "C16_mature_ordering_unchanged": {
    "sentence": "the ordering before the appointment is unchanged in the cohorts formed by 2019 (auditor > industry > share-nothing)",
    "holds": true,
-   "evidence": "5.401 > 3.394 > 0.64"
+   "evidence": "6.08 > 2.677 > 0.919"
   },
   "C17_mature_share_none_post_gap_larger_than_full": {
    "sentence": "the post-formation gap in the pairs that share nothing is larger where windows are complete (1.6 vs 0.47)",
    "holds": true,
-   "evidence": "1.562 vs 0.465"
+   "evidence": "1.028 vs -0.033"
   },
-  "C18_mature_post_gaps_outside_circles_2.0_both": {
-   "sentence": "outside shared industries and shared auditors the mature-cohort post gap is 2.0 (SE 0.8) in both partitions",
+  "C18_mature_post_gaps_outside_circles": {
+   "sentence": "outside shared industries and shared auditors the mature-cohort post gap is 1.7 (SE 0.8) and 1.6 (SE 0.8); both exceed 1.645 SE",
    "holds": true,
-   "evidence": "2.025, 2.016"
+   "evidence": "{'gap_pp': 1.717, 'se_pp': 0.831, 'n': 17929, 'mean_y': 0.209}, {'gap_pp': 1.581, 'se_pp': 0.771, 'n': 19766, 'mean_y': 0.1993}"
   },
   "C19_mature_never_filed_within_prereg_band": {
    "sentence": "mature-cohort never-filed post gaps lie within -0.5/+1.5 of the full-sample values (all four exposure definitions)",
    "holds": true,
-   "evidence": "{'exposed': 0.08, 'exposed5y': -0.31, 'exposed_served': 0.13, 'exposed_present_at_filing': -0.27}"
+   "evidence": "{'exposed': 0.05, 'exposed5y': -0.24, 'exposed_served': 0.13, 'exposed_present_at_filing': -0.29}"
   },
-  "C21_78_destination_episodes_began_after_the_director_arrived": {
-   "sentence": "The 78 destination episodes that began after the director arrived",
+  "C21_destination_episodes_began_after_the_director_arrived": {
+   "sentence": "The 70 destination episodes that began after the director arrived",
    "holds": true,
-   "evidence": "17 + 61 = 78"
+   "evidence": "17 + 53 = 70"
   },
-  "C21b_episode_classes_sum_to_the_four_named_counts": {
-   "sentence": "53 legacy, 68 continued across, 17 after appointment before origin filing, 61 after origin filing",
+  "C21b_episode_classes_named_counts": {
+   "sentence": "52 legacy, 64 continued across, 17 after appointment before origin filing, 53 after origin filing",
    "holds": true,
-   "evidence": "{'n_latent_pairs': 481, 'legacy_ended_before_appointment': 53, 'began_before_continued_across': 68, 'began_after_appointment_before_origin_filing': 17, 'began_after_origin_filing': 61, 'share_any_post_filing': 0.3119}"
+   "evidence": "{'n_latent_pairs': 447, 'legacy_ended_before_appointment': 52, 'began_before_continued_across': 64, 'began_after_appointment_before_origin_filing': 17, 'began_after_origin_filing': 53, 'share_any_post_filing': 0.311}"
   },
   "C22_MUFG_filed_six_times": {
    "sentence": "MUFG Americas Holdings Corp filed restatements six times between 2007 and May 2016",
@@ -179,55 +179,55 @@
    "holds": true,
    "evidence": "0.0835"
   },
-  "C25_full_sample_bounds_exclude_both_reference_magnitudes": {
-   "sentence": "the undated magnitudes 2.27 and 6.17 lie above every full-sample upper limit",
+  "C25_full_sample_bounds_exclude_recent_magnitude_and_any_in_some": {
+   "sentence": "the undated recent-exposure magnitude 5.6 lies above every full-sample upper limit (largest 2.1); the any-exposure magnitude 1.9 lies above 8 of the nine",
    "holds": true,
-   "evidence": "max upper 1.72 < 2.266"
+   "evidence": "upper limits [1.09, 1.28, 1.12, 1.6, 2.08, 0.87, -0.24, 0.02, 0.9]; S_any 1.918, S_rec 5.641"
   },
-  "C25b_eight_of_nine_exclude_own_pregap": {
-   "sentence": "a widening as large as the specification's own pre-formation gap lies above the upper limit in eight of the nine",
+  "C25b_rows_excluding_own_pregap": {
+   "sentence": "a widening as large as the specification's own pre-formation gap lies above the upper limit in 7 of the nine; the two that do not are the director present during the misstatement and at the filing",
    "holds": true,
-   "evidence": "[-0.41, -0.28, -0.13, -0.79, 0.41, -2.11, -1.99, -1.18, -0.08]"
+   "evidence": "[-0.7, -0.61, -0.19, 0.1, 1.07, -1.5, -2.5, -1.43, -0.74]"
   },
-  "C25c_five_of_nine_TOST": {
-   "sentence": "in five of the nine the change is also equivalent to zero within that gap by two one-sided tests",
+  "C25c_TOST_count": {
+   "sentence": "in 3 of the nine the change is also equivalent to zero within that gap by two one-sided tests",
    "holds": true,
-   "evidence": "[True, True, True, True, False, True, False, False, False]"
+   "evidence": "[True, True, False, False, False, True, False, False, False]"
   },
-  "C25d_three_fail_narrowing_one_widening": {
-   "sentence": "of the other four, three fail on the narrowing side, with point estimates of -0.2 to -1.1, and one, the director present at the filing, on the widening side",
+  "C25d_fail_narrowing_and_widening": {
+   "sentence": "of the other 6, 4 fail on the narrowing side, with point estimates of -0.2 to -1.5, and 2, the director present during the misstatement and at the filing, on the widening side",
    "holds": true,
-   "evidence": "narrow [False, False, False, False, False, False, True, True, True], wide [False, False, False, False, True, False, False, False, False], estimates [-1.131, -0.873, -0.202]"
+   "evidence": "narrow [False, False, True, False, False, False, True, True, True], wide [False, False, False, True, True, False, False, False, False], estimates [-0.158, -1.488, -1.165, -0.737]"
   },
-  "C25e_three_of_four_mature_above_Sany_fourth_at_margin": {
-   "sentence": "three of the four upper limits lie above 2.27 points and the fourth sits at it",
+  "C25e_all_four_mature_above_Sany": {
+   "sentence": "all four mature-cohort upper limits lie above the 1.9 points attributed to any exposure",
    "holds": true,
-   "evidence": "[2.265, 2.551, 2.901, 2.385] vs 2.266"
+   "evidence": "[1.983, 2.302, 2.546, 2.184] vs 1.918"
   },
   "C25f_mature_exclude_Srecent_not_Sany": {
    "sentence": "these cohorts exclude a widening of the size attributed to recent exposure but not one of the size attributed to any exposure",
    "holds": true,
-   "evidence": "[2.27, 2.55, 2.9, 2.38] vs 2.266, 6.173"
+   "evidence": "[1.98, 2.3, 2.55, 2.18] vs 1.918, 5.641"
   },
-  "C25g_mature_upper_limits_2.3_to_2.9": {
-   "sentence": "their one-sided upper limits are +2.3 to +2.9 points",
+  "C25g_mature_upper_limits_range": {
+   "sentence": "their one-sided upper limits are +2.0 to +2.5 points",
    "holds": true,
-   "evidence": "[2.27, 2.55, 2.9, 2.38]"
+   "evidence": "[1.98, 2.3, 2.55, 2.18]"
   },
-  "C26_two_specifications_turn_the_sign_recent": {
-   "sentence": "the size-cell and the feed-age-and-size specifications are the two that turn the sign (recent exposure)",
+  "C26_recent_change_negative_in_adjusted_specifications": {
+   "sentence": "for recent exposure the adjusted change is negative with formation-year effects (-0.16), with size cells (-1.17) and with destination size (-0.84)",
    "holds": true,
-   "evidence": "0.04, -0.873, -0.64"
+   "evidence": "-0.158, -1.165, -0.839"
   },
-  "C27_about_two_points_before_and_after": {
-   "sentence": "boards appointing directors from restating firms begin misstated periods about two points more often than other boards, both before and after",
+  "C27_gap_before_and_after": {
+   "sentence": "boards appointing directors from restating firms begin misstated periods 1.8 points more often than other boards before the appointment and 1.5 after",
    "holds": true,
-   "evidence": "1.801, 1.84"
+   "evidence": "1.787, 1.498"
   },
   "C28_formation_year_adjustment_more_than_halves": {
-   "sentence": "formation-year adjustment more than halves the gap, from 3.0 to 1.3 percentage points",
+   "sentence": "formation-year adjustment more than halves the gap, from 2.8 to 1.3 percentage points",
    "holds": true,
-   "evidence": "3.021 -> 1.345"
+   "evidence": "2.798 -> 1.276"
   },
   "C29_seven_and_a_half_months": {
    "sentence": "restated on 22 December 2017, seven and a half months after the Ecolab appointment",
@@ -240,54 +240,54 @@
    "evidence": "{'median': 10.0, 'p25': 8.3, 'p75': 12.7}"
   },
   "C31_direct_neighbour_share_bound": {
-   "sentence": "the direct-neighbour share predicts them by 0.7 points per unit share (SE 0.5; one-sided 95 percent upper limit 1.5)",
+   "sentence": "the direct-neighbour share predicts them by 0.6 points per unit share (SE 0.5; one-sided 95 percent upper limit 1.4)",
    "holds": true,
-   "evidence": "direct {'coef_pp': 0.725, 'se_pp': 0.469, 't': 1.54}, upper 1.50 (a 'less than half the two-step coefficient' comparison was dropped on 2026-12-05: in the same regression the two-step coefficient is 1.356, not 1.7)"
+   "evidence": "direct {'coef_pp': 0.598, 'se_pp': 0.464, 't': 1.29}, upper 1.36; two-step coefficient in the same regression 1.068"
   },
   "C34_screening_gains": {
-   "sentence": "improves the AUC by at most four ten-thousandths in sample and by between nothing and three thousandths out of sample",
+   "sentence": "improves the AUC by at most three ten-thousandths in sample and by between nothing and about two thousandths out of sample",
    "holds": true,
-   "evidence": "in-sample max 0.0004, out-of-sample -0.0001 to 0.0029"
+   "evidence": "in-sample max 0.0003, out-of-sample -0.0002 to 0.0022"
   },
   "C44_other_exposure_is_the_rule": {
-   "sentence": "83.8 percent of destinations have another inbound tie from a restating board alive in either window (1.7 pre, 4.2 post on average); 76.3 percent of clean pairs' destinations do",
+   "sentence": "82.4 percent of destinations have another inbound tie from a restating board alive in either window (1.5 pre, 3.9 post on average); 75.0 percent of clean pairs' destinations do",
    "holds": true,
-   "evidence": "{'destination_has_other_inbound_exposed_alive_in_either_window': 0.8377, 'destination_has_other_anyrole_exposed_alive_in_either_window': 0.9013, 'mean_other_inbound_exposed_alive_pre': 1.671, 'mean_other_inbound_exposed_alive_post': 4.153, 'mean_other_anyrole_exposed_alive_pre': 2.998, 'mean_other_anyrole_exposed_alive_post': 6.547, 'clean_pairs_with_other_inbound_exposed_in_either_window': 0.763, 'clean_pairs_with_other_anyrole_exposed_in_either_window': 0.8471, 'exposed_pairs_with_other_inbound_exposed_in_either_window': 0.8702}"
+   "evidence": "{'destination_has_other_inbound_exposed_alive_in_either_window': 0.8243, 'destination_has_other_anyrole_exposed_alive_in_either_window': 0.8921, 'mean_other_inbound_exposed_alive_pre': 1.529, 'mean_other_inbound_exposed_alive_post': 3.854, 'mean_other_anyrole_exposed_alive_pre': 2.732, 'mean_other_anyrole_exposed_alive_post': 6.053, 'clean_pairs_with_other_inbound_exposed_in_either_window': 0.7496, 'clean_pairs_with_other_anyrole_exposed_in_either_window': 0.8373, 'exposed_pairs_with_other_inbound_exposed_in_either_window': 0.8574}"
   },
   "C45_stock_moves_change_by_less_than_half_a_point__any": {
-   "sentence": "entering the stock of other exposed ties moves the change by less than half a point, to -0.2 (SE 0.8), from 0.2 / 0.0",
+   "sentence": "entering the stock of other exposed ties moves the change by less than half a point, to -0.5 (SE 0.8), from -0.1 (any exposure)",
    "holds": true,
-   "evidence": "-0.219 (0.814) vs 0.192"
+   "evidence": "-0.478 (0.826) vs -0.077"
   },
-  "C45b_stock_coefficient_0.3_per_tie__any": {
-   "sentence": "the stock itself predicts onsets by 0.3 points per tie (SE 0.2)",
+  "C45b_stock_coefficient_per_tie__any": {
+   "sentence": "the stock itself predicts onsets by 0.5 points per tie (SE 0.2) (any exposure)",
    "holds": true,
-   "evidence": "0.3 (0.222)"
+   "evidence": "0.467 (0.243)"
   },
   "C45_stock_moves_change_by_less_than_half_a_point__recent": {
-   "sentence": "entering the stock of other exposed ties moves the change by less than half a point, to -0.2 (SE 0.8), from 0.2 / 0.0",
+   "sentence": "entering the stock of other exposed ties moves the change by less than half a point, to -0.4 (SE 0.8), from -0.2 (recent exposure)",
    "holds": true,
-   "evidence": "-0.169 (0.761) vs 0.04"
+   "evidence": "-0.374 (0.769) vs -0.158"
   },
-  "C45b_stock_coefficient_0.3_per_tie__recent": {
-   "sentence": "the stock itself predicts onsets by 0.3 points per tie (SE 0.2)",
+  "C45b_stock_coefficient_per_tie__recent": {
+   "sentence": "the stock itself predicts onsets by 0.5 points per tie (SE 0.2) (recent exposure)",
    "holds": true,
-   "evidence": "0.316 (0.221)"
+   "evidence": "0.485 (0.243)"
   },
   "C46_restricted_sample_estimates": {
-   "sentence": "7,836 pairs; any: pre-gap 3.9 (1.1), change -1.8 (1.5), upper limit 0.6; recent: 1.9 (1.1), -0.3 (1.5), upper limit 2.1",
+   "sentence": "7,754 pairs; any: pre-gap 3.3 (1.1), change -1.6 (1.5), upper limit 0.9; recent: 1.8 (1.1), -0.5 (1.5), upper limit 1.9",
    "holds": true,
-   "evidence": "{'pre_gap_pp': 3.907, 'se_pre_pp': 1.138, 'diff_in_gaps_pp': -1.841, 'se_pp': 1.512, 't': -1.22, 'n_pairs': 7836, 'n_exposed': 4526, 'upper_limit_pp': 0.646} | {'pre_gap_pp': 1.862, 'se_pre_pp': 1.135, 'diff_in_gaps_pp': -0.28, 'se_pp': 1.452, 't': -0.19, 'n_pairs': 7836, 'n_exposed': 3108, 'upper_limit_pp': 2.108}"
+   "evidence": "{'pre_gap_pp': 3.337, 'se_pre_pp': 1.15, 'diff_in_gaps_pp': -1.558, 'se_pp': 1.487, 't': -1.05, 'n_pairs': 7754, 'n_exposed': 4503, 'upper_limit_pp': 0.888} | {'pre_gap_pp': 1.845, 'se_pre_pp': 1.148, 'diff_in_gaps_pp': -0.504, 'se_pp': 1.451, 't': -0.35, 'n_pairs': 7754, 'n_exposed': 3053, 'upper_limit_pp': 1.883}"
   },
   "C46b_widening_of_1.5_excluded_for_any_not_recent": {
    "sentence": "a widening of 1.5 points or more that dilution had hidden is excluded for any exposure and not for recent exposure",
    "holds": true,
-   "evidence": "0.646, 2.108"
+   "evidence": "0.888, 1.883"
   },
   "C46c_post_selected_restriction_for_the_record": {
-   "sentence": "the pre-registered restriction (conditioning on post-window formations) gives a pre-formation gap of 5.4 and a change of -4.2",
+   "sentence": "the pre-registered restriction (conditioning on post-window formations) gives a pre-formation gap of 4.8 and a change of -3.8",
    "holds": true,
-   "evidence": "5.383, -4.182"
+   "evidence": "4.759, -3.817"
   },
   "C47_about_94_percent_observable_2019": {
    "sentence": "about 94 percent (93.7 corrected, 94.5 empirical) of the 2019 cohorts' post-formation onsets had been filed by the horizon; the cohort cut stays at 2019 (corrected share >= 0.85)",
@@ -300,174 +300,174 @@
    "evidence": "{'n': 26463, 'median': 1.62, 'share_filed_within': {'1y': 0.271, '2y': 0.592, '3y': 0.788, '5y': 0.945}} | {'method': 'reverse-time product-limit estimator for right-truncated lags (Lagakos, Barraj and De Gruttola 1988), monthly grid; estimates P(L <= l | L <= max truncation time)', 'max_truncation_years': 42.77, 'median': 1.67, 'p75': 2.83, 'p90': 4.17, 'share_filed_within': {'1y': 0.262, '2y': 0.578, '3y': 0.774, '5y': 0.936}}"
   },
   "C48_recent_adjusted_series": {
-   "sentence": "the recent-exposure onset gap is 1.1, 1.1, -0.1 before and 0.8, 0.3, 0.9 after",
+   "sentence": "the recent-exposure onset gap is 1.2, 1.1, -0.1 before and 0.7, -0.0, 0.7 after",
    "holds": true,
-   "evidence": "[1.134, 1.138, -0.121, 0.813, 0.26, 0.885]"
+   "evidence": "[1.165, 1.07, -0.068, 0.67, -0.009, 0.728]"
   },
-  "C48b_recent_pretrend_flat_then_falls_1.3": {
-   "sentence": "flat between years -3 and -2 (0.0, SE 0.6), falls by 1.3 (SE 0.6) in the year before, change over the three pre years -1.3 (SE 0.6)",
+  "C48b_recent_pretrend_flat_then_falls": {
+   "sentence": "flat between years -3 and -2 (-0.1, SE 0.6), falls by 1.1 (SE 0.6) in the year before, change over the three pre years -1.2 (SE 0.6)",
    "holds": true,
-   "evidence": "{'change_pp': 0.005, 'se_pp': 0.612, 't': 0.01} {'change_pp': -1.26, 'se_pp': 0.608, 't': -2.07} {'change_pp': -1.255, 'se_pp': 0.557, 't': -2.25}"
+   "evidence": "{'change_pp': -0.095, 'se_pp': 0.618, 't': -0.15} {'change_pp': -1.138, 'se_pp': 0.619, 't': -1.84} {'change_pp': -1.234, 'se_pp': 0.564, 't': -2.19}"
   },
   "C48c_pretrend_sign_hides_widening": {
    "sentence": "the sign of the pre-formation movement is the one that would hide a widening (the gap falls before the appointment)",
    "holds": true,
-   "evidence": "-1.255, -1.26"
+   "evidence": "-1.234, -1.138"
   },
-  "C48d_largest_pre_movement_1.3": {
-   "sentence": "the largest pre-formation year-to-year movement is 1.3 points (recent exposure, adjusted)",
+  "C48d_largest_pre_movement": {
+   "sentence": "the largest pre-formation year-to-year movement is 1.1 points (recent exposure, adjusted)",
    "holds": true,
-   "evidence": "0.004, 1.259"
+   "evidence": "0.095, 1.138"
   },
   "C48e_any_adjusted_pre_gaps_and_change": {
-   "sentence": "for any exposure the three pre-formation gaps are 1.2, 1.4 and 0.4 and the change -0.9 (SE 0.6)",
+   "sentence": "for any exposure the three pre-formation gaps are 1.3, 1.5, 0.3 and the change -0.9 (SE 0.6)",
    "holds": true,
-   "evidence": "[1.239, 1.403, 0.353], {'change_pp': -0.886, 'se_pp': 0.579, 't': -1.53}"
+   "evidence": "[1.263, 1.493, 0.345], {'change_pp': -0.918, 'se_pp': 0.589, 't': -1.56}"
   },
   "C48f_filing_gap_no_pre_movement": {
-   "sentence": "the filing gap shows no such movement (-0.6 and -0.3, SE 0.6)",
+   "sentence": "the filing gap shows no pre-formation movement distinguishable from zero (-0.7, SE 0.7, and -0.2, SE 0.6)",
    "holds": true,
-   "evidence": "{'file': {'change_pp': -0.607, 'se_pp': 0.643, 't': -0.94}, 'file_recent5y': {'change_pp': -0.277, 'se_pp': 0.606, 't': -0.46}}"
+   "evidence": "{'file': {'change_pp': -0.675, 'se_pp': 0.662, 't': -1.02}, 'file_recent5y': {'change_pp': -0.151, 'se_pp': 0.629, 't': -0.24}}"
   },
   "C48g_intro_wording_lower_in_year_before_than_the_two_before": {
-   "sentence": "Section 1: the recent-exposure onset gap was 1.3 points lower in the year before the appointment than in the two years before that",
+   "sentence": "Section 1: the recent-exposure onset gap was 1.2 points lower in the year before the appointment than in the two years before that",
    "holds": true,
-   "evidence": "-1.257"
+   "evidence": "-1.186"
   },
   "C49_network_se_within_5_percent_no_bound_moves_0.1": {
    "sentence": "network-sandwich SEs lie within 5 percent of the two-way ones and move no upper bound by as much as 0.1 points; no negative variance",
    "holds": true,
-   "evidence": "ratios 0.972-1.046"
+   "evidence": "ratios 0.968-1.037"
   },
   "C50_share_intervals": {
-   "sentence": "95 percent interval of 0.07 to 0.82 for the any-exposure share on all pairs and 0.03 to 0.79 for recent; the linked baseline gap's interval reaches zero",
+   "sentence": "95 percent interval of 0.07 to 0.74 for the any-exposure share on all pairs and -0.21 to 0.74 for recent; the linked baseline gap's interval reaches zero",
    "holds": true,
-   "evidence": "{'mean': 0.3932, 'se': 3.3153, 'p2.5': 0.0731, 'p97.5': 0.82} {'mean': 0.1839, 'se': 0.5365, 'p2.5': 0.0259, 'p97.5': 0.7901} {'mean': 1.24, 'se': 0.7169, 'p2.5': -0.1282, 'p97.5': 2.6667}"
+   "evidence": "{'mean': 0.2573, 'se': 0.4978, 'p2.5': 0.067, 'p97.5': 0.7408} {'mean': 0.0711, 'se': 1.7497, 'p2.5': -0.2132, 'p97.5': 0.7401} {'mean': 1.2879, 'se': 0.7578, 'p2.5': -0.2148, 'p97.5': 2.7379}"
   },
   "C50b_block_intervals": {
-   "sentence": "the old record's 0.43 has an interval of 0.18 to 0.70, the shared circles' 0.48 one of 0.27 to 0.69, feed age's -0.48 one of -0.74 to -0.23",
+   "sentence": "the old record's 0.46 has an interval of 0.21 to 0.72, the shared circles' 0.43 one of 0.22 to 0.67, feed age's -0.47 one of -0.73 to -0.22",
    "holds": true,
-   "evidence": "{'baseline_pp': {'mean': 1.7863, 'se': 0.6889, 'p2.5': 0.4654, 'p97.5': 3.0998}, 'full_pp': {'mean': 1.3532, 'se': 0.6836, 'p2.5': 0.029, 'p97.5': 2.6412}, 'share': {'mean': 0.3932, 'se': 3.3153, 'p2.5': 0.0731, 'p97.5': 0.82}, 'block_record_older_than_3y': {'mean': 0.4328, 'se': 0.1302, 'p2.5': 0.1771, 'p97.5': 0.6991}, 'block_shared_circles': {'mean': 0.4771, 'se': 0.1067, 'p2.5': 0.2703, 'p97.5': 0.6938}, 'block_destination_feed_age': {'mean': -0.4768, 'se': 0.1314, 'p2.5': -0.7419, 'p97.5': -0.2252}}"
+   "evidence": "{'baseline_pp': {'mean': 1.927, 'se': 0.7062, 'p2.5': 0.5838, 'p97.5': 3.274}, 'full_pp': {'mean': 1.4958, 'se': 0.6979, 'p2.5': 0.1184, 'p97.5': 2.8436}, 'share': {'mean': 0.2573, 'se': 0.4978, 'p2.5': 0.067, 'p97.5': 0.7408}, 'block_record_older_than_3y': {'mean': 0.4627, 'se': 0.1337, 'p2.5': 0.2081, 'p97.5': 0.722}, 'block_shared_circles': {'mean': 0.4345, 'se': 0.1122, 'p2.5': 0.2244, 'p97.5': 0.6682}, 'block_destination_feed_age': {'mean': -0.466, 'se': 0.133, 'p2.5': -0.7338, 'p97.5': -0.2166}}"
   },
-  "C51_share_of_pairs_sharing_fye_58": {
-   "sentence": "two firms share a fiscal-year end in 58 percent of the connected pairs for which both are known",
+  "C51_share_of_pairs_sharing_fye": {
+   "sentence": "two firms share a fiscal-year end in 59 percent of the connected pairs for which both are known",
    "holds": true,
-   "evidence": "{'pairs_both_known': 3747, 'share_sharing_fye_among_known': 0.5813}"
+   "evidence": "{'pairs_both_known': 3373, 'share_sharing_fye_among_known': 0.5855}"
   },
-  "C52_all_pairs_status_matched_calendar_accounts_for_little": {
-   "sentence": "on the 3,729 pairs the within-12-months excess is 4.0 (0.9) against 4.2 industry-matched, attenuation within one SE of zero; same-day 2.8 (0.7) against 3.7",
+  "C52_all_pairs_status_matched_calendar_accounts_for_a_fifth": {
+   "sentence": "on the 3,355 pairs the within-12-months excess is 3.2 (0.9) against 4.0 industry-matched, an attenuation of 0.8 (SE 0.3), about a fifth; same-day 2.8 (0.7) against 3.5",
    "holds": true,
-   "evidence": "{'excess_sync12': {'mean': 0.0404, 'se': 0.0088, 'n': 3729}, 'excess_vs_sic_matched_same_pairs': {'mean': 0.0416, 'se': 0.0087, 'n': 3729}, 'excess_same_day': {'mean': 0.0283, 'se': 0.0068, 'n': 3729}, 'excess_same_day_sic_matched_same_pairs': {'mean': 0.0366, 'se': 0.007, 'n': 3729}, 'attenuation_sic_matched_minus_this_sync12': {'mean': 0.0012, 'se': 0.0027, 'n': 3729}}"
+   "evidence": "{'excess_sync12': {'mean': 0.0323, 'se': 0.0095, 'n': 3355}, 'excess_vs_sic_matched_same_pairs': {'mean': 0.0404, 'se': 0.0093, 'n': 3355}, 'excess_same_day': {'mean': 0.0278, 'se': 0.0073, 'n': 3355}, 'excess_same_day_sic_matched_same_pairs': {'mean': 0.0353, 'se': 0.0074, 'n': 3355}, 'attenuation_sic_matched_minus_this_sync12': {'mean': 0.0081, 'se': 0.0028, 'n': 3355}}"
   },
   "C53_same_auditor_status_matched": {
-   "sentence": "same-auditor pairs: 3.1 (1.8) within twelve months on 830 pairs against 7.5; same-day 6.5 (1.8) against 10.2; attenuation 4.3 (0.7) against 2.9 (0.6) for the audit relationship alone; |t| > 1.5 so the verdict row keeps 'supported in part'",
+   "sentence": "same-auditor pairs: 2.4 (2.0) within twelve months on 735 pairs against 7.6; same-day 6.3 (2.0) against 10.5; attenuation 5.2 (0.8) against 3.6 (0.7) for the audit relationship alone; the within-12-months excess is not distinguishable from zero under this benchmark while the same-day excess is",
    "holds": true,
-   "evidence": "{'excess_sync12': {'mean': 0.0315, 'se': 0.0181, 'n': 830}, 'excess_vs_sic_matched_same_pairs': {'mean': 0.0746, 'se': 0.0183, 'n': 830}, 'excess_same_day': {'mean': 0.0654, 'se': 0.0183, 'n': 830}, 'attenuation_sic_matched_minus_this_sync12': {'mean': 0.0432, 'se': 0.007, 'n': 830}}"
+   "evidence": "{'excess_sync12': {'mean': 0.0244, 'se': 0.0199, 'n': 735}, 'excess_vs_sic_matched_same_pairs': {'mean': 0.0765, 'se': 0.0205, 'n': 735}, 'excess_same_day': {'mean': 0.0633, 'se': 0.0197, 'n': 735}, 'attenuation_sic_matched_minus_this_sync12': {'mean': 0.052, 'se': 0.0077, 'n': 735}}"
   },
   "C54_fully_matched_benchmark_over_corrects": {
-   "sentence": "a benchmark in which every pseudo-origin is given the destination's fiscal-year end turns the same-day excess negative (-0.8, SE 0.8, all pairs)",
+   "sentence": "a benchmark in which every pseudo-origin is given the destination's fiscal-year end turns the same-day excess negative (-1.2, SE 0.9, all pairs)",
    "holds": true,
-   "evidence": "{'mean': -0.0084, 'se': 0.0082, 'n': 3189}"
+   "evidence": "{'mean': -0.0117, 'se': 0.0085, 'n': 2888}"
   },
-  "C55_share_none_status_matched_3.3": {
-   "sentence": "3.3 (1.2) for the pairs sharing nothing against the industry benchmark with the fiscal-year end matched as the pair shares it",
+  "C55_share_none_status_matched": {
+   "sentence": "2.5 (1.2) for the pairs sharing nothing against the industry benchmark with the fiscal-year end matched as the pair shares it",
    "holds": true,
-   "evidence": "{'mean': 0.033, 'se': 0.0118, 'n': 1899}"
+   "evidence": "{'mean': 0.0246, 'se': 0.0125, 'n': 1718}"
   },
   "C56_most_of_same_day_coincidence_remains": {
    "sentence": "Section 1 / 5.1: 'most of the same-day coincidence in place' \u2014 the status-matched same-day excess exceeds half of the industry-matched one and is > 1.645 SE",
    "holds": true,
-   "evidence": "{'mean': 0.0283, 'se': 0.0068, 'n': 3729} vs {'mean': 0.0366, 'se': 0.007, 'n': 3729}"
+   "evidence": "{'mean': 0.0278, 'se': 0.0073, 'n': 3355} vs {'mean': 0.0353, 'se': 0.0074, 'n': 3355}"
   },
-  "C57_life_of_tie_sample_36303_vs_34211": {
-   "sentence": "the life-of-tie comparison uses the 36,303 appointment-direction pairs: the equal-window sample (34,211) plus the 2,092 pairs formed in 2023",
+  "C57_life_of_tie_sample_vs_equal_window": {
+   "sentence": "the life-of-tie comparison uses the 33,735 appointment-direction pairs: the equal-window sample (31,643) plus the 2,092 pairs formed in 2023",
    "holds": true,
-   "evidence": "36303 - 34211 = 2092"
+   "evidence": "33735 - 31643 = 2092"
   },
   "C58_ecolab_four_prior_filings_last_two_2012_2015": {
    "sentence": "Ecolab had filed four restatements before the appointment (2003, 2007, 2012, 2015), the last two on 2 August 2012 and 27 February 2015",
    "holds": true,
    "evidence": "['2003-08-08', '2007-05-04', '2012-08-02', '2015-02-27']"
   },
-  "C59_constructions_raise_gap_more_than_fourfold": {
-   "sentence": "the appointment order and the names/registrants together raise the apparent life-of-tie filing gap more than fourfold (1.8 directed -> 2.9 undirected -> 8.2 without registrant and name exclusions)",
+  "C59_constructions_raise_gap_more_than_fivefold": {
+   "sentence": "the appointment order and the names/registrants together raise the apparent life-of-tie filing gap more than fivefold (1.5 directed -> 2.5 undirected -> 7.9 without registrant and name exclusions)",
    "holds": true,
-   "evidence": "1.823, 2.923, 8.151; ratio 4.47"
+   "evidence": "1.489, 2.451, 7.883; ratio 5.29"
   },
   "C60_prereg_pass_counts_appendix_B": {
-   "sentence": "Appendix B: 16 of 25 pre-registered expectations held for the first-round additions and 23 of 42 for the second-round additions",
+   "sentence": "Appendix B: 16 of 25 pre-registered expectations held for the first-round additions and 24 of 42 for the second-round additions",
    "holds": true,
-   "evidence": "(16, 25), (23, 42), {'round1_N6': (12, 19), 'round1_cotiming_B2_B4': (4, 6), 'round2_A': (6, 11), 'round2_E': (1, 5), 'round2_D': (1, 5), 'round2_CF': (4, 6), 'round2_B': (5, 6), 'round2_Bprime': (6, 9)}"
+   "evidence": "(16, 25), (24, 42), {'round1_N6': (12, 19), 'round1_cotiming_B2_B4': (4, 6), 'round2_A': (6, 11), 'round2_E': (1, 5), 'round2_D': (1, 5), 'round2_CF': (5, 6), 'round2_B': (5, 6), 'round2_Bprime': (6, 9)}"
   },
-  "C63_module_N_prereg_8_of_16_two_sign_reversals": {
-   "sentence": "Appendix B: of the sixteen expectations written for the sorting and co-timing analyses before their first run, eight held; two results had the sign opposite to the one expected (the adverse-opinion coefficient, -5.6 against +2 to +8, and the same-minus-different industry synchronisation, -4.7 against +5 to +15 points)",
+  "C63_module_N_prereg_two_sign_reversals": {
+   "sentence": "Appendix B: of the sixteen expectations written for the sorting and co-timing analyses before their first run, 9 held; two results had the sign opposite to the one expected (the adverse-opinion coefficient, -5.5 against +2 to +8, and the same-minus-different industry synchronisation, -4.5 against +5 to +15 points)",
    "holds": true,
-   "evidence": "(8, 16); icfr -5.63; d12 -4.69"
+   "evidence": "(9, 16); icfr -5.465; d12 -4.53"
   },
   "C64_life_of_tie_window_longer_for_any_shorter_for_recent": {
-   "sentence": "the life-plus-one-year window is longer for exposed than for clean pairs under any exposure (any-dissolution hazard ratio 0.94; medians 6.7 against 5.7 years) and shorter under recent exposure (1.08; 6.0 against 6.7), so S_any is if anything overstated and S_recent understated as a level gap",
+   "sentence": "the life-plus-one-year window is longer for exposed than for clean pairs under any exposure (any-dissolution hazard ratio 0.94; medians 6.6 against 5.6 years) and shorter under recent exposure (1.09; 6.0 against 6.7), so S_any is if anything overstated and S_recent understated as a level gap",
    "holds": true,
-   "evidence": "HR 0.939, 1.083; medians {'prior_any': (6.67, 5.71), 'prior_5y': (6.03, 6.74)}"
+   "evidence": "HR 0.939, 1.086; medians {'prior_any': (6.64, 5.64), 'prior_5y': (5.96, 6.72)}"
   },
   "C65_anticipation_trace_any_and_present_not_recent": {
-   "sentence": "verdict table: the undisclosed-misstatement trace is present for any exposure and for directors present during the misstatement (appointment equation +1.8 (0.9) and +1.8 (0.7); director level +1.3 (0.7) and +2.1 (0.7)) and absent for recent exposure (+0.4 (0.9); +0.2 (0.6))",
+   "sentence": "verdict table: the undisclosed-misstatement trace is present for any exposure and for directors present during the misstatement (appointment equation +1.8 (0.9) and +1.4 (0.7); director level +1.4 (0.7) and +1.7 (0.7)) and absent for recent exposure (+0.1 (0.9); +0.2 (0.6))",
    "holds": true,
-   "evidence": "appointment equation t: any 2.09, recent 0.48, served 2.6; director level t: any 1.85, recent 0.4, served 3.17"
+   "evidence": "appointment equation t: any 2.02, recent 0.1, served 1.98; director level t: any 1.87, recent 0.34, served 2.55"
   },
   "C66_any_exposure_between_window_fall": {
-   "sentence": "the change between the two pre-formation windows is -0.9 (SE 0.8) for any exposure with formation-year effects and -1.4 (SE 0.8) without them (the gap is 3.2 points six to three years before and 1.8 in the three years before)",
+   "sentence": "the change between the two pre-formation windows is -1.3 (SE 0.8) for any exposure with formation-year effects and -1.9 (SE 0.9) without them (the gap is 3.6 points six to three years before and 1.8 in the three years before)",
    "holds": true,
-   "evidence": "adjusted {'pre_gap_pp': 2.733, 'se_pre_pp': 0.653, 'diff_in_gaps_pp': -0.922, 'se_pp': 0.819, 't': -1.13}; unadjusted {'pre_gap_pp': 3.204, 'diff_in_gaps_pp': -1.403, 'se_pp': 0.832, 't': -1.69}; gaps 3.204, 1.801"
+   "evidence": "adjusted {'pre_gap_pp': 3.184, 'se_pre_pp': 0.677, 'diff_in_gaps_pp': -1.295, 'se_pp': 0.846, 't': -1.53}; unadjusted {'pre_gap_pp': 3.642, 'diff_in_gaps_pp': -1.856, 'se_pp': 0.86, 't': -2.16}; gaps 3.642, 1.787"
   },
-  "C61_figure2_shares_31_vs_40": {
-   "sentence": "31 percent of the component had filed a restatement in the previous five years, against 40 percent (158) of the 400 drawn",
+  "C61_figure2_shares": {
+   "sentence": "31 percent of the component had filed a restatement in the previous five years, against 40 percent (159) of the 400 drawn",
    "holds": true,
-   "evidence": "{'date': '2017-01-01', 'edges_alive': 14042, 'firms_alive': 6427, 'largest_component_firms': 4820, 'drawn_firms': 400, 'drawn_edges': 1155, 'drawn_recent_restaters': 158, 'component_recent_restaters_share': 0.3056}"
+   "evidence": "{'date': '2017-01-01', 'edges_alive': 12739, 'firms_alive': 6265, 'largest_component_firms': 4568, 'drawn_firms': 400, 'drawn_edges': 1005, 'drawn_recent_restaters': 159, 'component_recent_restaters_share': 0.3113}"
   },
   "C62_mechanical_narrowing_bound": {
-   "sentence": "if the post-formation gap in the 2020-2022 cohorts (7,205 pairs, 21 percent) equalled the full-sample post gap of 1.8 points, the unfiled onsets would remove between 0.05 and 0.18 points from the full-sample change",
+   "sentence": "if the post-formation gap in the 2020-2022 cohorts (7,017 pairs, 22 percent) equalled the full-sample post gap of 1.5 points, the unfiled onsets would remove between 0.04 and 0.15 points from the full-sample change",
    "holds": true,
-   "evidence": "n_late 7205, share 0.2106, post gap 1.84, obs [0.87, 0.75, 0.542], range 0.050-0.177"
+   "evidence": "n_late 7017, share 0.2218, post gap 1.498, obs [0.87, 0.75, 0.542], range 0.043-0.152"
   },
-  "C20_verdict_row_a_third_lower": {
-   "sentence": "verdict table: same-auditor excess against the auditor-matched benchmark is 'a third lower'",
+  "C20_verdict_row_share_lower": {
+   "sentence": "verdict table: same-auditor excess against the auditor-matched benchmark is '45 percent lower'",
    "holds": true,
-   "evidence": "0.370"
+   "evidence": "0.448"
   },
   "C67_onset_multiplicity_all_pairs": {
-   "sentence": "origins have more onsets in the window than industry-matched pseudo-origins (1.8 against 1.6; same-auditor pairs 2.2 against 1.6), and matching the count lowers the all-pairs within-12-months excess from 4.1 to 2.5 points (SE 0.9) on the 3,776 pairs with both benchmarks, an attenuation of 1.7 (0.4)",
+   "sentence": "origins have more onsets in the window than industry-matched pseudo-origins (1.8 against 1.6; same-auditor pairs 2.1 against 1.6), and matching the count lowers the all-pairs within-12-months excess from 4.0 to 2.0 points (SE 0.9) on the 3,409 pairs with both benchmarks, an attenuation of 2.0 (0.4)",
    "holds": true,
-   "evidence": "counts {'origin_mean': 1.843, 'origin_share_1_2_3plus': [0.5798, 0.2299, 0.1902], 'destination_mean': 1.838, 'industry_matched_pseudo_origin_mean': 1.598, 'origin_minus_pseudo_origin_mean': {'mean': 0.2438, 'se': 0.0291, 'n': 3819}}, same-auditor {'origin_mean': 2.151, 'origin_share_1_2_3plus': [0.5095, 0.221, 0.2695], 'destination_mean': 2.1, 'industry_matched_pseudo_origin_mean': 1.621, 'origin_minus_pseudo_origin_mean': {'mean': 0.53, 'se': 0.0792, 'n': 845}}; B9 {'mean': 0.0245, 'se': 0.0086, 'n': 3776}, same pairs {'mean': 0.041, 'se': 0.0087, 'n': 3776}, attenuation {'mean': 0.0165, 'se': 0.0038, 'n': 3776}"
+   "evidence": "counts {'origin_mean': 1.809, 'origin_share_1_2_3plus': [0.5886, 0.2277, 0.1837], 'destination_mean': 1.833, 'industry_matched_pseudo_origin_mean': 1.588, 'origin_minus_pseudo_origin_mean': {'mean': 0.2202, 'se': 0.0297, 'n': 3444}}, same-auditor {'origin_mean': 2.098, 'origin_share_1_2_3plus': [0.5199, 0.2194, 0.2606], 'destination_mean': 2.078, 'industry_matched_pseudo_origin_mean': 1.618, 'origin_minus_pseudo_origin_mean': {'mean': 0.4809, 'se': 0.0841, 'n': 751}}; B9 {'mean': 0.0203, 'se': 0.0091, 'n': 3409}, same pairs {'mean': 0.0403, 'se': 0.0092, 'n': 3409}, attenuation {'mean': 0.0201, 'se': 0.0039, 'n': 3409}"
   },
   "C68_same_auditor_count_matched": {
-   "sentence": "same-auditor pairs: the within-12-months excess is 3.4 points (SE 1.8) against industry-matched pseudo-origins with the origin's number of onsets (7.4 industry-matched on the same pairs) and 2.0 (1.8), upper limit 5.0, against the destination's auditor's clients with that number of onsets, while the same-day excess stays at 6.8 (1.9) and 5.2 (1.8)",
+   "sentence": "same-auditor pairs: the within-12-months excess is 3.4 points (SE 2.0) against industry-matched pseudo-origins with the origin's number of onsets (7.5 industry-matched on the same pairs) and 2.0 (1.9), upper limit 5.1, against the destination's auditor's clients with that number of onsets, while the same-day excess stays at 6.8 (2.1) and 5.8 (2.0)",
    "holds": true,
-   "evidence": "B9a {'mean': 0.0338, 'se': 0.0185, 'n': 835} same-day {'mean': 0.0679, 'se': 0.0191, 'n': 835}; B11a {'mean': 0.0204, 'se': 0.0177, 'n': 835} same-day {'mean': 0.0525, 'se': 0.0181, 'n': 835}"
+   "evidence": "B9a {'mean': 0.0339, 'se': 0.0202, 'n': 743} same-day {'mean': 0.0684, 'se': 0.0207, 'n': 743}; B11a {'mean': 0.0201, 'se': 0.019, 'n': 741} same-day {'mean': 0.0583, 'se': 0.0202, 'n': 741}"
   },
   "C69_ordering_survives_count_matching": {
-   "sentence": "the destination-after lean does not reverse when the benchmark matches the number of onsets (+2.9, SE 0.9, against +2.6 industry-matched on the same pairs; benchmark difference -0.2, SE 0.3), whereas it reverses under the prior-filing-matched benchmark (-1.7)",
+   "sentence": "the destination-after lean does not reverse when the benchmark matches the number of onsets (+3.4, SE 0.9, against +3.3 industry-matched on the same pairs; benchmark difference -0.1, SE 0.3), whereas it reverses under the prior-filing-matched benchmark (-1.3)",
    "holds": true,
-   "evidence": "B9 dst-after {'mean': 0.0288, 'se': 0.0085, 'n': 3776}, same pairs {'mean': 0.0265, 'se': 0.0084, 'n': 3776}, difference {'mean': -0.0022, 'se': 0.003, 'n': 3776}"
+   "evidence": "B9 dst-after {'mean': 0.0339, 'se': 0.0088, 'n': 3409}, same pairs {'mean': 0.0329, 'se': 0.0087, 'n': 3409}, difference {'mean': -0.001, 'se': 0.0031, 'n': 3409}"
   },
   "C70_two_way_se_of_excesses": {
-   "sentence": "standard errors that also cluster on the origin-side firm (the actual origin, or the pseudo-origin firm reused across destinations) lie within 0.98 to 1.10 of the destination-clustered ones over the sixty excesses recomputed; the all-pairs within-12-months SE moves from 0.86 to 0.92 and the same-auditor one from 1.83 to 1.85, so no verdict changes",
+   "sentence": "standard errors that also cluster on the origin-side firm (the actual origin, or the pseudo-origin firm reused across destinations) lie within 0.97 to 1.11 of the destination-clustered ones over the 60 excesses recomputed; the all-pairs within-12-months SE moves from 0.92 to 0.96 and the same-auditor one from 2.04 to 2.06, so no verdict changes",
    "holds": true,
-   "evidence": "ratios 0.977-1.105 over 60; all sync12 {'excess': 0.0434, 'n_pairs': 3819, 'se_destination': 0.0086, 'se_origin_side': 0.0096, 'se_two_way': 0.0092, 'ratio_two_way_to_destination': 1.071, 'two_way_variance_negative': False, 'n_distinct_pseudo_origin_firms': 8386, 'n_pseudo_observations': 76360}; same-auditor {'excess': 0.0764, 'n_pairs': 845, 'se_destination': 0.0183, 'se_origin_side': 0.0201, 'se_two_way': 0.0185, 'ratio_two_way_to_destination': 1.008, 'two_way_variance_negative': False, 'n_distinct_pseudo_origin_firms': 5523, 'n_pseudo_observations': 16900}"
+   "evidence": "ratios 0.973-1.113 over 60; all sync12 {'excess': 0.0428, 'n_pairs': 3444, 'se_destination': 0.0092, 'se_origin_side': 0.01, 'se_two_way': 0.0096, 'ratio_two_way_to_destination': 1.046, 'two_way_variance_negative': False, 'n_distinct_pseudo_origin_firms': 8373, 'n_pseudo_observations': 68854}; same-auditor {'excess': 0.0799, 'n_pairs': 751, 'se_destination': 0.0204, 'se_origin_side': 0.0216, 'se_two_way': 0.0206, 'ratio_two_way_to_destination': 1.009, 'two_way_variance_negative': False, 'n_distinct_pseudo_origin_firms': 5323, 'n_pseudo_observations': 15018}"
   },
   "C71_100_draws": {
-   "sentence": "redrawing the industry-matched benchmark with 100 pseudo-origins per pair moves the all-pairs within-12-months excess from 4.3 to 4.3 (SE 0.86 to 0.85) and the same-day excess from 3.7 to 3.7",
+   "sentence": "redrawing the industry-matched benchmark with 100 pseudo-origins per pair moves the all-pairs within-12-months excess from 4.3 to 4.0 (SE 0.92 to 0.91) and the same-day excess from 3.5 to 3.4",
    "holds": true,
-   "evidence": "100 draws {'mean': 0.043, 'se': 0.0085, 'n': 3819} vs 20 {'mean': 0.0434, 'se': 0.0086, 'n': 3819}; same day {'mean': 0.0374, 'se': 0.0069, 'n': 3819} vs {'mean': 0.0368, 'se': 0.0069, 'n': 3819}"
+   "evidence": "100 draws {'mean': 0.0404, 'se': 0.0091, 'n': 3444} vs 20 {'mean': 0.0428, 'se': 0.0092, 'n': 3444}; same day {'mean': 0.0338, 'se': 0.0072, 'n': 3444} vs {'mean': 0.0355, 'se': 0.0073, 'n': 3444}"
   },
   "C72_single_onset_origins": {
-   "sentence": "origins with a single onset in the window (58 percent of pairs) show an excess of 3.3 points (SE 1.2) against single-onset pseudo-origins; origins with two or more onsets show 1.2 (1.2)",
+   "sentence": "origins with a single onset in the window (59 percent of pairs) show an excess of 2.9 points (SE 1.2) against single-onset pseudo-origins; origins with two or more onsets show 0.7 (1.3)",
    "holds": true,
-   "evidence": "single 0.5798 {'mean': 0.0334, 'se': 0.0119, 'n': 2217}; multi {'mean': 0.0119, 'se': 0.0122, 'n': 1559}"
+   "evidence": "single 0.5886 {'mean': 0.0294, 'se': 0.0124, 'n': 2030}; multi {'mean': 0.0068, 'se': 0.0131, 'n': 1379}"
   },
   "C73_lags_do_not_differ_by_exposure": {
-   "sentence": "the truncation-corrected median lag of post-window onsets is 1.17 years for exposed and 1.33 for clean destinations (any exposure; 1.17 and 1.17 for recent), their corrected 2019-cohort observabilities are 0.984 and 0.983 (0.983 and 0.985), and reweighting the mature-cohort comparison by group observability moves the upper limits by less than 0.02 points (any +0.003, recent -0.015)",
+   "sentence": "the truncation-corrected median lag of post-window onsets is 1.17 years for exposed and 1.33 for clean destinations (any exposure; 1.17 and 1.25 for recent), their corrected 2019-cohort observabilities are 0.985 and 0.984 (0.984 and 0.986), and reweighting the mature-cohort comparison by group observability moves the upper limits by less than 0.02 points (any +0.004, recent -0.016)",
    "holds": true,
-   "evidence": "medians any 1.17/1.33, recent 1.17/1.17; shifts 0.003, -0.015"
+   "evidence": "medians any 1.17/1.33, recent 1.17/1.25; shifts 0.004, -0.016"
   },
   "C74_largest_destinations_file_fastest": {
    "sentence": "by destination size tercile the corrected median lag is 1.25, 1.17 and 0.92 years from the smallest to the largest",
@@ -480,148 +480,194 @@
    "evidence": "eras {'before_2000': 3.24, '2000_2003': 2.56, '2004_2011': 1.61, '2012_2019': 1.34, '2020_2025': 1.19}; share 0.2359; obs 0.973, [0.927, 0.824, 0.617]"
   },
   "C76_director_level_icfr_is_size": {
-   "sentence": "experienced directors land on boards with effective rather than adverse opinions by -6.2 points (SE 0.8) over the 17,725 appointments with an opinion, -3.2 (0.8) over the 15,563 with Compustat assets, and -0.8 (0.7) once log assets are held fixed",
+   "sentence": "experienced directors land on boards with effective rather than adverse opinions by -6.2 points (SE 0.9) over the 16,129 appointments with an opinion, -3.2 (0.8) over the 14,064 with Compustat assets, and -0.7 (0.8) once log assets are held fixed",
    "holds": true,
-   "evidence": "-6.198 (0.798) n 17725; linked -3.179 (0.765); with size -0.82 (0.703) t -1.17"
+   "evidence": "-6.222 (0.851) n 16129; linked -3.171 (0.824) n 14064; with size -0.721 (0.757) t -0.95"
   },
   "C77_prereg_pass_counts_round5": {
    "sentence": "Appendix B: 34 of 40 pre-registered expectations held for the additions made after the fifth round",
    "holds": true,
    "evidence": "(34, 40), {'N8_cotiming': (20, 24), 'N8_observability': (11, 13), 'N8_sorting_MF8': (3, 3)}"
   },
-  "C78_pre_gap_sized_widening_excluded_8_of_9_full_0_of_4_mature": {
-   "sentence": "the full sample excludes a widening the size of the pre-existing gap in eight of the nine specifications; the 2019 cohorts do not exclude one in any of their four rows",
+  "C78_pre_gap_sized_widening_excluded_full_not_mature": {
+   "sentence": "the full sample excludes a widening the size of the pre-existing gap in 7 of the nine specifications; the 2019 cohorts do not exclude one in any of their four rows",
    "holds": true,
-   "evidence": "full 8/9, mature 0/4"
+   "evidence": "full 7/9, mature 0/4"
   },
-  "C79_bridging_upper_limit_1.76_just_below_pre_gap": {
-   "sentence": "the one-sided upper limit on the bridging excess is 1.8 points (1.76 before rounding), just below the pre-existing gap of 1.8 (any exposure, 1.80 unadjusted / 1.81 with formation-year effects): excluded only at the margin",
+  "C79_bridging_upper_limit_above_pre_gap": {
+   "sentence": "the bridging interaction is +0.5 points (SE 1.6); its one-sided upper limit of 3.2 points lies above the pre-existing gap of 1.8 (any exposure; 1.9 with formation-year effects), so a bridging excess of that size is not excluded",
    "holds": true,
-   "evidence": "UL 1.7594; pre-gaps 1.801, 1.811"
+   "evidence": "UL 3.1980; pre-gaps 1.787, 1.89; {'exposed_pp': 1.444, 'cross_pp': 1.096, 'exposed_x_cross_pp': 0.543, 'se_interaction_pp': 1.614, 't_interaction': 0.34, 'n_rows': 23180}"
   },
-  "C80_wave_split_omits_6_boundary_pairs": {
-   "sentence": "the wave split's two subsamples hold 12,017 and 1,690 recent-exposed pairs, six fewer than the 13,713 recent-exposed pairs of the equal-window sample (their origin's only filing within five years lies on the boundary day that the exposure flag's 365.25 x 5 days includes and the split's 5 x 365 days excludes; verified by hand on the pair base 2026-12-07)",
+  "C80_wave_split_omits_boundary_pairs": {
+   "sentence": "the wave split's two subsamples hold 10,980 and 1,373 recent-exposed pairs, 5 fewer than the 12,358 recent-exposed pairs of the equal-window sample",
    "holds": true,
-   "evidence": "12017 + 1690 = 13707; equal-window recent-exposed pairs 13713"
+   "evidence": "10980 + 1373 = 12353; equal-window recent-exposed pairs 12358"
   },
-  "C81_44pct_of_exposed_interlocks_have_no_recent_origin_restatement": {
-   "sentence": "44 percent of exposed interlocks have no origin restatement within the previous five years (25,239 exposed interlocks in the survival sample, 14,133 with a restatement within five years)",
+  "C81_share_of_exposed_interlocks_without_recent_origin_restatement": {
+   "sentence": "45 percent of exposed interlocks have no origin restatement within the previous five years (23,310 exposed interlocks in the survival sample, 12,778 with a restatement within five years)",
    "holds": true,
-   "evidence": "25239, 14133, share 0.4400"
+   "evidence": "23310, 12778, share 0.4518"
   },
   "C82_relative_scale_unchanged_pp_is_relative_widening": {
-   "sentence": "the clean group's onset rate falls from 25.2 to 17.0 percent between the windows (relative gap 7.2 -> 10.8 percent of the clean rate); as a change in the log relative risk the formation-year-adjusted change is +0.043 (SE 0.039) for any exposure and +0.025 (0.035) for recent exposure, neither distinguishable from zero, with one-sided upper limits leaving a relative widening of at most 11.2 and 8.5 percent open; under proportional risk the pp change would have been -0.58 (any) and -0.83 (recent); without formation-year effects the recent-exposure relative widening is +0.106 (0.034), z 3.1",
+   "sentence": "the clean group's onset rate falls from 24.8 to 16.7 percent between the windows (relative gap 7.2 -> 9.0 percent of the clean rate); as a change in the log relative risk the formation-year-adjusted change is +0.031 (SE 0.040) for any exposure and +0.014 (0.036) for recent exposure, neither distinguishable from zero, with one-sided upper limits leaving a relative widening of at most 10.2 and 7.6 percent open; under proportional risk the pp change would have been -0.58 (any) and -0.81 (recent); without formation-year effects the recent-exposure relative widening is +0.084 (0.036), z 2.4",
    "holds": true,
-   "evidence": "cells {'change': 0.042622, 'se': 0.038858, 'z': 1.1, 'upper_limit': 0.106543, 'relative_widening_not_excluded': 0.112426, 'lower_limit': -0.021299, 'pre_coef': 0.069686, 'converged': True}, {'change': 0.024778, 'se': 0.034532, 'z': 0.72, 'upper_limit': 0.081583, 'relative_widening_not_excluded': 0.085004, 'lower_limit': -0.032027, 'pre_coef': 0.053713, 'converged': True}, {'change': 0.105602, 'se': 0.034393, 'z': 3.07, 'upper_limit': 0.162178, 'relative_widening_not_excluded': 0.17607, 'lower_limit': 0.049025, 'pre_coef': 0.091811, 'converged': True}; rates {'clean_rate_pre': 0.251714, 'clean_rate_post': 0.170416, 'exposed_rate_pre': 0.269724, 'exposed_rate_post': 0.188815, 'gap_pp_pre': 1.801, 'gap_pp_post': 1.84, 'relative_gap_pre': 0.071551, 'relative_gap_post': 0.107966, 'pp_change_observed_unadjusted': 0.039, 'pp_change_implied_by_proportional_risk': -0.582, 'observed_minus_implied_pp': 0.621, 'log_rr_change_from_rates': 0.033419}"
+   "evidence": "cells {'change': 0.030725, 'se': 0.040144, 'z': 0.77, 'upper_limit': 0.096762, 'relative_widening_not_excluded': 0.101598, 'lower_limit': -0.035313, 'pre_coef': 0.073636, 'converged': True}, {'change': 0.01372, 'se': 0.036049, 'z': 0.38, 'upper_limit': 0.073021, 'relative_widening_not_excluded': 0.075753, 'lower_limit': -0.045581, 'pre_coef': 0.049833, 'converged': True}, {'change': 0.083719, 'se': 0.035658, 'z': 2.35, 'upper_limit': 0.142377, 'relative_widening_not_excluded': 0.153011, 'lower_limit': 0.025062, 'pre_coef': 0.090409, 'converged': True}; rates {'clean_rate_pre': 0.248405, 'clean_rate_post': 0.167318, 'exposed_rate_pre': 0.266271, 'exposed_rate_post': 0.182303, 'gap_pp_pre': 1.787, 'gap_pp_post': 1.498, 'relative_gap_pre': 0.071924, 'relative_gap_post': 0.089559, 'pp_change_observed_unadjusted': -0.288, 'pp_change_implied_by_proportional_risk': -0.583, 'observed_minus_implied_pp': 0.295, 'log_rr_change_from_rates': 0.016318}; recent {'clean_rate_pre': 0.251491, 'clean_rate_post': 0.165414, 'exposed_rate_pre': 0.275287, 'exposed_rate_post': 0.196877, 'gap_pp_pre': 2.38, 'gap_pp_post': 3.146, 'relative_gap_pre': 0.094622, 'relative_gap_post': 0.190208, 'pp_change_observed_unadjusted': 0.767, 'pp_change_implied_by_proportional_risk': -0.814, 'observed_minus_implied_pp': 1.581, 'log_rr_change_from_rates': 0.083719}"
   },
   "C83_logit_and_poisson_agree": {
-   "sentence": "the logit and the Poisson changes agree within 0.03 in every cell (logit upper limits leave 13.5 and 10.4 percent open with formation-year effects)",
+   "sentence": "the logit and the Poisson changes agree within 0.03 in every cell (logit upper limits leave 12.0 and 9.1 percent open with formation-year effects)",
    "holds": true,
-   "evidence": "[('any__nofe', 0.031484, 0.033419), ('any__fe', 0.044898, 0.042622), ('recent__nofe', 0.117467, 0.105602), ('recent__fe', 0.024698, 0.024778)]"
+   "evidence": "[('any__nofe', 0.010419, 0.016318), ('any__fe', 0.029086, 0.030725), ('recent__nofe', 0.089839, 0.083719), ('recent__fe', 0.010888, 0.01372)]"
   },
   "C84_prereg_pass_counts_round6": {
-   "sentence": "Appendix C: 13 of 15 pre-registered expectations held for the sixth-round addition",
+   "sentence": "Appendix C: 11 of 15 pre-registered expectations held for the sixth-round addition",
    "holds": true,
-   "evidence": "(13, 15)"
+   "evidence": "(11, 15)"
+  },
+  "C85_mature_pre_gap_share_of_post_gap": {
+   "sentence": "in the cohorts formed by 2019 the pre-existing gap is 57 to 82 percent of the post-formation gap on the point estimates",
+   "holds": true,
+   "evidence": "[0.819, 0.721, 0.569, 0.598]"
+  },
+  "C86_share_none_pre_gap_upper_limit": {
+   "sentence": "between connected firms that share none of industry, state or auditor the pre-formation gap is 0.60 points with a one-sided upper limit of 2.20",
+   "holds": true,
+   "evidence": "{'gap_pp': 0.599, 'se_pp': 0.974, 'n': 15285, 'mean_y': 0.281}"
+  },
+  "C87_one_carrier_cell_with_positive_lower_limit": {
+   "sentence": "of the 6 year-adjusted carrier cells, only ['formed_by_2019_rows__present_at_filing'] has a one-sided lower limit above zero",
+   "holds": true,
+   "evidence": "{'full_sample_rows__present_during_misstatement': -1.205, 'full_sample_rows__present_at_filing': -0.452, 'full_sample_rows__present_expost': -1.708, 'formed_by_2019_rows__present_during_misstatement': -0.75, 'formed_by_2019_rows__present_at_filing': 0.245, 'formed_by_2019_rows__present_expost': -0.876}"
+  },
+  "C88_P3_recent_not_significant_at_5pct": {
+   "sentence": "the within-firm recent-exposure coefficient 0.48 (t = 1.86) and its inbound version (t = 1.39) are not distinguishable from zero at the 5 percent level",
+   "holds": true,
+   "evidence": "1.86"
+  },
+  "C89_event_study_onset_fall": {
+   "sentence": "linked destinations begin new misstated periods 1.0 points (SE 0.5) less often in the two years after an origin's filing than in the two years before the window",
+   "holds": true,
+   "evidence": "{'did_pp': -1.005, 'se_pp': 0.468, 't': -2.15}"
+  },
+  "C90_confirmed_2008_2014_recent_limit_exceeds_S_recent": {
+   "sentence": "on proxy-confirmed dates, recent exposure, ties formed 2008-2014: change 4.2 (SE 1.7), upper limit 6.93, above S_recent 5.64",
+   "holds": true,
+   "evidence": "{'exposed': 5.51, 'exposed5y': 6.93}"
+  },
+  "C91_partition_specific_auditor_recent_contrast": {
+   "sentence": "with partition-specific cohort effects the recent-exposure auditor contrast is -3.77 (SE 1.86), the only one of twelve with |t| >= 1.96",
+   "holds": true,
+   "evidence": ""
+  },
+  "C92_flag_validation": {
+   "sentence": "an earlier proxy names the director in 97.7 percent of the 1,635 checkable flags (Wilson 96.9 to 98.4) against 5.8 percent of 417 checkable confirmed appointments; corrected for the test's false positives 97.6 percent; second reader agrees on 99.0 percent (kappa 0.98)",
+   "holds": true,
+   "evidence": ""
+  },
+  "C93_role_title_not_the_general_mechanism": {
+   "sentence": "the feed's appointment event carries a chair or lead-director title for 2.4 percent of flagged and 1.6 percent of confirmed appointments; an earlier event for the same name at the same firm for 18.1 and 2.0 percent",
+   "holds": true,
+   "evidence": ""
   }
  },
  "derived": {
-  "same_auditor_share_of_excess_removed_by_auditor_matching": 0.37,
-  "same_auditor_share_of_excess_removed_pct": 37.0,
-  "same_minus_different_auditor_excess_under_auditor_matched_pp": 2.87,
-  "same_minus_different_auditor_excess_under_auditor_matched_se_pp": 2.03,
-  "same_minus_different_auditor_excess_under_auditor_matched_t": 1.41,
+  "same_auditor_share_of_excess_removed_by_auditor_matching": 0.448,
+  "same_auditor_share_of_excess_removed_pct": 44.8,
+  "same_minus_different_auditor_excess_under_auditor_matched_pp": 2.85,
+  "same_minus_different_auditor_excess_under_auditor_matched_se_pp": 2.22,
+  "same_minus_different_auditor_excess_under_auditor_matched_t": 1.28,
   "all_pairs_sic_matched_excess_on_auditor_benchmarked_pairs_pp": 4.0,
   "share_none_cotiming_excess_range_across_benchmarks_pp": [
-   0.7,
+   0.6,
    3.4
   ],
   "share_none_cotiming_benchmarks_counted": 11,
-  "same_auditor_attenuation_pp": 2.85,
-  "same_auditor_attenuation_se_pp": 0.62,
-  "all_pairs_dst_after_benchmark_difference_pp": 4.16,
-  "all_pairs_dst_after_benchmark_difference_se_pp": 0.3,
+  "same_auditor_attenuation_pp": 3.58,
+  "same_auditor_attenuation_se_pp": 0.72,
+  "all_pairs_dst_after_benchmark_difference_pp": 4.39,
+  "all_pairs_dst_after_benchmark_difference_se_pp": 0.31,
   "interaction_contrasts_full_sample": {
    "sic2__pre_onset_gap_any": {
-    "pp": 2.028,
-    "se": 1.379,
-    "t": 1.47
+    "pp": 1.341,
+    "se": 1.396,
+    "t": 0.96
    },
    "sic2__pre_onset_gap_recent": {
-    "pp": 3.054,
-    "se": 1.397,
-    "t": 2.19
+    "pp": 2.13,
+    "se": 1.414,
+    "t": 1.51
    },
    "sic2__post_onset_gap_any": {
-    "pp": 2.102,
-    "se": 1.162,
-    "t": 1.81
-   },
-   "state__pre_onset_gap_any": {
-    "pp": 0.489,
-    "se": 1.596,
-    "t": 0.31
-   },
-   "state__pre_onset_gap_recent": {
-    "pp": 2.381,
-    "se": 1.562,
-    "t": 1.52
-   },
-   "state__post_onset_gap_any": {
-    "pp": -0.154,
-    "se": 1.366,
-    "t": -0.11
-   },
-   "auditor__pre_onset_gap_any": {
-    "pp": 3.674,
-    "se": 1.695,
+    "pp": 2.526,
+    "se": 1.165,
     "t": 2.17
    },
+   "state__pre_onset_gap_any": {
+    "pp": 0.371,
+    "se": 1.631,
+    "t": 0.23
+   },
+   "state__pre_onset_gap_recent": {
+    "pp": 2.718,
+    "se": 1.607,
+    "t": 1.69
+   },
+   "state__post_onset_gap_any": {
+    "pp": 0.15,
+    "se": 1.375,
+    "t": 0.11
+   },
+   "auditor__pre_onset_gap_any": {
+    "pp": 4.059,
+    "se": 1.744,
+    "t": 2.33
+   },
    "auditor__pre_onset_gap_recent": {
-    "pp": 4.824,
-    "se": 1.545,
-    "t": 3.12
+    "pp": 5.342,
+    "se": 1.616,
+    "t": 3.31
    },
    "auditor__post_onset_gap_any": {
-    "pp": 2.864,
-    "se": 1.363,
-    "t": 2.1
+    "pp": 3.628,
+    "se": 1.392,
+    "t": 2.61
    }
   },
-  "RV_q1_from_FWL_partial_R2_row13": 0.0083,
-  "RV_q1_from_FWL_partial_R2_row16": 0.007,
+  "RV_q1_from_FWL_partial_R2_row13": 0.007,
+  "RV_q1_from_FWL_partial_R2_row16": 0.0055,
   "RV_q1_from_FWL_partial_R2_note": "the FWL partial R2 of exposure is stored to 5 decimals (7e-05, 5e-05), so these values carry one significant figure",
-  "same_industry_cotiming_excess_upper_limit_pp": 5.17,
+  "same_industry_cotiming_excess_upper_limit_pp": 4.88,
   "share_explained_any_exposure_pct_range": [
-   24,
-   31
+   23,
+   24
   ],
   "share_explained_recent_exposure_pct_range": [
-   14,
-   22
+   12,
+   19
   ],
-  "mature_share_none_pre_upper_limit_pp": 2.39,
-  "mature_share_none_post_upper_limit_pp": 3.09,
-  "latent_destination_episodes_began_after_appointment": 78,
+  "mature_share_none_pre_upper_limit_pp": 2.73,
+  "mature_share_none_post_upper_limit_pp": 2.63,
+  "latent_destination_episodes_began_after_appointment": 70,
+  "full_sample_rows_whose_upper_limit_lies_below_S_any": 8,
   "toro_filing_months_after_ecolab_appointment": 7.62,
-  "direct_neighbour_share_upper_limit_pp": 1.5,
-  "screening_auc_gain_in_sample_max": 0.0004,
+  "direct_neighbour_share_upper_limit_pp": 1.36,
+  "screening_auc_gain_in_sample_max": 0.0003,
   "screening_auc_gain_oos_min_max": [
-   -0.0001,
-   0.0029
+   -0.0002,
+   0.0022
   ],
   "contamination_change_with_stock_minus_baseline_pp": {
-   "any": -0.411,
-   "recent": -0.209
+   "any": -0.401,
+   "recent": -0.216
   },
-  "recent_onset_gap_year_minus1_minus_mean_of_minus3_minus2_pp": -1.257,
+  "recent_onset_gap_year_minus1_minus_mean_of_minus3_minus2_pp": -1.186,
   "network_se_ratio_range": [
-   0.972,
-   1.046
+   0.968,
+   1.037
   ],
-  "network_se_max_abs_deviation_pct": 4.6,
+  "network_se_max_abs_deviation_pct": 3.7,
   "life_of_tie_pairs_minus_equal_window_pairs": 2092,
-  "life_plus1y_file_gap_ratio_full_undirected_to_directed": 4.47,
+  "life_plus1y_file_gap_ratio_full_undirected_to_directed": 5.29,
   "prereg_pass_counts": {
    "by_module": {
     "round1_N6": [
@@ -645,7 +691,7 @@
      5
     ],
     "round2_CF": [
-     4,
+     5,
      6
     ],
     "round2_B": [
@@ -669,7 +715,7 @@
      3
     ],
     "N9_relative": [
-     13,
+     11,
      15
     ]
    },
@@ -678,11 +724,11 @@
     25
    ],
    "round2_passed_total": [
-    23,
+    24,
     42
    ],
    "module_N_passed_total": [
-    8,
+    9,
     16
    ],
    "round5_passed_total": [
@@ -690,17 +736,17 @@
     40
    ],
    "round6_passed_total": [
-    13,
+    11,
     15
    ]
   },
   "prereg_sign_reversals": {
-   "N1_icfr_adverse_recent_pp": -5.63,
+   "N1_icfr_adverse_recent_pp": -5.465,
    "N1_expected": [
     2,
     8
    ],
-   "E1_same_minus_different_sic2_sync12_pp": -4.69,
+   "E1_same_minus_different_sic2_sync12_pp": -4.53,
    "E1_expected": [
     5,
     15
@@ -708,62 +754,62 @@
   },
   "life_of_tie_window_by_exposure": {
    "hr_any_dissolution_any_exposure": 0.939,
-   "hr_any_dissolution_recent_exposure": 1.083,
+   "hr_any_dissolution_recent_exposure": 1.086,
    "km_median_years_exposed_clean": {
     "prior_any": [
-     6.67,
-     5.71
+     6.64,
+     5.64
     ],
     "prior_5y": [
-     6.03,
-     6.74
+     5.96,
+     6.72
     ]
    }
   },
   "between_window_movement_any_exposure": {
    "cohort_adjusted": {
-    "change_pp": -0.922,
-    "se_pp": 0.819
+    "change_pp": -1.295,
+    "se_pp": 0.846
    },
    "unadjusted": {
-    "change_pp": -1.403,
-    "se_pp": 0.832
+    "change_pp": -1.856,
+    "se_pp": 0.86
    },
    "unadjusted_gaps_farther_nearer_pp": [
-    3.204,
-    1.801
+    3.642,
+    1.787
    ]
   },
-  "figure2_drawn_recent_restater_share": 0.395,
-  "late_cohort_pairs_2020_2022": 7205,
-  "late_cohort_share": 0.2106,
+  "figure2_drawn_recent_restater_share": 0.3975,
+  "late_cohort_pairs_2020_2022": 7017,
+  "late_cohort_share": 0.2218,
   "mechanical_narrowing_if_post_gap_persists_pp_range": [
-   0.05,
-   0.177
+   0.043,
+   0.152
   ],
   "N8_onset_count_matched": {
-   "all_excess_sync12_pp": 2.45,
-   "all_excess_sync12_se_pp": 0.86,
-   "all_attenuation_pp": 1.65,
-   "same_auditor_excess_sync12_pp": 3.38,
-   "same_auditor_auditor_and_count_excess_sync12_pp": 2.04,
-   "same_auditor_auditor_and_count_upper_limit_pp": 4.95
+   "all_excess_sync12_pp": 2.03,
+   "all_excess_sync12_se_pp": 0.91,
+   "all_attenuation_pp": 2.01,
+   "same_auditor_excess_sync12_pp": 3.39,
+   "same_auditor_auditor_and_count_excess_sync12_pp": 2.01,
+   "same_auditor_auditor_and_count_upper_limit_pp": 5.14
   },
   "N8_two_way_se_ratio_range": [
-   0.977,
-   1.105
+   0.973,
+   1.113
   ],
   "N8_two_way_se_cells": 60,
   "N8_observability_by_group": {
    "any_exposed_minus_clean_median_years": -0.16,
-   "recent_exposed_minus_clean_median_years": 0.0,
+   "recent_exposed_minus_clean_median_years": -0.08,
    "obs2019_any_exposed_clean": [
-    0.984,
-    0.983
+    0.985,
+    0.984
    ],
    "upper_limit_shift_pp": [
-    0.003,
-    -0.015
+    0.004,
+    -0.016
    ]
   },
   "N8_observability_onsets_from_2004": {
@@ -776,31 +822,43 @@
    "share_pre_2004": 0.2359
   },
   "rows_whose_upper_limit_lies_below_own_pre_gap": {
-   "full_sample_of_9": 8,
+   "full_sample_of_9": 7,
    "mature_of_4": 0
   },
-  "bridging_excess_upper_limit_pp": 1.759,
+  "bridging_excess_upper_limit_pp": 3.198,
   "wave_split_exposed_counts": {
-   "nonwave": 12017,
-   "waveonly": 1690,
-   "sum": 13707
+   "nonwave": 10980,
+   "waveonly": 1373,
+   "sum": 12353
   },
-  "share_of_exposed_interlocks_without_recent_origin_restatement": 0.44,
+  "share_of_exposed_interlocks_without_recent_origin_restatement": 0.4518,
   "N9_relative_scale": {
-   "any_fe_log_rr_change": 0.042622,
-   "any_fe_upper_limit": 0.106543,
-   "any_fe_widening_not_excluded_pct": 11.2,
-   "recent_fe_log_rr_change": 0.024778,
-   "recent_fe_widening_not_excluded_pct": 8.5,
+   "any_fe_log_rr_change": 0.030725,
+   "any_fe_upper_limit": 0.096762,
+   "any_fe_widening_not_excluded_pct": 10.2,
+   "recent_fe_log_rr_change": 0.01372,
+   "recent_fe_widening_not_excluded_pct": 7.6,
    "clean_rate_pre_post_any": [
-    0.251714,
-    0.170416
+    0.248405,
+    0.167318
    ],
-   "implied_pp_any": -0.582
-  }
+   "implied_pp_any": -0.583
+  },
+  "mature_pre_gap_share_of_post_gap_pct_range": [
+   57,
+   82
+  ],
+  "share_none_pre_onset_gap_any_upper_limit_pp": 2.2,
+  "Q3_confirmed_2008_2014_upper_limit_pp": {
+   "exposed": 5.51,
+   "exposed5y": 6.93
+  },
+  "Q4_flags_determined": 1635,
+  "Q4_controls_determined": 417,
+  "Q4_precision_corrected_for_test_false_positives": 0.976
  },
  "summary": {
-  "claims": 103,
+  "claims": 112,
   "failed": 0
  }
 }

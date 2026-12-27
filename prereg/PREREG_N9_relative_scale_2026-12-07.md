@@ -1,0 +1,26 @@
+# Pre-registration — module N9 (round-6 venue request NE1: the central pre/post comparison on a relative scale), written 2026-12-07 14:5x KST before the first run
+
+Source: round-6 venue report (`MOCK_REVIEW_r06_venue_claude-fable-5-1.md`, NEW ESTIMATION NE1) and the request row in `FOCUS_RESPONSE_LOG.md` (round 6, row 26). Author approval 2026-12-07 14:5x ("진행해주세요" to the proposal: run NE1 pre-registered before submission; the other round-6 requests deferred to R1). Pipeline step `50_Reproducibility_Repo/code/rebuild_n_relative.py` → `results/N_relative_art.json`; numbers enter the manuscript through `make_tables_n.py` and `check_claims_n6.py`.
+
+## The question
+The headline "the onset gap changed by 0.04 points" is a statement in percentage points over two windows in which the clean group's onset rate falls from 25.2 to 17.0 percent (`K_rebuild_art.json : K1_pairs.equal_window_3y.pre_onset.clean_rate` 0.2517, `post_onset.clean_rate` 0.1704; recent-exposure clean group 0.2545 → 0.1685). Relative to the clean rate the any-exposure gap goes from 1.80/25.2 = 7.1 percent to 1.84/17.0 = 10.8 percent. Under sorting on a persistent trait with proportional risk, the pp gap would shrink with the base rate: 1.80 × (17.0/25.2 − 1) = −0.58 pp (recent exposure, unadjusted rates: 2.45 × (16.85/25.45 − 1) = −0.83). The paper's pp bounds are the design's statement and stay; the relative-scale version is reported beside them.
+
+## Interface facts (sources)
+- Stacked design as `rebuild_k_timing.py:376-382` (`did`): rows = pairs × {pre, post}; y = `pre_onset_3y` / `out_onset_3y`; regressors 1, exposure, post, exposure × post; two-way clustered SE (src, dst) by inclusion–exclusion (`twoway_ols`, lines 59-66). Cohort version as `did_fe` (formation-year and formation-year × post dummies). Known-answer control: the LPM in the new script must reproduce `did_onset.diff_in_gaps_pp` 0.039 (SE 0.824), `did_onset_cohortFE` 0.192 (0.816), `did_onset_cohortFE_recent` 0.040 (0.768) to 0.001 pp.
+- GLM: `statsmodels` 0.14.6 `GLM(family=Binomial())` (logit; coefficient on exposure × post = change in the log odds ratio) and `GLM(family=Poisson())` with robust SE (coefficient = change in the log relative risk; the standard substitute for a log-binomial model, which need not converge). Cluster-robust covariance one-way per fit (`cov_type="cluster"`, `use_correction=False`, `df_correction=False` so that the three fits combine); two-way by inclusion–exclusion V = V_src + V_dst − V_src#dst, the same formula as `twoway_ols`.
+- Relative gap by window: (exposed rate − clean rate)/clean rate from the stored rates; pp change implied by proportional risk: pre-gap × (clean_post/clean_pre − 1).
+
+## Design
+For exposure ∈ {any (`exposed`), recent (`exposed5y`)} and specification ∈ {no fixed effects; formation-year × post fixed effects}: (a) LPM (control), (b) logit, (c) Poisson/log-RR; report the exposure × post coefficient, its two-way clustered SE, z, the one-sided 95 percent upper limit, and exp(upper limit) − 1 as the largest relative widening not excluded. Also: the relative gaps by window and the pp change implied by proportional risk, with the observed pp change minus it ("relative widening in pp").
+
+## Expected (written before the run)
+- Any exposure, no FE: log-RR change +0.02 to +0.06 (arithmetic on the stored rates gives +0.034; logit +0.032); SE 0.04 to 0.07; z below 1.5. With formation-year × post FE: +0.03 to +0.12 (the FE raise the pp change from 0.04 to 0.19); one-sided upper limit +0.10 to +0.22, i.e. a relative widening of at most 10 to 25 percent not excluded.
+- Recent exposure, no FE: log-RR change +0.08 to +0.14 (arithmetic +0.106; logit +0.118), z 1.5 to 2.5 (the unadjusted pp change is +1.23, SE 0.85, t 1.45, and the relative scale adds the base-rate fall); with FE: +0.02 to +0.12, z below 1.5.
+- Logit and Poisson changes within 0.03 of each other in every cell (rates of 17 to 28 percent; the odds ratio exceeds the risk ratio modestly).
+- Implied pp change under proportional risk: −0.58 (any) and −0.83 (recent), unadjusted rates; the observed minus implied is +0.6 (any) and +2.1 (recent).
+
+## Bug-first
+|z| > 4 in any cell; a FE log-RR change with the sign opposite to the FE pp change; logit and Poisson changes differing by more than 0.1; the LPM control failing to reproduce the published pp changes to 0.001.
+
+## Reading rule
+The pp bounds of Table 4 remain the design's statement (they are what the pre-registration of the design fixed). §4.2 gains a paragraph: the clean base rate falls between the windows; an unchanged pp gap is a relative widening; the logit / log-RR change with its one-sided upper limit; the pp change proportional risk would have produced. If the FE log-RR change's one-sided upper limit is below log(1 + 0.25) ≈ 0.22 the text says "a relative widening of more than a quarter of the clean rate is excluded"; if above, it says what is excluded. If the FE log-RR change has |z| ≥ 1.96 the "unchanged" wording for the pp result is replaced by "unchanged in percentage points and wider in relative terms" wherever it appears (abstract, §1, §5.1, §6, Table 13 transmission row). An appendix table carries the cells; Table 13's transmission row names the relative-scale bound.

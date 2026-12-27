@@ -1,0 +1,24 @@
+# Pre-specification memo — module Q4: automated validation of the 1,803 proxy-year discrepancy flags (written 2026-12-26, before any Q4 code was run)
+
+Author instruction (2026-12-26): validate the flags by computer, in the order A, B, C. The flags come from module Q2 (language-model reading of the appointing firm's proxy; `data/q2_status_llm.csv`, status `earlier`). Units: the 1,803 flagged destination appointments (key director#destination CIK#feed date), and a control sample of 500 appointments with status `confirmed`, drawn once with numpy seed 20261227 before any test is run. Output: `results_rebuild/Q4_flag_validation_art.json`; per-appointment rows in `data/q4_*.csv`. No estimate of the paper is re-run; the module measures the flags only.
+
+## A. Name in an earlier proxy statement (deterministic; no language model)
+For each unit, the appointing firm's DEF 14A filings (lists in `data/q2_def14a_lists/`) filed in the window [1 January of the flag's start year, feed date − 1 day] for flagged units, and [1 January of (feed year − 1), feed date − 1 day] for control units. Each document is downloaded from SEC EDGAR (same client and user agent as Q2, at most 8 requests per second) and converted to text as in Q2. Presence rule: the director's last name occurs, and the first name (or, when the feed gives only an initial, that initial followed by a period or a space) occurs within 40 characters before it, case-insensitive. Classification per unit: **supported** if the name is present in at least one window document; **contradicted** if at least one window document has non-empty text and the name is absent from all; **undetermined** if no window document exists or none has text.
+Quantities: for flagged units, precision_A = supported / (supported + contradicted), Wilson 95 percent interval, and the undetermined share; for control units, the false-positive rate of the test = share supported among determined control units.
+Expected: flagged determined share 0.40–0.85; precision_A 0.75–0.97; control false-positive rate 0.01–0.10. Coding-error boundary: precision_A below 0.30 or control false-positive rate above 0.40 (stop and inspect 20 documents by printing the matched context before any number is used).
+
+## B. The feed's own record (deterministic)
+From the Audit Analytics director and officer file with role fields (`data/directors_officers_wrds_2026-10-13.csv.gz`), for each unit: (i) whether the feed's appointment event at the feed date carries a chair or lead-director title (`is_chair` = 1, or `title_standard` containing "chair" or "lead"); (ii) whether the feed records any earlier event for the same first and last name at the same firm dated at least 30 days before the feed date. Both shares for flagged and control units, with the difference and a two-proportion standard error.
+Expected: (i) higher among flagged than control units by at least 3 points; (ii) higher among flagged units. No coding-error boundary beyond (i) or (ii) above 0.9 in the control group.
+
+## C. A second, independent model reading (different provider)
+The same stored context windows (`data/q2_llm_contexts.jsonl`), the same system prompt and user message as Q2, the same quote check, read by us.openai.gpt-6.2-astra (Bedrock Mantle, reasoning effort medium), for flagged and control units. Classification as in Q2 (earlier if the start year is at least one year before the feed year). Quantities: share of flagged units the second model also classifies as earlier; share of control units it classifies as earlier; Cohen's kappa over the 2,303 units on {earlier, not earlier}.
+Expected: agreement on flagged 0.75–0.97; control earlier share below 0.08; kappa 0.6–0.95.
+
+## Combined reading rule
+1. If precision_A has a Wilson lower limit at least 0.80 and B(i) or B(ii) is higher among flagged units, the text calls the flags proxy-year discrepancies "supported by an earlier proxy statement in [share] of the cases that can be checked", reports precision_A with its interval, the control false-positive rate and the C agreement, and keeps S1 as the primary sample.
+2. If precision_A's lower limit is below 0.80, the text reports the estimate, keeps S1 as primary only if the confirmed-only sample S2 (Appendix Table tab:q2_dating) gives the same reading of the central claim, and states that an unknown share of the dropped ties may be correctly dated.
+3. C is reported as agreement between two automated readers and is not used as ground truth.
+
+## Deviation 1 (2026-12-26, before any stage-C answer was recorded)
+The Bedrock Mantle route did not accept the model id (`us.openai.gpt-6.2-astra not reachable`; no call returned). Stage C instead calls the same model through the Bedrock Converse API (bedrock-runtime, us-east-1, modelId `us.openai.gpt-6.2-astra`, the route the round-10 review used), with the model's default reasoning setting and maxTokens 2,000. Prompt, quote check, units and classification are unchanged.

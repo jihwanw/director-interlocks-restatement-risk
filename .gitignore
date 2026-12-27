@@ -4,3 +4,5 @@ data/*.parquet
 __pycache__/
 *.pyc
 code/audit_prose_not_in_tables.txt
+data/*.jsonl
+data/q2_def14a_lists/

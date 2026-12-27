@@ -13,4 +13,18 @@ All inputs come from WRDS (institutional subscription required) and from the SEC
 | `sox404_icfr_wrds_2026-10-13.csv.gz` | `audit.feed11_sox_404_internal_controls` | `code/fetch_wrds_extracts_2026-10-13.py` |
 | `sec_sic_by_cik.csv`, `sec_address_by_cik.csv` | SEC EDGAR submissions API (SIC, names, business address) | `code/fetch_sec_sic.py`, `code/fetch_sec_address.py` |
 
+## Files written by the proxy-statement modules (Q1 to Q4, 2026-12-25/26)
+
+These files are built from public SEC EDGAR filings, but they are keyed by director names taken from the licensed Audit Analytics feed, so they are not redistributed either.
+
+| File | Written by | Content |
+|---|---|---|
+| `q2_def14a_lists/<CIK>.json` | `code/rebuild_q2_proxy_dates.py --stage fetch` | DEF 14A filing list per appointing firm (SEC EDGAR submissions API) |
+| `q2_proxy_parse.jsonl` | `code/rebuild_q2_proxy_dates.py` | first (pattern-based) reading of the proxy statement for each destination appointment |
+| `q2_llm_contexts.jsonl`, `q2_llm_answers.jsonl` | `code/rebuild_q2_llm.py` | passages that name the director, and the language-model reading (start year with a verbatim quote) |
+| `q2_status_llm.csv`, `q2_drop_appointments.csv` | `code/rebuild_q2_apply.py` | appointment status (`earlier`, `confirmed`, not dated) and the list of appointments whose ties are dropped |
+| `q4_units.csv`, `q4_a_rows.jsonl`, `q4_b_rows.csv`, `q4_c_answers.jsonl` | `code/rebuild_q4_validation.py --stage sample, a, b, c` | flag-validation units (1,803 flagged, 500 confirmed controls), name-test rows with the matched context, feed-record rows, second-model answers |
+
+A new call to a language model need not return the same answer as the stored one. To reproduce the published numbers exactly, the modules must read the stored answer files. Running the reading stages again re-estimates the readings themselves.
+
 Intermediate files (`edge_lifecycles_k*.csv`, `tenure_spells_k*.csv`, `pair_base_k*.csv`, `integrated_panel_k*.csv`, `panel_network_k*.csv`) are written by `code/rebuild_k_timing.py`.

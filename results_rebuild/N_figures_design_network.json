@@ -31,30 +31,30 @@
  },
  "K7_snapshot": {
   "date": "2017-01-01",
-  "edges_alive": 14042,
-  "firms_alive": 6427,
-  "largest_component_firms": 4820,
+  "edges_alive": 12739,
+  "firms_alive": 6265,
+  "largest_component_firms": 4568,
   "drawn_firms": 400,
-  "drawn_edges": 1155,
-  "drawn_recent_restaters": 158,
-  "component_recent_restaters_share": 0.3056
+  "drawn_edges": 1005,
+  "drawn_recent_restaters": 159,
+  "component_recent_restaters_share": 0.3113
  },
- "K7_ego_ecolab": {
-  "date": "2017-05-04",
-  "one_step": 21,
-  "two_step": 157,
-  "one_step_recent": 4,
-  "one_step_latent": 3,
-  "two_step_recent": 55,
-  "two_step_latent": 9
- },
- "K7_ego_k12": {
-  "date": "2017-04-13",
-  "one_step": 6,
-  "two_step": 60,
+ "K7_ego_b": {
+  "date": "2017-06-02",
+  "one_step": 12,
+  "two_step": 59,
   "one_step_recent": 2,
   "one_step_latent": 0,
-  "two_step_recent": 23,
-  "two_step_latent": 4
+  "two_step_recent": 20,
+  "two_step_latent": 2
+ },
+ "K7_ego_c": {
+  "date": "2017-04-13",
+  "one_step": 6,
+  "two_step": 51,
+  "one_step_recent": 2,
+  "one_step_latent": 0,
+  "two_step_recent": 18,
+  "two_step_latent": 3
  }
 }

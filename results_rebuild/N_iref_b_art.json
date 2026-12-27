@@ -1,0 +1,257 @@
+{
+ "generated": "2026-12-26 15:49",
+ "suffix": "_art",
+ "prereg": "reviews/ten_round/PREREG_N10b_addendum_2026-12-24.md (sha256 71bc410b\u2026)",
+ "known_answer_controls": [
+  {
+   "control": "full did any",
+   "recomputed": -0.288,
+   "published": -0.288,
+   "pass": true
+  },
+  {
+   "control": "by2020 FE any, half-open window",
+   "recomputed": 0.424,
+   "published": 0.424,
+   "pass": true
+  },
+  {
+   "control": "by2020 FE any SE, half-open window",
+   "recomputed": 0.916,
+   "published": 0.916,
+   "pass": true
+  },
+  {
+   "control": "by2020 FE recent, half-open window",
+   "recomputed": 0.313,
+   "published": 0.313,
+   "pass": true
+  },
+  {
+   "control": "full Poisson FE any",
+   "recomputed": 0.030725,
+   "published": 0.030725,
+   "pass": true
+  }
+ ],
+ "late_cohorts_2020_2022": {
+  "n_pairs": 7017,
+  "any__unadjusted": {
+   "pre_gap_pp": 2.18,
+   "post_change_clean_pp": -9.982,
+   "diff_in_gaps_pp": -2.645,
+   "se_pp": 1.548,
+   "t": -1.71,
+   "ci95_pp": [
+    -5.68,
+    0.39
+   ],
+   "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)",
+   "upper95_one_sided_pp": -0.099,
+   "lower95_one_sided_pp": -5.191
+  },
+  "any__fe": {
+   "pre_gap_pp": 2.152,
+   "se_pre_pp": 1.363,
+   "diff_in_gaps_pp": -2.651,
+   "se_pp": 1.548,
+   "t": -1.71,
+   "controls": [
+    "formation-year FE + formation-year x post FE"
+   ],
+   "upper95_one_sided_pp": -0.105,
+   "lower95_one_sided_pp": -5.197
+  },
+  "recent__unadjusted": {
+   "pre_gap_pp": 2.676,
+   "post_change_clean_pp": -10.827,
+   "diff_in_gaps_pp": -3.758,
+   "se_pp": 1.412,
+   "t": -2.66,
+   "ci95_pp": [
+    -6.53,
+    -0.99
+   ],
+   "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)",
+   "upper95_one_sided_pp": -1.435,
+   "lower95_one_sided_pp": -6.081
+  },
+  "recent__fe": {
+   "pre_gap_pp": 2.52,
+   "se_pre_pp": 1.274,
+   "diff_in_gaps_pp": -3.765,
+   "se_pp": 1.402,
+   "t": -2.68,
+   "controls": [
+    "formation-year FE + formation-year x post FE"
+   ],
+   "upper95_one_sided_pp": -1.459,
+   "lower95_one_sided_pp": -6.071
+  }
+ },
+ "formed_by_2020": {
+  "n_pairs": 26969,
+  "any__unadjusted": {
+   "pre_gap_pp": 1.514,
+   "post_change_clean_pp": -7.804,
+   "diff_in_gaps_pp": 0.164,
+   "se_pp": 0.929,
+   "t": 0.18,
+   "ci95_pp": [
+    -1.66,
+    1.99
+   ],
+   "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)",
+   "upper95_one_sided_pp": 1.692,
+   "lower95_one_sided_pp": -1.364
+  },
+  "any__fe": {
+   "pre_gap_pp": 1.674,
+   "se_pre_pp": 0.767,
+   "diff_in_gaps_pp": 0.467,
+   "se_pp": 0.917,
+   "t": 0.51,
+   "controls": [
+    "formation-year FE + formation-year x post FE"
+   ],
+   "upper95_one_sided_pp": 1.975,
+   "lower95_one_sided_pp": -1.041
+  },
+  "recent__unadjusted": {
+   "pre_gap_pp": 1.695,
+   "post_change_clean_pp": -8.077,
+   "diff_in_gaps_pp": 0.931,
+   "se_pp": 0.827,
+   "t": 1.13,
+   "ci95_pp": [
+    -0.69,
+    2.55
+   ],
+   "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)",
+   "upper95_one_sided_pp": 2.291,
+   "lower95_one_sided_pp": -0.429
+  },
+  "recent__fe": {
+   "pre_gap_pp": 1.124,
+   "se_pre_pp": 0.696,
+   "diff_in_gaps_pp": 0.33,
+   "se_pp": 0.851,
+   "t": 0.39,
+   "controls": [
+    "formation-year FE + formation-year x post FE"
+   ],
+   "upper95_one_sided_pp": 1.73,
+   "lower95_one_sided_pp": -1.07
+  },
+  "n_post_outcomes_differing_halfopen_vs_closed": 10
+ },
+ "formed_by_2019_relative": {
+  "any__nofe": {
+   "logit": {
+    "change": 0.043243,
+    "se": 0.056373,
+    "z": 0.77,
+    "upper_limit": 0.135977,
+    "relative_widening_not_excluded": 0.145655,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.04083,
+    "se": 0.04374,
+    "z": 0.93,
+    "upper_limit": 0.112782,
+    "relative_widening_not_excluded": 0.119388,
+    "converged": true
+   }
+  },
+  "any__fe": {
+   "logit": {
+    "change": 0.067931,
+    "se": 0.05619,
+    "z": 1.21,
+    "upper_limit": 0.160363,
+    "relative_widening_not_excluded": 0.173937,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.060723,
+    "se": 0.043414,
+    "z": 1.4,
+    "upper_limit": 0.132139,
+    "relative_widening_not_excluded": 0.141267,
+    "converged": true
+   }
+  },
+  "any__rates": {
+   "clean_rate_pre": 0.262626,
+   "clean_rate_post": 0.187002,
+   "gap_pp_pre": 1.629,
+   "gap_pp_post": 1.987,
+   "pp_change_implied_by_proportional_risk": -0.469
+  },
+  "recent__nofe": {
+   "logit": {
+    "change": 0.086039,
+    "se": 0.048783,
+    "z": 1.76,
+    "upper_limit": 0.166288,
+    "relative_widening_not_excluded": 0.180913,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.073954,
+    "se": 0.037536,
+    "z": 1.97,
+    "upper_limit": 0.1357,
+    "relative_widening_not_excluded": 0.145339,
+    "converged": true
+   }
+  },
+  "recent__fe": {
+   "logit": {
+    "change": 0.055613,
+    "se": 0.050815,
+    "z": 1.09,
+    "upper_limit": 0.139203,
+    "relative_widening_not_excluded": 0.149358,
+    "converged": true
+   },
+   "poisson_log_rr": {
+    "change": 0.047767,
+    "se": 0.03886,
+    "z": 1.23,
+    "upper_limit": 0.111692,
+    "relative_widening_not_excluded": 0.118169,
+    "converged": true
+   }
+  },
+  "recent__rates": {
+   "clean_rate_pre": 0.267661,
+   "clean_rate_post": 0.189776,
+   "gap_pp_pre": 1.467,
+   "gap_pp_post": 2.576,
+   "pp_change_implied_by_proportional_risk": -0.427
+  }
+ },
+ "decomposition_note": {
+  "full_any_unadjusted": -0.288,
+  "mature_any_unadjusted": 0.359,
+  "difference": 0.647,
+  "truncation_component_range_pp": "computed from the result files in N_claims (derived: mechanical_narrowing_if_post_gap_persists_pp_range); a typed range was removed 2026-12-26"
+ },
+ "preregistration_check": {
+  "passed": 9,
+  "total": 9,
+  "items": {
+   "a_late_delta_in_[-4,1]": true,
+   "a_late_se_in_[1.2,2.5]": true,
+   "a_late_delta_negative": true,
+   "BUG_late_abs_delta_le_6": true,
+   "b_by2020_unadjusted_any_in_[0,1.5]": true,
+   "c_mature_poisson_fe_any_in_[0.02,0.15]": true,
+   "c_mature_poisson_fe_any_se_in_[0.04,0.08]": true,
+   "c_mature_implied_any_in_[-0.9,-0.3]": true,
+   "BUG_logit_poisson_within_0.1": true
+  }
+ }
+}

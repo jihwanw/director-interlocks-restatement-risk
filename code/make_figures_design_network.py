@@ -68,24 +68,24 @@ t = yr(T_ECO)
 # windows
 ax.axvspan(t - 3, t, color="#dddddd", alpha=0.6, lw=0); ax.axvspan(t, t + 3, color="#f3d9c2", alpha=0.6, lw=0)
 ax.text(t - 1.5, 3.75, "pre-formation window\n[$t-3$y, $t$)", ha="center", va="center", fontsize=9)
-ax.text(t + 1.5, 3.75, "post-formation window\n[$t$, $t+3$y)", ha="center", va="center", fontsize=9)
-ax.axvline(t, color="black", lw=1.2); ax.text(t, 4.45, "formation $t$: appointment to Ecolab, 4 May 2017", ha="center", fontsize=9.5)
+ax.text(t + 1.5, 3.75, "post-formation window\n[$t$, $t+3$y]", ha="center", va="center", fontsize=9)
+ax.axvline(t, color="black", lw=1.2); ax.text(t, 4.45, "formation $t$: the destination appoints the director", ha="center", fontsize=9.5)
 # seats
 y_toro, y_eco, y_rest_o, y_rest_d = 3.0, 2.3, 1.3, 0.5
 end_toro = yr(toro_seat["end"]) if pd.notna(toro_seat["end"]) else 2026.0
 end_eco = yr(eco_seat["end"]) if pd.notna(eco_seat["end"]) else 2026.0
 ax.plot([yr(toro_seat["start"]), end_toro], [y_toro, y_toro], lw=6, color="#4c72b0", solid_capstyle="butt")
-ax.text(yr(toro_seat["start"]) + 0.05, y_toro + 0.22, "director's seat at the origin (Toro): 1 Jul 2010 to 23 May 2023", ha="left", va="bottom", fontsize=8.5)
+ax.text(yr(toro_seat["start"]) + 0.05, y_toro + 0.22, "director's seat at the origin board", ha="left", va="bottom", fontsize=8.5)
 ax.plot([yr(eco_seat["start"]), end_eco], [y_eco, y_eco], lw=6, color="#dd8452", solid_capstyle="butt")
-ax.text(end_eco - 0.05, y_eco - 0.22, "seat at the destination (Ecolab): 4 May 2017 to 23 May 2023", ha="right", va="top", fontsize=8.5)
+ax.text(end_eco - 0.05, y_eco - 0.22, "director's seat at the destination board", ha="right", va="top", fontsize=8.5)
 ax.annotate("", xy=(t, y_eco + 0.12), xytext=(t, y_toro - 0.12), arrowprops=dict(arrowstyle="->", lw=1.2))
 ax.text(t + 0.1, (y_toro + y_eco) / 2, "interlock lifecycle $[t, \\min(e_o, e_d))$", fontsize=8.5, va="center")
 # origin restatement: misstated period and filing
 b, e, f = yr(toro_r.res_begin_date), yr(toro_r.res_end_date), yr(toro_r.file_date)
 ax.plot([b, e], [y_rest_o, y_rest_o], lw=6, color="#c44e52", solid_capstyle="butt")
 ax.plot([f], [y_rest_o], marker="v", ms=9, color="#c44e52", ls="none")
-ax.text(b - 0.1, y_rest_o, "origin misstated period\n$[b_r, e_r]$, Nov 2015--Oct 2016", ha="right", va="center", fontsize=8.5)
-ax.text(f + 0.1, y_rest_o, "origin files $f_r$\n22 Dec 2017: $e_r<t<f_r$,\nunrevealed-source exposure", ha="left", va="center", fontsize=8.5)
+ax.text(b - 0.1, y_rest_o, "origin misstated period\n$[b_r, e_r]$", ha="right", va="center", fontsize=8.5)
+ax.text(f + 0.1, y_rest_o, "origin files $f_r$:\n$e_r<t<f_r$,\nunrevealed-source exposure", ha="left", va="center", fontsize=8.5)
 # destination restatements: prior filings (in pre window) and post onset
 for d in eco_prior.file_date:
     if yr(d) > t - 6.5: ax.plot([yr(d)], [y_rest_d], marker="v", ms=8, color="#8172b2", ls="none")
@@ -93,9 +93,10 @@ for b2, e2 in zip(eco_prior.res_begin_date, eco_prior.res_end_date):
     if pd.notna(b2) and yr(e2) > t - 6.5: ax.plot([yr(b2), yr(e2)], [y_rest_d, y_rest_d], lw=6, color="#8172b2", alpha=0.6, solid_capstyle="butt")
 ax.plot([yr(eco_post.res_begin_date), yr(eco_post.res_end_date)], [y_rest_d, y_rest_d], lw=6, color="#8172b2", solid_capstyle="butt")
 ax.plot([yr(eco_post.file_date)], [y_rest_d], marker="v", ms=8, color="#8172b2", ls="none")
-ax.text(yr(eco_post.res_begin_date) + 0.1, y_rest_d - 0.3, "destination onset $b_r$ = 1 Jan 2018 (post window);\nfiled 1 Mar 2019", fontsize=8.5, va="top", ha="left")
-ax.text(2009.6, y_rest_d - 0.3, "destination's earlier restatements: filed 2 Aug 2012 and 27 Feb 2015\n(the 2015 filing falls in the pre window; the periods began 2011 and 2012,\nso no misstated period begins in the pre window)", fontsize=8.5, va="top", ha="left")
-ax.set_xlim(2009.4, 2024.3); ax.set_ylim(-1.0, 4.8); ax.set_yticks([]); ax.set_xlabel("Calendar year")
+ax.text(yr(eco_post.res_begin_date) + 0.1, y_rest_d - 0.3, "destination onset $b_r$ in the post window,\nfiled later", fontsize=8.5, va="top", ha="left")
+ax.text(2009.6, y_rest_d - 0.3, "destination's earlier restatements: one filing falls in the pre window,\nbut the periods it corrects began before it,\nso no misstated period begins in the pre window", fontsize=8.5, va="top", ha="left")
+ax.set_xlim(2009.4, 2024.3); ax.set_ylim(-1.0, 4.8); ax.set_yticks([]); ax.set_xlabel("Years relative to formation $t$ (schematic)")
+_tk = [t + k for k in range(-7, 7) if 2009.4 <= t + k <= 2024.3]; ax.set_xticks(_tk); ax.set_xticklabels([f"{round(x - t):+d}" if round(x - t) else "0" for x in _tk])   # 2026-12-25: anonymised schematic (the feed misdates this pair's formation; NAMED_CASE_PRIMARY_CHECK_2026-12-24.md)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.text(2024.2, 4.6, "bars = board seats and misstated periods\ntriangles = restatement filing dates", fontsize=8, color="#444444", ha="right", va="top")
 plt.tight_layout(); plt.savefig(FIG / "figK6_design.pdf"); plt.close(); print("wrote figK6_design.pdf")
@@ -163,8 +164,10 @@ nx.draw_networkx_nodes(Hs, pos, node_color=colors, node_size=[8 + 2.2 * deg[n] f
 ax0.set_title(f"(a) Interlocks alive on 1 Jan 2017: {log['K7_snapshot']['drawn_firms']} highest-degree firms of the largest component\n"
               f"({log['K7_snapshot']['largest_component_firms']:,} firms); red = filed a restatement in the previous five years", fontsize=9.5)
 ax0.axis("off")
-log["K7_ego_ecolab"] = ego_panel(ax1, ECOLAB, T_ECO, "Ecolab", TORO, "Toro", "(b) Ecolab's two-step neighbourhood, 4 May 2017")
-log["K7_ego_k12"] = ego_panel(ax2, K12, T_K12, "K12", MUFG, "MUFG Americas", "(c) K12's two-step neighbourhood, 13 Apr 2017")
+# 2026-12-26 (Q2): panel (b) uses a proxy-confirmed 2017 appointment (data/q2_status_llm.csv); the earlier focal appointment is misdated in the feed
+DST_B, ORG_B, T_B = "1067701", "1159297", pd.Timestamp("2017-06-02")
+log["K7_ego_b"] = ego_panel(ax1, DST_B, T_B, "destination", ORG_B, "origin", "(b) Two-step neighbourhood of a destination at an appointment, 2017")
+log["K7_ego_c"] = ego_panel(ax2, K12, T_K12, "destination", MUFG, "origin", "(c) The same for a second appointment, 2017")
 from matplotlib.lines import Line2D
 handles = [Line2D([], [], marker="o", ls="none", color="#c44e52", label="filed a restatement in the previous 5 years"),
            Line2D([], [], marker="o", ls="none", color="#dd8452", label="misstated period begun, not yet filed (under way or ended)"),   # 2026-12-05: latent_at() colours begin <= date < filing, so the period may already have ended
