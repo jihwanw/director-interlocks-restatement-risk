@@ -96,7 +96,7 @@ w("tab_iref_appointment.tex", r"""\begin{table}[htbp]\centering\def\baselinestre
  & As Table~\ref{tab:sorting} & Plus shared terms & Plus interactions \\\midrule
 """ + "\n".join(lines) + r"""
 \bottomrule\end{tabular}}\par\vspace{3pt}
-\begin{minipage}{\textwidth}\footnotesize \emph{Notes.} Linear probability models of the exposure indicator on the appointing board's state at the appointment (the Table~\ref{tab:sorting} regressors, including the filing in the previous twelve months and in months 13 to 36, the internal-control opinion, years in the feed and an undisclosed misstatement under way), formation-year effects; industry and state terms come with indicators that both values are known. Percentage points; two-way (origin, destination) clustered standard errors; stars as in Table~\ref{tab:iref_partitions}.\end{minipage}
+\begin{minipage}{\textwidth}\footnotesize \emph{Notes.} Linear probability models of the exposure indicator on the appointing board's state at the appointment (the Table~\ref{tab:sorting} regressors, including the filing in the previous twelve months and in months 13 to 36, the internal-control opinion, years in the feed and an error begun before the appointment but not yet disclosed), formation-year effects; industry and state terms come with indicators that both values are known. Percentage points; two-way (origin, destination) clustered standard errors; stars as in Table~\ref{tab:iref_partitions}.\end{minipage}
 \end{table}
 """)
 

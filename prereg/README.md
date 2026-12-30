@@ -14,17 +14,20 @@ These are the internal memoranda that the manuscript's Appendix D and its pre-re
 | Seventh set | `PREREG_Q3_followups_2026-12-26.md` | `Q3_followups_art.json` | — |
 | Eighth set | `PREREG_Q4_flag_validation_2026-12-26.md` | `Q4_flag_validation_art.json` | — |
 | Ninth set | `PREREG_Q5_histsic_baseline_2026-12-30.md` | `Q5_histsic_baseline_art.json` | — |
+| Tenth set | `PREREG_Q6_icfr_size_2026-12-30.md` | `Q6_icfr_size_art.json` | outcome note in the memo |
+| Eleventh set | `PREREG_Q7_round13_contrasts_2026-12-30.md` | `Q7_round13_contrasts_art.json` | — |
 
 ## Hashes recorded before the first run
 
-For seven memos, a SHA-256 hash was recorded in the module code or result file before the first run. Deviations were later appended as `## Deviation …` sections, each dated, at the end of the memo. The recorded hash is the hash of the memo text up to, but not including, the newline before its first `## Deviation` heading. It can be checked with:
+For nine memos, a SHA-256 hash was recorded in the module code or result file before the first run. Deviations were later appended as `## Deviation …` sections (for Q6, an `## Outcome note`), each dated, at the end of the memo. The recorded hash is the hash of the memo text up to, but not including, the newline before its first `## Deviation` or `## Outcome` heading. It can be checked with:
 
 ```
 python3 - <<'EOF'
 import hashlib, re
 for f in ["PREREG_N10_estimations_2026-12-24.md", "PREREG_N10b_addendum_2026-12-24.md", "PREREG_Q1_feed_dating_2026-12-25.md",
-          "PREREG_Q2_formation_date_rebuild_2026-12-25.md", "PREREG_Q3_followups_2026-12-26.md", "PREREG_Q4_flag_validation_2026-12-26.md", "PREREG_Q5_histsic_baseline_2026-12-30.md"]:
-    s = open(f, "rb").read(); m = re.search(rb"\n## Deviation", s); cut = m.start() if m else len(s)
+          "PREREG_Q2_formation_date_rebuild_2026-12-25.md", "PREREG_Q3_followups_2026-12-26.md", "PREREG_Q4_flag_validation_2026-12-26.md", "PREREG_Q5_histsic_baseline_2026-12-30.md",
+          "PREREG_Q6_icfr_size_2026-12-30.md", "PREREG_Q7_round13_contrasts_2026-12-30.md"]:
+    s = open(f, "rb").read(); m = re.search(rb"\n## (Deviation|Outcome)", s); cut = m.start() if m else len(s)
     print(f, hashlib.sha256(s[:cut]).hexdigest()[:8])
 EOF
 ```
@@ -38,6 +41,8 @@ EOF
 | `PREREG_Q3_followups_2026-12-26.md` | 8133fe3f | none |
 | `PREREG_Q4_flag_validation_2026-12-26.md` | c3d0df7f | 1 |
 | `PREREG_Q5_histsic_baseline_2026-12-30.md` | d493946d | 1 |
+| `PREREG_Q6_icfr_size_2026-12-30.md` | 56c35407 | 1 (outcome note) |
+| `PREREG_Q7_round13_contrasts_2026-12-30.md` | 3391ba6a | none |
 
 No hash was recorded for the N6 to N9 memos when they were written.
 

@@ -578,6 +578,66 @@
    "sentence": "year-adjusted pre-formation gap 2.31 (SE 1.36) in same-industry and -0.55 (SE 0.97) in different-industry pairs; exposed shares 62.6 and 77.1; onset rates 21.7 and 26.9",
    "holds": true,
    "evidence": ""
+  },
+  "C96_icfr_pregap_sign_turns_with_size": {
+   "sentence": "internal-control pre-gap -2.97 (SE 0.89) on the 19,903 pairs with destination size, +0.77 (SE 0.75) with destination size, +1.71 (SE 0.81) with both sizes",
+   "holds": true,
+   "evidence": ""
+  },
+  "C97_industry_location_not_distinguishable_hist": {
+   "sentence": "same-minus-different industry contrast in the pre-gap 2.56 (SE 1.64) on 20,057 historical-code pairs",
+   "holds": true,
+   "evidence": ""
+  },
+  "C98_h3b_auditor_yes_industry_no_12m": {
+   "sentence": "twelve-month timing contrast: auditor 4.74 (SE 2.29); industry -4.01 (SE 2.42); same day auditor 8.70, industry 3.37",
+   "holds": true,
+   "evidence": ""
+  },
+  "C99_icfr_carrier_contrast_distinguishable": {
+   "sentence": "internal-control change, carrier minus other exposed, formation-year effects 1.89 (SE 0.81)",
+   "holds": true,
+   "evidence": ""
+  },
+  "C100_capped_audit_committee_triple_not_distinguishable": {
+   "sentence": "recent-exposure audit-committee triple, primary sample with six-board cap 2.03 (SE 1.80) on 25,689 pairs",
+   "holds": true,
+   "evidence": ""
+  },
+  "C101_sorting_relative_to_means": {
+   "sentence": "served 5.7, any 8.8, within five years 9.6 percent of the outcome means; served smallest",
+   "holds": true,
+   "evidence": ""
+  },
+  "C102_within_firm_stock_and_yearFE_rv_below_one_percent": {
+   "sentence": "stock 0.40 (t 2.4), year effects only 0.59 (t 2.4); robustness values 0.0070 and at most 0.0069; each below a tenth of the onset rate",
+   "holds": true,
+   "evidence": ""
+  },
+  "C103_undated_expected_misdated": {
+   "sentence": "undated appointments 918, 3,622, 4,107 (total 8,647); expected misdated at the read rates 58, 976, 151, total 1,186 (13.7 percent)",
+   "holds": true,
+   "evidence": ""
+  },
+  "C104_carrier_contrast_upper_limit": {
+   "sentence": "carrier minus other exposed +0.26 (SE 0.89), one-sided upper limit 1.71",
+   "holds": true,
+   "evidence": ""
+  },
+  "C105_mature_limits_near_three_year_post_gap": {
+   "sentence": "cohorts formed by 2019: recent limits 2.55 / 2.18 against three-year post gaps 2.58 / 1.73; any limits 1.98 / 2.30 against 1.99 / 2.51",
+   "holds": true,
+   "evidence": ""
+  },
+  "C106_never_filed_pre_gaps_contradict_record_matching": {
+   "sentence": "never-filed destinations, year-adjusted pre-formation onset gaps: any 1.41 (0.83), recent 1.64 (0.80), present during 2.84 (0.93), present at filing 2.65 (0.83)",
+   "holds": true,
+   "evidence": "{'any': 1.71, 'recent': 2.05, 'served': 3.05, 'at_filing': 3.18}"
+  },
+  "C107_icfr_carrier_vs_unexposed": {
+   "sentence": "other exposed pairs -2.09 (SE 0.81) adjusted, -1.67 unadjusted; carriers against unexposed -0.21 adjusted and +0.63 unadjusted",
+   "holds": true,
+   "evidence": ""
   }
  },
  "derived": {
@@ -866,10 +926,43 @@
   "Q4_flags_determined": 1635,
   "Q4_controls_determined": 417,
   "Q4_precision_corrected_for_test_false_positives": 0.976,
-  "Q5_sample_share_of_fall": 0.486
+  "Q5_sample_share_of_fall": 0.486,
+  "sorting_rel_exposed_served_on_public_state_pct": 5.7,
+  "sorting_rel_exposed_on_public_state_pct": 8.8,
+  "sorting_rel_exposed5y_on_public_state_pct": 9.6,
+  "RV_q1_stock_row14_tbased": 0.007,
+  "RV_q1_yearFE_only_tbased_upper": 0.0069,
+  "Q2_undated_formed_2004_2007": 918,
+  "Q2_undated_expected_misdated_formed_2004_2007": 58,
+  "Q2_undated_formed_2008_2014": 3622,
+  "Q2_undated_expected_misdated_formed_2008_2014": 976,
+  "Q2_undated_formed_2015_2022": 4107,
+  "Q2_undated_expected_misdated_formed_2015_2022": 151,
+  "Q2_undated_expected_misdated_total": 1186,
+  "Q2_undated_expected_misdated_share_pct": 13.7,
+  "carrier_contrast_onset_upper95_one_sided_pp": 1.71,
+  "table5_post_formation_gap_pp": {
+   "any_unadj": 1.5,
+   "any_fe": 1.81,
+   "recent_fe": 1.16,
+   "present_fe": 1.7,
+   "present_at_filing_fe": 1.83,
+   "present_expost_fe": 1.95,
+   "any_cells": 0.77,
+   "recent_cells": 0.29,
+   "any_fe_feedage_size": 0.9,
+   "by2019_any_unadj": 1.99,
+   "by2019_any_fe": 2.51,
+   "by2019_recent_unadj": 2.58,
+   "by2019_recent_fe": 1.73
+  },
+  "Q73_carrier_change_vs_unexposed_pp": {
+   "unadjusted": 0.63,
+   "formation_year_fe": -0.21
+  }
  },
  "summary": {
-  "claims": 114,
+  "claims": 126,
   "failed": 0
  }
 }

@@ -477,6 +477,89 @@ _si, _di = _q["hist_same_industry_pre_gap_fe"], _q["hist_different_industry_pre_
 claim("C95_hist_sic_gap_sits_in_same_industry_pairs", f"year-adjusted pre-formation gap {_si['diff_pp']:.2f} (SE {_si['se_pp']:.2f}) in same-industry and {_di['diff_pp']:.2f} (SE {_di['se_pp']:.2f}) in different-industry pairs; exposed shares {100*_si['exposed_share']:.1f} and {100*_di['exposed_share']:.1f}; onset rates {100*_si['pre_onset_rate']:.1f} and {100*_di['pre_onset_rate']:.1f}",
       _si["diff_pp"] > 0 and _di["diff_pp"] < 0 and abs(_di["diff_pp"]) < 1.96 * _di["se_pp"] and _si["exposed_share"] < _di["exposed_share"] and _si["pre_onset_rate"] < _di["pre_onset_rate"], "")
 
+# 2026-12-30 module Q6 (PREREG_Q6_icfr_size): the internal-control pre-gap with destination size held fixed (H1 verdict, Appendix accounting)
+_Q6 = json.load(open(f"{R}/Q6_icfr_size{S}.json")); _x = _Q6["exposed"]
+claim("C96_icfr_pregap_sign_turns_with_size", f"internal-control pre-gap {_x['size_sample_fe']['pre_gap_pp']:.2f} (SE {_x['size_sample_fe']['se_pre_pp']:.2f}) on the {_Q6['n_dst_size']:,} pairs with destination size, {_x['size_sample_fe_dst_size']['pre_gap_pp']:+.2f} (SE {_x['size_sample_fe_dst_size']['se_pre_pp']:.2f}) with destination size, {_x['both_sizes_fe_both_sizes']['pre_gap_pp']:+.2f} (SE {_x['both_sizes_fe_both_sizes']['se_pre_pp']:.2f}) with both sizes",
+      all(v["pass"] for v in _Q6["known_answers"].values()) and _x["size_sample_fe"]["pre_gap_pp"] < 0 and _x["size_sample_fe_dst_size"]["ci95_pre_pp"][0] <= 0 <= _x["size_sample_fe_dst_size"]["ci95_pre_pp"][1]
+      and _x["both_sizes_fe_both_sizes"]["pre_gap_pp"] > 1.96 * _x["both_sizes_fe_both_sizes"]["se_pre_pp"] and _Q6["reading_rule_outcome"] == 1, "")
+
+# 2026-12-30 module Q7 (PREREG_Q7_round13_contrasts): round-13 contrasts used in Sections 4.2, 5.1 and 6
+_Q7 = json.load(open(f"{R}/Q7_round13_contrasts{S}.json")); _L7 = _Q7["Q71_industry_location"]["exposed"]["historical_codes"]; _T7 = _Q7["Q72_timing_contrasts"]; _I7 = _Q7["Q73_icfr_carrier_contrast"]["formation_year_fe"]; _A7 = _Q7["Q74_audit_committee_triple_capped_primary"]["exposed5y"]
+claim("C97_industry_location_not_distinguishable_hist", f"same-minus-different industry contrast in the pre-gap {_L7['contrast_same_minus_different_pp']:.2f} (SE {_L7['se_pp']:.2f}) on {_L7['n_pairs']:,} historical-code pairs",
+      all(v["pass"] for v in _Q7["known_answers"].values()) and abs(_L7["t"]) < 1.96 and _L7["contrast_same_minus_different_pp"] > 0, "")
+claim("C98_h3b_auditor_yes_industry_no_12m", f"twelve-month timing contrast: auditor {_T7['auditor']['twelve_months']['contrast_pp']:.2f} (SE {_T7['auditor']['twelve_months']['se_pp_independent_approx']:.2f}); industry {_T7['industry']['twelve_months']['contrast_pp']:.2f} (SE {_T7['industry']['twelve_months']['se_pp_independent_approx']:.2f}); same day auditor {_T7['auditor']['same_day']['contrast_pp']:.2f}, industry {_T7['industry']['same_day']['contrast_pp']:.2f}",
+      _T7["auditor"]["twelve_months"]["t"] > 1.96 and abs(_T7["industry"]["twelve_months"]["t"]) < 1.96 and _T7["industry"]["twelve_months"]["contrast_pp"] < 0 and _T7["auditor"]["same_day"]["t"] > 1.96 and abs(_T7["industry"]["same_day"]["t"]) < 1.96, "")
+claim("C99_icfr_carrier_contrast_distinguishable", f"internal-control change, carrier minus other exposed, formation-year effects {_I7['contrast_carrier_minus_noncarrier_pp']:.2f} (SE {_I7['se_pp']:.2f})", _I7["t"] > 1.96, "")
+claim("C100_capped_audit_committee_triple_not_distinguishable", f"recent-exposure audit-committee triple, primary sample with six-board cap {_A7['triple_pp']:.2f} (SE {_A7['se_triple_pp']:.2f}) on {_Q7['Q74_audit_committee_triple_capped_primary']['n_pairs']:,} pairs",
+      abs(_A7["t_triple"]) < 1.96, "")
+
+# 2026-12-30 round 13: the sorting coefficients of Section 6 as shares of their own outcome means (same three models of N1_appointment_equation)
+_N1 = json.load(open(f"{R}/N_sorting{S}.json"))["N1_appointment_equation"]
+_rel = {}
+for _k in ("exposed_served_on_public_state", "exposed_on_public_state", "exposed5y_on_public_state"):
+    _m = _N1[_k]; _rel[_k] = round(_m["coef_pp"]["dst_filed_ever_before"] / (100 * _m["mean_y"]) * 100, 1)
+    OUT["derived"][f"sorting_rel_{_k}_pct"] = _rel[_k]
+claim("C101_sorting_relative_to_means", f"served {_rel['exposed_served_on_public_state']:.1f}, any {_rel['exposed_on_public_state']:.1f}, within five years {_rel['exposed5y_on_public_state']:.1f} percent of the outcome means; served smallest",
+      _rel["exposed_served_on_public_state"] < min(_rel["exposed_on_public_state"], _rel["exposed5y_on_public_state"]), "")
+
+# 2026-12-30 round 13 MUST-FIX 8: robustness values of the stock and year-effects-only within-firm estimates (t-based, as for row 13).
+# The df of row 13 (firm and year effects) is used for both; the year-effects-only model has more residual df, so its value is an upper bound.
+_K2 = json.load(open(f"{R}/K_rebuild{S}.json"))["K2_panel"]; _df13 = CH["row13_recent_onset_plus_prior"]["df"]
+import math as _mm
+def _rv_t(t, df_):
+    f = abs(t) / _mm.sqrt(df_); return 0.5 * (_mm.sqrt(f ** 4 + 4 * f ** 2) - f ** 2)
+_st = _K2["models"]["boy_stock_onset_exposed5y_plus_prior"]["exposure_coef"]; _yf = _K2["nickell_check"]["lag1_onset_exposed5y_plus_prior_yearFE_only"]["exposure_coef"]
+OUT["derived"]["RV_q1_stock_row14_tbased"] = round(_rv_t(_st["t"], _df13), 4); OUT["derived"]["RV_q1_yearFE_only_tbased_upper"] = round(_rv_t(_yf["t"], _df13), 4)
+claim("C102_within_firm_stock_and_yearFE_rv_below_one_percent", f"stock {100*_st['coef']:.2f} (t {_st['t']:.1f}), year effects only {100*_yf['coef']:.2f} (t {_yf['t']:.1f}); robustness values {_rv_t(_st['t'], _df13):.4f} and at most {_rv_t(_yf['t'], _df13):.4f}; each below a tenth of the onset rate",
+      max(_rv_t(_st["t"], _df13), _rv_t(_yf["t"], _df13)) < 0.01 and max(_st["coef"], _yf["coef"]) < 0.1 * _K2["estimation_sample"]["rate_onset"], "")
+
+# 2026-12-31 round 15 MF4: appointments without a proxy-stated year, by period, and the number expected to be misdated if they were misdated at the read rates
+_LC = json.load(open(f"{R}/Q2_proxy_dates{S}.json"))["Q2_llm_counts"]; _exp = {}
+for _p in ("formed_2004_2007", "formed_2008_2014", "formed_2015_2022"):
+    _u = _LC[_p]["n"] - _LC[_p]["n_read"]; _exp[_p] = (_u, _u * _LC[_p]["share_earlier"])
+    OUT["derived"][f"Q2_undated_{_p}"] = _u; OUT["derived"][f"Q2_undated_expected_misdated_{_p}"] = round(_u * _LC[_p]["share_earlier"])
+_tot_u = sum(v[0] for v in _exp.values()); _tot_e = sum(v[1] for v in _exp.values())
+OUT["derived"]["Q2_undated_expected_misdated_total"] = round(_tot_e); OUT["derived"]["Q2_undated_expected_misdated_share_pct"] = round(100 * _tot_e / _tot_u, 1)
+claim("C103_undated_expected_misdated", f"undated appointments {', '.join(f'{v[0]:,}' for v in _exp.values())} (total {_tot_u:,}); expected misdated at the read rates {', '.join(f'{round(v[1]):,}' for v in _exp.values())}, total {round(_tot_e):,} ({100*_tot_e/_tot_u:.1f} percent)",
+      _tot_u == _LC["status_llm"]["unknown"], "")
+# 2026-12-31 round 15 MF3: one-sided 95 percent upper limit of the onset carrier contrast (full sample, formation-year effects)
+_CC = json.load(open(f"{R}/N_iref{S}.json"))["N102_carrier"]["contrast"]["full_sample__present_during_misstatement__fe"]
+_ccu = _CC["contrast_carrier_minus_noncarrier_pp"] + 1.6448536 * _CC["se_pp"]; OUT["derived"]["carrier_contrast_onset_upper95_one_sided_pp"] = round(_ccu, 2)
+claim("C104_carrier_contrast_upper_limit", f"carrier minus other exposed {_CC['contrast_carrier_minus_noncarrier_pp']:+.2f} (SE {_CC['se_pp']:.2f}), one-sided upper limit {_ccu:.2f}", abs(_CC["t"]) < 1.645, "")
+
+# 2026-12-31 round 17 MF1: the three-year post-formation level gap of each Table 5 row (pre-gap + change of the same stacked regression), the
+# like-for-like static reading of the same window, stored so that Table 5 and the text can print it.
+_K1 = json.load(open(f"{R}/K_rebuild{S}.json"))["K1_pairs"]; _EWp, _MATp = _K1["equal_window_3y"], _K1["onset_formed_by_2019"]
+_T5 = {"any_unadj": _EWp["did_onset"], "any_fe": _EWp["did_onset_cohortFE"], "recent_fe": _EWp["did_onset_cohortFE_recent"], "present_fe": _EWp["did_onset_cohortFE_present"],
+       "present_at_filing_fe": _EWp["did_onset_cohortFE_present_at_filing"], "present_expost_fe": _EWp["did_onset_cohortFE_present_expost"], "any_cells": _EWp["did_onset_cellFE_any"],
+       "recent_cells": _EWp["did_onset_cellFE_recent"], "any_fe_feedage_size": _EWp["did_onset_cohortFE_feedage_dstsize"], "by2019_any_unadj": _MATp["did_onset"],
+       "by2019_any_fe": _MATp["did_onset_cohortFE"], "by2019_recent_unadj": _MATp["recent_did_onset"], "by2019_recent_fe": _MATp["recent_did_onset_cohortFE"]}
+_post = {k: round(v["pre_gap_pp"] + v["diff_in_gaps_pp"], 2) for k, v in _T5.items()}
+OUT["derived"]["table5_post_formation_gap_pp"] = _post
+_up = {k: v["diff_in_gaps_pp"] + 1.6448536 * v["se_pp"] for k, v in _T5.items()}
+claim("C105_mature_limits_near_three_year_post_gap", f"cohorts formed by 2019: recent limits {_up['by2019_recent_unadj']:.2f} / {_up['by2019_recent_fe']:.2f} against three-year post gaps {_post['by2019_recent_unadj']:.2f} / {_post['by2019_recent_fe']:.2f}; any limits {_up['by2019_any_unadj']:.2f} / {_up['by2019_any_fe']:.2f} against {_post['by2019_any_unadj']:.2f} / {_post['by2019_any_fe']:.2f}",
+      all(abs(_up[k] - _post[k]) < 0.5 for k in ("by2019_recent_unadj", "by2019_recent_fe", "by2019_any_unadj", "by2019_any_fe")) and _up["by2019_recent_fe"] > _post["by2019_recent_fe"] and _up["by2019_any_unadj"] < _post["by2019_any_unadj"], "")
+
+# 2026-12-31 round 17 MF2: pre-formation onset gaps among never-filed destinations (Table A.1, Panel A): positive and distinguishable for recent and
+# director-presence exposure, not for any exposure; matching on the filed record predicts zero there.
+_NF6 = json.load(open(f"{R}/N_reviewer{S}.json"))["N64_mature_cohorts"]["never_filed_full_sample"]["panelA"]
+_nf = {"any": (_K1["never_restated_pre_onset"] if "never_restated_pre_onset" in _K1 else None, _NF6["exposed"]["did_onset_cohortFE"]),
+       "recent": (_K1["exposure_recent_5y"]["never_restated_pre_onset"], _NF6["exposed5y"]["did_onset_cohortFE"]),
+       "served": (_K1["exposure_served_during_misstatement"]["never_restated_pre_onset"], _NF6["exposed_served"]["did_onset_cohortFE"]),
+       "at_filing": (_K1["exposure_present_at_filing"]["never_restated_pre_onset"], _NF6["exposed_present_at_filing"]["did_onset_cohortFE"])}
+_tfe = {k: v[1]["pre_gap_pp"] / v[1]["se_pre_pp"] for k, v in _nf.items()}
+claim("C106_never_filed_pre_gaps_contradict_record_matching", f"never-filed destinations, year-adjusted pre-formation onset gaps: any {_nf['any'][1]['pre_gap_pp']:.2f} ({_nf['any'][1]['se_pre_pp']:.2f}), recent {_nf['recent'][1]['pre_gap_pp']:.2f} ({_nf['recent'][1]['se_pre_pp']:.2f}), present during {_nf['served'][1]['pre_gap_pp']:.2f} ({_nf['served'][1]['se_pre_pp']:.2f}), present at filing {_nf['at_filing'][1]['pre_gap_pp']:.2f} ({_nf['at_filing'][1]['se_pre_pp']:.2f})",
+      _tfe["any"] < 1.96 and min(_tfe["recent"], _tfe["served"], _tfe["at_filing"]) > 1.96, str({k: round(v, 2) for k, v in _tfe.items()}))
+
+# 2026-12-31 round 19 MF1: internal-control carrier result. In the Q7.3 model carriers are a subset of exposed pairs, so the carrier change against
+# unexposed pairs is delta_noncarrier_exposed + contrast (point estimate; its SE needs the covariance, not stored). Asserted: the adjusted sum is not positive
+# in the contagion direction by more than its parts, i.e. the +1.89 contrast arises mainly because non-carrier exposed pairs improve.
+_Q73 = json.load(open(f"{R}/Q7_round13_contrasts{S}.json"))["Q73_icfr_carrier_contrast"]
+_cv = {k: round(_Q73[k]["delta_noncarrier_exposed_pp"] + _Q73[k]["contrast_carrier_minus_noncarrier_pp"], 2) for k in ("unadjusted", "formation_year_fe")}
+OUT["derived"]["Q73_carrier_change_vs_unexposed_pp"] = _cv
+claim("C107_icfr_carrier_vs_unexposed", f"other exposed pairs {_Q73['formation_year_fe']['delta_noncarrier_exposed_pp']:.2f} (SE {_Q73['formation_year_fe']['se_noncarrier_pp']:.2f}) adjusted, {_Q73['unadjusted']['delta_noncarrier_exposed_pp']:.2f} unadjusted; carriers against unexposed {_cv['formation_year_fe']:+.2f} adjusted and {_cv['unadjusted']:+.2f} unadjusted",
+      _Q73["formation_year_fe"]["delta_noncarrier_exposed_pp"] < -1.96 * _Q73["formation_year_fe"]["se_noncarrier_pp"] and abs(_cv["formation_year_fe"]) < 0.5 and _cv["unadjusted"] < 1.0, "")
+
 OUT["summary"] = {"claims": len(OUT["claims"]), "failed": len(fails)}
 os.makedirs(R, exist_ok=True); json.dump(OUT, open(f"{R}/N_claims{S}.json", "w"), indent=1)
 print(f"wrote {R}/N_claims{S}.json; {len(OUT['claims'])} claims, {len(fails)} failed")

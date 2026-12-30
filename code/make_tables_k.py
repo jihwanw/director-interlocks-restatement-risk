@@ -68,7 +68,7 @@ Interlock lifecycles, all directors, first-and-last-name key, all years & {KF['s
 \quad with names split where recorded middle initials conflict across firms & {SD.get('n_lifecycles_before', K0['edge_lifecycles_all']):,} \\
 \quad\quad involving a fund, partnership or REIT-family registrant or a shell or blank-check registrant (removed) & {SD.get('lifecycles_with_family_or_shell_registrant', 0):,} \\
 \quad\quad director's surname shared by more than 150 distinct director names (removed; overlaps with the row above; {SD.get('lifecycles_dropped', 0):,} removed in total) & {SD.get('lifecycles_with_common_surname_director', 0):,} \\
-\quad\quad dated by an appointment that the appointing firm's proxy statement shows to be at least a year late (removed; Section~\ref{{sec:feeddating}}) & {SD.get('q2_drop_appointments', dict()).get('lifecycles_dropped', 0):,} \\
+\quad\quad dated by an appointment that the appointing firm's proxy statement dates at least one calendar year earlier (removed; Section~\ref{{sec:feeddating}}) & {SD.get('q2_drop_appointments', dict()).get('lifecycles_dropped', 0):,} \\
 Interlock lifecycles, primary sample, all years & {K0['edge_lifecycles_all']:,} \\
 \quad formed 2004--2023 (analysis sample) & {K0['edge_lifecycles_2004_2023']:,} \\
 \quad unique firm pairs among them & {K0['unique_pairs_2004_2023']:,} \\
@@ -113,7 +113,7 @@ a = K1; lc = a["left_censoring_robustness_formed_2008plus"]; da = a["destination
 _k5a, _k5r = K["K5_survival"]["prior_any"], K["K5_survival"]["prior_5y"]   # 2026-12-06 (round 5 borrowed MF4): window length by exposure, stated in the note (claim C64)
 assert _k5a["cox_any_dissolution"]["ci95"][1] < 1 < _k5r["cox_any_dissolution"]["ci95"][0] and _k5a["km_prior"]["median"] > _k5a["km_clean"]["median"] and _k5r["km_prior"]["median"] < _k5r["km_clean"]["median"], "Table A.2 note: window direction by exposure"
 w("tab_cluster.tex", rf"""\begin{{table}}[htbp]\centering\footnotesize
-\caption{{Does restatement risk cluster along appointment ties? Destination (appointing-board) restatement rates by origin exposure.}}
+\caption{{Destination (appointing-board) restatement rates by origin exposure over the life of the tie.}}
 \label{{tab:cluster}}
 \begin{{threeparttable}}\begin{{tabular}}{{p{{7.2cm}}ccc}}\toprule
 Outcome (destination firm) & Exposed & Unexposed & Gap, pp (SE) \\\midrule
@@ -136,7 +136,7 @@ interlocks, log(1 $+$ inbound exposure-years) and first-tie-year dummies. The or
 each interlock twice, once in each direction, as static designs that cannot tell origin from destination implicitly do. The length of the life-plus-one-year window differs by exposure
 (Appendix Tables~\ref{{tab:survival}} and \ref{{tab:survival2}}): exposed interlocks last longer than unexposed ones under any exposure (any-cause dissolution hazard ratio {_k5a['cox_any_dissolution']['hr']:.2f}; Kaplan--Meier medians
 {_k5a['km_prior']['median']:.1f} against {_k5a['km_clean']['median']:.1f} years) and end sooner under recent exposure ({_k5r['cox_any_dissolution']['hr']:.2f}; {_k5r['km_prior']['median']:.1f} against {_k5r['km_clean']['median']:.1f}), so the any-exposure gaps accumulate over more time
-for exposed pairs and are if anything overstated as level gaps, and the recent-exposure gaps understated; the equal-window comparison of Table~\ref{{tab:prepost}} removes this difference.\end{{tablenotes}}\end{{threeparttable}}\end{{table}}""")
+for exposed pairs and are likely overstated as level gaps, and the recent-exposure gaps understated; the equal-window comparison of Table~\ref{{tab:prepost}} removes this difference.\end{{tablenotes}}\end{{threeparttable}}\end{{table}}""")
 
 # ── T4 before and after (P2): core panels ────────────────────────────────────────────────
 dp = a["destination_prior_restatement_share"]; o19 = a["onset_formed_by_2019"]
@@ -168,7 +168,7 @@ Director present during the origin's misstatement & ${EW['did_onset_cohortFE_pre
 Director present when the restatement was filed & ${EW['did_onset_cohortFE_present_at_filing']['pre_gap_pp']:+.2f}$ ({EW['did_onset_cohortFE_present_at_filing']['se_pre_pp']:.2f}) & ${EW['did_onset_cohortFE_present_at_filing']['pre_gap_pp']+EW['did_onset_cohortFE_present_at_filing']['diff_in_gaps_pp']:+.2f}$ & {dd(EW['did_onset_cohortFE_present_at_filing'])} \\
 Director present during a misstatement restated at any time & ${EW['did_onset_cohortFE_present_expost']['pre_gap_pp']:+.2f}$ ({EW['did_onset_cohortFE_present_expost']['se_pre_pp']:.2f}) & ${EW['did_onset_cohortFE_present_expost']['pre_gap_pp']+EW['did_onset_cohortFE_present_expost']['diff_in_gaps_pp']:+.2f}$ & {dd(EW['did_onset_cohortFE_present_expost'])} \\
 \bottomrule\end{{tabular}}}}\par\vspace{{3pt}}
-\begin{{minipage}}{{\textwidth}}\footnotesize \emph{{Notes.}} Appointment-direction pairs formed 2004--2022 ($N={EW['n_rows']:,}$) so that the three-year post-formation window is fully observed.
+\begin{{minipage}}{{\textwidth}}\footnotesize \emph{{Notes.}} Appointment-direction pairs formed 2004--2022 ($N={EW['n_rows']:,}$) so that the three-year post-formation window has elapsed by the data horizon.
 Rates and gaps are measured in a fixed three-year window ending the day before formation and a fixed three-year window starting on the formation date. The difference column is the
 coefficient on exposed $\times$ post in a stacked regression of the two windows with two-way (origin, destination) clustered standard errors; *** $|t|>2.58$, ** $|t|>1.96$, * $|t|>1.645$.
 In Panel C$'$ the filing outcome is confounded by timing, because an origin restatement filed after the tie and a destination filing after the tie respond to the same calendar-time waves;
@@ -201,6 +201,7 @@ if CS:
             Q5 = json.load(open(_q5p)); assert all(v["pass"] for v in Q5["known_answers"].values()), "Q5 known-answer controls failed"
             cs_rows += fe_row(f"Misstated period begins, formation-year effects only, the same {Q5['n_hist']:,} pairs", Q5["exposed"]["hist_fe"])
             cs_rows += fe_row("\\quad recent exposure", Q5["exposed5y"]["hist_fe"])
+            cs_rows += fe_row("\\quad recent exposure, with the historical same-industry indicator", HS["did_onset_cohortFE_sameSIChist_recent"])   # 2026-12-30 (round 11 D4): the 0.99 the text cites
             for lab_, k_ in (("same", "hist_same_industry_pre_gap_fe"), ("different", "hist_different_industry_pre_gap_fe")):
                 g_ = Q5["exposed"][k_]
                 cs_rows += f"\\quad pre-formation onset gap, {lab_} historical industry ($N={g_['n']:,}$), formation-year effects & ${g_['diff_pp']:+.2f}$ ({g_['se_pp']:.2f}) & & \\\\\n"

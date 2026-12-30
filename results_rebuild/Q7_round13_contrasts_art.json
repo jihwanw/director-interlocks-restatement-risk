@@ -1,0 +1,210 @@
+{
+ "generated": "2026-12-30 22:57",
+ "suffix": "_art",
+ "prereg": "prereg/PREREG_Q7_round13_contrasts_2026-12-30.md (sha256 3391ba6a\u2026)",
+ "Q71_industry_location": {
+  "exposed": {
+   "historical_codes": {
+    "gap_different_pp": -0.42,
+    "se_gap_different_pp": 0.965,
+    "contrast_same_minus_different_pp": 2.563,
+    "se_pp": 1.639,
+    "t": 1.56,
+    "n_pairs": 20057
+   },
+   "current_codes_overlap": {
+    "gap_different_pp": -0.231,
+    "se_gap_different_pp": 0.959,
+    "contrast_same_minus_different_pp": 2.384,
+    "se_pp": 1.662,
+    "t": 1.43,
+    "n_pairs": 19974
+   }
+  },
+  "exposed5y": {
+   "historical_codes": {
+    "gap_different_pp": 0.624,
+    "se_gap_different_pp": 0.841,
+    "contrast_same_minus_different_pp": 1.321,
+    "se_pp": 1.615,
+    "t": 0.82,
+    "n_pairs": 20057
+   },
+   "current_codes_overlap": {
+    "gap_different_pp": 0.796,
+    "se_gap_different_pp": 0.84,
+    "contrast_same_minus_different_pp": 0.905,
+    "se_pp": 1.651,
+    "t": 0.55,
+    "n_pairs": 19974
+   }
+  }
+ },
+ "Q72_timing_contrasts": {
+  "industry": {
+   "twelve_months": {
+    "same_pp": 1.26,
+    "se_same_pp": 2.2,
+    "different_pp": 5.27,
+    "se_different_pp": 1.0,
+    "contrast_pp": -4.01,
+    "se_pp_independent_approx": 2.42,
+    "t": -1.66,
+    "n_same": 730,
+    "n_different": 2690
+   },
+   "same_day": {
+    "same_pp": 6.25,
+    "se_same_pp": 2.06,
+    "different_pp": 2.88,
+    "se_different_pp": 0.76,
+    "contrast_pp": 3.37,
+    "se_pp_independent_approx": 2.2,
+    "t": 1.53,
+    "n_same": 730,
+    "n_different": 2690
+   }
+  },
+  "auditor": {
+   "twelve_months": {
+    "same_pp": 7.99,
+    "se_same_pp": 2.04,
+    "different_pp": 3.25,
+    "se_different_pp": 1.03,
+    "contrast_pp": 4.74,
+    "se_pp_independent_approx": 2.29,
+    "t": 2.07,
+    "n_same": 751,
+    "n_different": 2693
+   },
+   "same_day": {
+    "same_pp": 10.36,
+    "se_same_pp": 2.12,
+    "different_pp": 1.66,
+    "se_different_pp": 0.72,
+    "contrast_pp": 8.7,
+    "se_pp_independent_approx": 2.24,
+    "t": 3.89,
+    "n_same": 751,
+    "n_different": 2693
+   }
+  }
+ },
+ "Q73_icfr_carrier_contrast": {
+  "unadjusted": {
+   "delta_noncarrier_exposed_pp": -1.674,
+   "se_noncarrier_pp": 0.809,
+   "contrast_carrier_minus_noncarrier_pp": 2.307,
+   "se_pp": 0.828,
+   "t": 2.78,
+   "n_pairs": 22552,
+   "n_carrier": 4987,
+   "n_noncarrier_exposed": 11148
+  },
+  "formation_year_fe": {
+   "delta_noncarrier_exposed_pp": -2.093,
+   "se_noncarrier_pp": 0.807,
+   "contrast_carrier_minus_noncarrier_pp": 1.885,
+   "se_pp": 0.809,
+   "t": 2.33,
+   "n_pairs": 22552,
+   "n_carrier": 4987,
+   "n_noncarrier_exposed": 11148
+  },
+  "n_covered": 22552
+ },
+ "Q74_audit_committee_triple_capped_primary": {
+  "n_pairs": 25689,
+  "share_of_primary": 0.8118,
+  "director_firm_count_missing": 0,
+  "exposed": {
+   "change_base_pp": -0.741,
+   "se_base_pp": 0.967,
+   "triple_pp": 1.44,
+   "se_triple_pp": 1.989,
+   "t_triple": 0.72,
+   "change_in_modifier_group_pp": 0.699,
+   "n_rows": 25689,
+   "n_modifier_rows": 5911
+  },
+  "exposed5y": {
+   "change_base_pp": -1.332,
+   "se_base_pp": 0.89,
+   "triple_pp": 2.029,
+   "se_triple_pp": 1.802,
+   "t_triple": 1.13,
+   "change_in_modifier_group_pp": 0.697,
+   "n_rows": 25689,
+   "n_modifier_rows": 5911
+  },
+  "exposed_served": {
+   "change_base_pp": 0.362,
+   "se_base_pp": 1.059,
+   "triple_pp": 1.123,
+   "se_triple_pp": 2.004,
+   "t_triple": 0.56,
+   "change_in_modifier_group_pp": 1.485,
+   "n_rows": 25689,
+   "n_modifier_rows": 5911
+  }
+ },
+ "known_answers": {
+  "K1_n_hist": {
+   "found": 20057,
+   "stored": 20057,
+   "pass": true
+  },
+  "K2_stored_excess_read": {
+   "pass": true,
+   "groups": {
+    "industry_twelve_months": {
+     "same_n": 730,
+     "different_n": 2690
+    },
+    "industry_same_day": {
+     "same_n": 730,
+     "different_n": 2690
+    },
+    "auditor_twelve_months": {
+     "same_n": 751,
+     "different_n": 2693
+    },
+    "auditor_same_day": {
+     "same_n": 751,
+     "different_n": 2693
+    }
+   }
+  },
+  "K3_onset_carrier_contrast": {
+   "found": 0.256,
+   "stored": 0.256,
+   "pass": true
+  },
+  "K4_uncapped_triple": {
+   "found": [
+    0.722,
+    1.676,
+    31643
+   ],
+   "stored": [
+    0.722,
+    1.676,
+    31643
+   ],
+   "pass": true
+  }
+ },
+ "preregistration_check": {
+  "items": {
+   "Q71_any_in_[1.0,4.5]": true,
+   "Q71_se_in_[1.2,2.2]": true,
+   "Q72_industry_12m_in_[-6,-1]": true,
+   "Q72_auditor_12m_in_[0,8]": true,
+   "Q73_in_[-1,3]": true,
+   "Q74_recent_in_[0,4]": true,
+   "BUG_abs_le_10_and_se_in_[0.3,5]": true
+  },
+  "passed": 7,
+  "total": 7
+ }
+}
