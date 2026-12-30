@@ -31,10 +31,17 @@ APP_NOSTAR = r"Sample, definitions and standard errors as described in the parag
 CONFIG = {
     # ---------------- main-text tables: short note here, explanation in the section prose ----------------
     "tab_sample": dict(lead=False, short=r"Horizon: 31 December 2025, the last date with complete coverage in both feeds. Board-member events only (\texttt{is\_bdmem\_pers} $=1$). The spell rules, the name key, the registrant-type definitions and the removal rules are given in Section~\ref{sec:data}; the unrestricted sample and the six-firm cap are in Appendix Table~\ref{tab:samples}."),
-    "tab_prepost": dict(lead=False, short=r"$N=@NEQ@$ appointment-direction pairs formed 2004--2022; fixed three-year windows before and after formation. The difference is $\delta$ in equation~\ref{eq:stacked}, two-way (origin, destination) clustered standard errors; " + STARS + r". Panel D adds formation-year ($\times$ post) effects; its first column is the adjusted pre-formation gap, its second the adjusted pre-formation gap plus the change (a derived level that carries no separate standard error), and its third the change."),
+    # 2026-12-30 (author instruction: a table note runs to at most three lines; the rest is introduced in the text). Main-text tables
+    # whose generated note is longer keep a short note here; the full generated note goes, unchanged, to tables_auto/lead_<name>.tex,
+    # which the online appendix inputs under "Notes to the main-text tables" (app:mainnotes), so no generated number is lost.
+    "tab_prepost": dict(lead="appendix", short=r"$N=@NEQ@$ appointment-direction pairs formed 2004--2022; three-year windows before and after formation. Difference $=\delta$ of equation~\ref{eq:stacked}; two-way (origin, destination) clustered SE; " + STARS + r". Panel D adds formation-year ($\times$ post) effects (Online Appendix~\ref{app:mainnotes})."),
+    "tab_sorting": dict(lead="appendix", short=r"Percentage points; linear probability models with formation-year effects. Panel A: pairs, SE clustered by origin and destination; Panel B: appointments, SE clustered by director and appointing board. Full note in Online Appendix~\ref{app:mainnotes}. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$."),
+    "tab_partitions": dict(lead="appendix", short=r"Percentage points. Panel A: gaps and same-minus-different contrasts, two-way clustered SE; Panels B and B$'$: paired excess of connected pairs over pseudo-origin benchmarks, SE clustered by destination. Auditor as recorded at the data extract. Full note in Online Appendix~\ref{app:mainnotes}."),
+    "tab_decomposition": dict(lead="appendix", short=r"Percentage points; two-way clustered SE (origin, destination). Panel A: the exposure coefficient as covariate blocks are added, its Gelbach (2016) decomposition and bootstrap intervals; Panels B and C as labelled. Full note in Online Appendix~\ref{app:mainnotes}. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$."),
+    "tab_verdict": dict(lead="appendix", short=r"Limits are one-sided 95 percent (upper; lower in the learning row). Auditor as recorded at the data extract; industry from the current EDGAR SIC code. The tables behind each estimate are listed in Online Appendix~\ref{app:mainnotes}."),
     "tab_clean": dict(lead=False, short=r"Subsamples of Table~\ref{tab:prepost}; onset $=$ a misstated period begins in the window; year-adjusted adds formation-year ($\times$ post for change rows) effects. Panel C splits the Panel B pairs by destination size tercile, years in the feed, and shared two-digit SIC or headquarters state, for recent exposure. Two-way clustered standard errors."),
     "tab_latent": dict(lead=False, short=r"Unrevealed pairs: $U_p=1$ in equation~\ref{eq:exposure}; comparator and partitions as defined in \ref{app:latent}. Year-adjusted gaps add formation-year ($\times$ post) effects; two-way (origin, destination) clustered standard errors; 95 percent intervals in brackets."),
-    "tab_residual": dict(lead=False, short=r"Panel A: $N=@NFY@$ firm-years, 2005--2023, equation~\ref{eq:panel} with firm-clustered standard errors, with the share of two-step neighbours added as a regressor in the rows that name it; onset rate @ONR@\%. Panel B: equation~\ref{eq:eventstudy}; @NFD@ origin filings in 2008--2022 after three clean years, @NEV@ with a linked destination; three matched controls per linked destination; standard errors clustered by destination and event. " + STARS + "."),
+    "tab_residual": dict(lead=True, short=r"Panel A: $N=@NFY@$ firm-years, 2005--2023, equation~\ref{eq:panel}, firm-clustered standard errors; onset rate @ONR@\%. Panel B: equation~\ref{eq:eventstudy}; @NFD@ origin filings, @NEV@ with a linked destination; standard errors clustered by destination and event. " + STARS + "."),   # 2026-12-30: lead=True, full note before the table
     # ---------------- appendix tables: original note becomes the lead paragraph ----------------
     "tab_samples": dict(lead=True, short=APP), "tab_samples_more": dict(lead=True, short=APP),
     "tab_prepost_robust": dict(lead=True, short=APP), "tab_prepost_robust2": dict(lead=True, short=APP),
@@ -45,6 +52,11 @@ CONFIG = {
     "tab_screening": dict(lead=True, short=APP), "tab_auditcomm": dict(lead=True, short=APP),
     "tab_survival": dict(lead=True, short=APP), "tab_survival_compact": dict(lead=True, short=APP),
     "tab_bounds": dict(lead=True, short=APP), "tab_bounds2": dict(lead=True, short=APP), "tab_evidence": dict(lead=True, short=APP),
+    # 2026-12-30: appendix tables added since 2026-12-23 whose generated notes ran beyond three lines
+    "tab_q2_dating": dict(lead=True, short=APP), "tab_contamination": dict(lead=True, short=APP), "tab_cotiming_fye": dict(lead=True, short=APP),
+    "tab_cotiming_count": dict(lead=True, short=APP), "tab_cotiming_count2": dict(lead=True, short=APP), "tab_mature": dict(lead=True, short=APP),
+    "tab_iref_partitions": dict(lead=True, short=APP), "tab_iref_appointment": dict(lead=True, short=APP), "tab_q3_followups": dict(lead=True, short=APP),
+    "tab_inference": dict(lead=True, short=APP), "tab_relative": dict(lead=True, short=APP),
 }
 
 for _n, _c in CONFIG.items():   # 2026-12-26 (Q2): substitute counts read from the result files
@@ -69,7 +81,7 @@ def process(name, cfg):
     new = s[:m.start(2)] + " " + short + s[m.end(2):]
     assert body(new) == body(s), f"{name}: table body changed"
     p.write_text(new)
-    if cfg["lead"]:
+    if cfg["lead"]:   # True: appendix table, lead paragraph before it; "appendix": main-text table, full note in app:mainnotes
         lead = re.sub(r"\(Table~\\ref\{(tab:[^}]+)\},? note\)", r"(see the paragraph on Table~\\ref{\1})", old_note)
         lead = lead.replace("Other notes as in Table~\\ref{tab:prepost}.", "Standard errors and stars as in Table~\\ref{tab:prepost}.").replace("Stars as in Table~\\ref{tab:prepost}.", "Stars as in Table~\\ref{tab:prepost}.")
         (TA / f"lead_{name}.tex").write_text("\\noindent\\textbf{Table~\\ref{" + label + "}.}~" + lead + "\\par\\medskip\n")

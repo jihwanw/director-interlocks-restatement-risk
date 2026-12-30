@@ -568,6 +568,16 @@
    "sentence": "the feed's appointment event carries a chair or lead-director title for 2.4 percent of flagged and 1.6 percent of confirmed appointments; an earlier event for the same name at the same firm for 18.1 and 2.0 percent",
    "holds": true,
    "evidence": ""
+  },
+  "C94_hist_sic_fall_half_sample_half_indicator": {
+   "sentence": "from 1.89 on all pairs to 1.20 (SE 0.82) on the 20,057 historical-code pairs without the indicator and 0.47 with it: sample share of the fall 0.49",
+   "holds": true,
+   "evidence": ""
+  },
+  "C95_hist_sic_gap_sits_in_same_industry_pairs": {
+   "sentence": "year-adjusted pre-formation gap 2.31 (SE 1.36) in same-industry and -0.55 (SE 0.97) in different-industry pairs; exposed shares 62.6 and 77.1; onset rates 21.7 and 26.9",
+   "holds": true,
+   "evidence": ""
   }
  },
  "derived": {
@@ -855,10 +865,11 @@
   },
   "Q4_flags_determined": 1635,
   "Q4_controls_determined": 417,
-  "Q4_precision_corrected_for_test_false_positives": 0.976
+  "Q4_precision_corrected_for_test_false_positives": 0.976,
+  "Q5_sample_share_of_fall": 0.486
  },
  "summary": {
-  "claims": 112,
+  "claims": 114,
   "failed": 0
  }
 }

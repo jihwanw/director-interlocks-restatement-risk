@@ -13,16 +13,17 @@ These are the internal memoranda that the manuscript's Appendix D and its pre-re
 | Sixth set | `PREREG_Q1_feed_dating_2026-12-25.md`, `PREREG_Q2_formation_date_rebuild_2026-12-25.md` | `Q_feed_dating_art.json`, `Q2_proxy_dates_art.json` | — |
 | Seventh set | `PREREG_Q3_followups_2026-12-26.md` | `Q3_followups_art.json` | — |
 | Eighth set | `PREREG_Q4_flag_validation_2026-12-26.md` | `Q4_flag_validation_art.json` | — |
+| Ninth set | `PREREG_Q5_histsic_baseline_2026-12-30.md` | `Q5_histsic_baseline_art.json` | — |
 
 ## Hashes recorded before the first run
 
-For five memos, a SHA-256 hash was recorded in the module code or result file before the first run. Deviations were later appended as `## Deviation …` sections, each dated, at the end of the memo. The recorded hash is the hash of the memo text up to, but not including, the newline before its first `## Deviation` heading. It can be checked with:
+For seven memos, a SHA-256 hash was recorded in the module code or result file before the first run. Deviations were later appended as `## Deviation …` sections, each dated, at the end of the memo. The recorded hash is the hash of the memo text up to, but not including, the newline before its first `## Deviation` heading. It can be checked with:
 
 ```
 python3 - <<'EOF'
 import hashlib, re
 for f in ["PREREG_N10_estimations_2026-12-24.md", "PREREG_N10b_addendum_2026-12-24.md", "PREREG_Q1_feed_dating_2026-12-25.md",
-          "PREREG_Q2_formation_date_rebuild_2026-12-25.md", "PREREG_Q3_followups_2026-12-26.md", "PREREG_Q4_flag_validation_2026-12-26.md"]:
+          "PREREG_Q2_formation_date_rebuild_2026-12-25.md", "PREREG_Q3_followups_2026-12-26.md", "PREREG_Q4_flag_validation_2026-12-26.md", "PREREG_Q5_histsic_baseline_2026-12-30.md"]:
     s = open(f, "rb").read(); m = re.search(rb"\n## Deviation", s); cut = m.start() if m else len(s)
     print(f, hashlib.sha256(s[:cut]).hexdigest()[:8])
 EOF
@@ -36,6 +37,7 @@ EOF
 | `PREREG_Q2_formation_date_rebuild_2026-12-25.md` | b8b1610f | 2 |
 | `PREREG_Q3_followups_2026-12-26.md` | 8133fe3f | none |
 | `PREREG_Q4_flag_validation_2026-12-26.md` | c3d0df7f | 1 |
+| `PREREG_Q5_histsic_baseline_2026-12-30.md` | d493946d | 1 |
 
 No hash was recorded for the N6 to N9 memos when they were written.
 

@@ -467,6 +467,16 @@ claim("C92_flag_validation", f"an earlier proxy names the director in {100*_prec
 claim("C93_role_title_not_the_general_mechanism", f"the feed's appointment event carries a chair or lead-director title for {100*_Q4['B_feed_record']['role_title']['flagged']:.1f} percent of flagged and {100*_Q4['B_feed_record']['role_title']['control']:.1f} percent of confirmed appointments; an earlier event for the same name at the same firm for {100*_Q4['B_feed_record']['earlier_event']['flagged']:.1f} and {100*_Q4['B_feed_record']['earlier_event']['control']:.1f} percent",
       abs(_Q4["B_feed_record"]["role_title"]["difference"]) < 1.96 * _Q4["B_feed_record"]["role_title"]["se"] and _Q4["B_feed_record"]["earlier_event"]["difference"] > 1.96 * _Q4["B_feed_record"]["earlier_event"]["se"], "")
 
+# 2026-12-30 module Q5 (PREREG_Q5_histsic_baseline): the sentences of Section 4.2 and the H1 verdict
+_Q5 = json.load(open(f"{R}/Q5_histsic_baseline{S}.json")); _q = _Q5["exposed"]
+_fall = _q["all_fe"]["pre_gap_pp"] - _q["hist_fe_sameSIChist"]["pre_gap_pp"]
+OUT["derived"]["Q5_sample_share_of_fall"] = round(_q["sample_effect_pp"] / _fall, 3)
+claim("C94_hist_sic_fall_half_sample_half_indicator", f"from {_q['all_fe']['pre_gap_pp']:.2f} on all pairs to {_q['hist_fe']['pre_gap_pp']:.2f} (SE {_q['hist_fe']['se_pre_pp']:.2f}) on the {_Q5['n_hist']:,} historical-code pairs without the indicator and {_q['hist_fe_sameSIChist']['pre_gap_pp']:.2f} with it: sample share of the fall {_q['sample_effect_pp'] / _fall:.2f}",
+      all(_Q5["known_answers"][k]["pass"] for k in _Q5["known_answers"]) and 0.4 <= _q["sample_effect_pp"] / _fall <= 0.6, "")
+_si, _di = _q["hist_same_industry_pre_gap_fe"], _q["hist_different_industry_pre_gap_fe"]
+claim("C95_hist_sic_gap_sits_in_same_industry_pairs", f"year-adjusted pre-formation gap {_si['diff_pp']:.2f} (SE {_si['se_pp']:.2f}) in same-industry and {_di['diff_pp']:.2f} (SE {_di['se_pp']:.2f}) in different-industry pairs; exposed shares {100*_si['exposed_share']:.1f} and {100*_di['exposed_share']:.1f}; onset rates {100*_si['pre_onset_rate']:.1f} and {100*_di['pre_onset_rate']:.1f}",
+      _si["diff_pp"] > 0 and _di["diff_pp"] < 0 and abs(_di["diff_pp"]) < 1.96 * _di["se_pp"] and _si["exposed_share"] < _di["exposed_share"] and _si["pre_onset_rate"] < _di["pre_onset_rate"], "")
+
 OUT["summary"] = {"claims": len(OUT["claims"]), "failed": len(fails)}
 os.makedirs(R, exist_ok=True); json.dump(OUT, open(f"{R}/N_claims{S}.json", "w"), indent=1)
 print(f"wrote {R}/N_claims{S}.json; {len(OUT['claims'])} claims, {len(fails)} failed")

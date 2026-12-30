@@ -33,7 +33,7 @@ for samp, title in (("full_sample", "2004--2022"), ("formed_by_2019", "formed by
 maxt = max(abs(c["t"]) for s in P for c in P[s]["contrasts"].values())
 assert maxt < 1.96, "table note says no contrast in the change is significant at the 5 percent level"
 w("tab_iref_partitions.tex", r"""\begin{table}[htbp]\centering\def\baselinestretch{1}\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{The change in the exposed--clean onset gap by what the two firms share.}
+\caption{The change in the exposed--unexposed onset gap by what the two firms share.}
 \label{tab:iref_partitions}
 \adjustbox{max width=\textwidth}{\begin{tabular}{@{}p{5.4cm}rccccc@{}}\toprule
  & & \multicolumn{3}{c}{Any exposure} & Recent exposure \\
@@ -42,7 +42,7 @@ Pairs & $N$ & Change (SE) & Change, year-adjusted (SE) & Upper limit & Change, y
 \multicolumn{6}{@{}l}{\emph{Panel C. Contrast in the year-adjusted change, same minus different (exposure $\times$ post $\times$ same, one regression)}} \\
 """ + "\n".join(cbody) + r"""
 \bottomrule\end{tabular}}\par\vspace{3pt}
-\begin{minipage}{\textwidth}\footnotesize \emph{Notes.} Percentage points. Change $=$ the post-minus-pre difference in the exposed--clean gap in misstated-period onsets over three-year windows (equation~\ref{eq:stacked}); year-adjusted adds formation-year and formation-year $\times$ post effects, estimated within each partition in Panels A and B and common to the two partitions in the Panel C contrasts, so a year-adjusted contrast need not equal the difference between its two cells (without these effects it does); upper limit is one-sided 95 percent. Industry and state partitions use pairs with both values known; auditor is the one recorded at the data extract. Two-way (origin, destination) clustered standard errors; *** $|t|>2.58$, ** $|t|>1.96$, * $|t|>1.645$. No contrast in Panel C reaches $|t| = 1.96$.\end{minipage}
+\begin{minipage}{\textwidth}\footnotesize \emph{Notes.} Percentage points. Change $=$ the post-minus-pre difference in the exposed--unexposed gap in misstated-period onsets over three-year windows (equation~\ref{eq:stacked}); year-adjusted adds formation-year and formation-year $\times$ post effects, estimated within each partition in Panels A and B and common to the two partitions in the Panel C contrasts, so a year-adjusted contrast need not equal the difference between its two cells (without these effects it does); upper limit is one-sided 95 percent. Industry and state partitions use pairs with both values known; auditor is the one recorded at the data extract. Two-way (origin, destination) clustered standard errors; *** $|t|>2.58$, ** $|t|>1.96$, * $|t|>1.645$. No contrast in Panel C reaches $|t| = 1.96$.\end{minipage}
 \end{table}
 """)
 
@@ -64,9 +64,9 @@ w("tab_iref_carrier.tex", r"""\begin{table}[htbp]\centering\def\baselinestretch{
 \adjustbox{max width=\textwidth}{\begin{tabular}{@{}p{7.4cm}rccc@{}}\toprule
  & Exposed & Change (SE) & Change, year- & One-sided 95\% \\
  & pairs & & adjusted (SE) & limits, year-adjusted \\\midrule
-\multicolumn{5}{@{}l}{\emph{Panel A. Change in the exposed--clean onset gap}} \\
+\multicolumn{5}{@{}l}{\emph{Panel A. Change in the exposed--unexposed onset gap}} \\
 """ + "\n".join(rows) + r"""
-\multicolumn{5}{@{}l}{\emph{Panel B. Contrast in the change: carrier pairs minus other exposed pairs (both against clean pairs)}} \\
+\multicolumn{5}{@{}l}{\emph{Panel B. Contrast in the change: carrier pairs minus other exposed pairs (both against unexposed pairs)}} \\
 """ + "\n".join(crow) + r"""
 \bottomrule\end{tabular}}\par\vspace{3pt}
 \begin{minipage}{\textwidth}\footnotesize \emph{Notes.} Percentage points; definitions in Table~\ref{tab:definitions_full}. Panel B estimates one stacked model with any exposure, the carrier indicator (a subset of any exposure), post, and their interactions with post; the entry is the carrier $\times$ post coefficient. Two-way (origin, destination) clustered standard errors; stars as in Table~\ref{tab:iref_partitions}.\end{minipage}
@@ -125,7 +125,7 @@ w("tab_iref_cohorts.tex", r"""\begin{table}[htbp]\centering\def\baselinestretch{
 \multicolumn{4}{@{}l}{\emph{Panel C. Interlocks formed by 2019: change in the log odds ratio and in the log relative risk}} \\
  & Logit (SE) & Poisson (SE) & Increase in relative risk not excluded, \% \\\midrule
 """ + "\n".join(rc) + f"""
-\\multicolumn{{4}}{{@{{}}p{{12cm}}@{{}}}}{{Change in pp that proportional risk would imply: ${R['any__rates']['pp_change_implied_by_proportional_risk']:+.2f}$ (any), ${R['recent__rates']['pp_change_implied_by_proportional_risk']:+.2f}$ (recent); clean onset rate {100*R['any__rates']['clean_rate_pre']:.1f} to {100*R['any__rates']['clean_rate_post']:.1f} percent.}} \\\\
+\\multicolumn{{4}}{{@{{}}p{{12cm}}@{{}}}}{{Change in pp that proportional risk would imply: ${R['any__rates']['pp_change_implied_by_proportional_risk']:+.2f}$ (any), ${R['recent__rates']['pp_change_implied_by_proportional_risk']:+.2f}$ (recent); unexposed onset rate {100*R['any__rates']['clean_rate_pre']:.1f} to {100*R['any__rates']['clean_rate_post']:.1f} percent.}} \\\\
 \\bottomrule\\end{{tabular}}}}\\par\\vspace{{3pt}}
 \\begin{{minipage}}{{\\textwidth}}\\footnotesize \\emph{{Notes.}} Outcomes and windows as in Table~\\ref{{tab:exclusion}} (the post-formation window closes at 1,095 days). Year-adjusted adds formation-year and formation-year $\\times$ post effects. Two-way (origin, destination) clustered standard errors; stars as in Table~\\ref{{tab:iref_partitions}}.\\end{{minipage}}
 \\end{{table}}
