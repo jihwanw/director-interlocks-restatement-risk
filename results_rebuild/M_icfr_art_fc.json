@@ -1,0 +1,1509 @@
+{
+ "suffix": "_art",
+ "coverage": {
+  "pairs_eq_window": 31643,
+  "pairs_with_opinion_in_both_windows": 22552,
+  "share": 0.7127,
+  "share_by_formation_period": {
+   "2004-2009": 0.5743,
+   "2010-2015": 0.7548,
+   "2016-2022": 0.7282
+  },
+  "share_exposed_in_covered": 0.7155,
+  "share_exposed_all": 0.6929,
+  "icfr_exposure": {
+   "share_origin_with_opinion_before_tie": 0.9063,
+   "share_icfr_exposed": 0.3116,
+   "share_icfr_exposed5y": 0.1902,
+   "overlap_icfr5y_with_restatement5y": 0.6638
+  },
+  "firm_fy_adverse_share": 0.2112,
+  "firm_fy_new_adverse_share": 0.039,
+  "firm_fys": 155694,
+  "firms_with_opinion": 20162
+ },
+ "M1_pairs_covered": {
+  "n_rows": 22552,
+  "pre_rate": 0.2087,
+  "post_rate": 0.2245,
+  "pre_new_rate": 0.0998,
+  "post_new_rate": 0.1262,
+  "exposed": {
+   "n_exposed": 16135,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.1913,
+     "clean_rate": 0.2523,
+     "diff_pp": -6.098,
+     "se_pp": 0.923,
+     "t": -6.6,
+     "n_rows": 22552,
+     "n_exposed_rows": 16135
+    },
+    "post": {
+     "exposed_rate": 0.2045,
+     "clean_rate": 0.2751,
+     "diff_pp": -7.059,
+     "se_pp": 1.004,
+     "t": -7.03,
+     "n_rows": 22552,
+     "n_exposed_rows": 16135
+    },
+    "did": {
+     "pre_gap_pp": -6.098,
+     "se_pre_pp": 0.923,
+     "diff_in_gaps_pp": -0.961,
+     "se_pp": 0.796,
+     "t": -1.21,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -5.551,
+     "se_pre_pp": 0.903,
+     "diff_in_gaps_pp": -1.525,
+     "se_pp": 0.786,
+     "t": -1.94,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.0997,
+     "clean_rate": 0.0999,
+     "diff_pp": -0.017,
+     "se_pp": 0.534,
+     "t": -0.03,
+     "n_rows": 22552,
+     "n_exposed_rows": 16135
+    },
+    "post": {
+     "exposed_rate": 0.1236,
+     "clean_rate": 0.1326,
+     "diff_pp": -0.897,
+     "se_pp": 0.636,
+     "t": -1.41,
+     "n_rows": 22552,
+     "n_exposed_rows": 16135
+    },
+    "did": {
+     "pre_gap_pp": -0.017,
+     "se_pre_pp": 0.534,
+     "diff_in_gaps_pp": -0.88,
+     "se_pp": 0.815,
+     "t": -1.08,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -0.34,
+     "se_pre_pp": 0.54,
+     "diff_in_gaps_pp": -0.6,
+     "se_pp": 0.81,
+     "t": -0.74,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1236,
+    "clean_rate": 0.1482,
+    "diff_pp": -2.457,
+    "se_pp": 0.784,
+    "t": -3.13,
+    "n_rows": 17846,
+    "n_exposed_rows": 13048
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1236,
+    "clean_rate": 0.1482,
+    "diff_pp": -2.457,
+    "se_pp": 0.784,
+    "t": -3.13,
+    "n_rows": 17846,
+    "n_exposed_rows": 13048
+   }
+  },
+  "exposed5y": {
+   "n_exposed": 9035,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.1978,
+     "clean_rate": 0.216,
+     "diff_pp": -1.816,
+     "se_pp": 0.733,
+     "t": -2.48,
+     "n_rows": 22552,
+     "n_exposed_rows": 9035
+    },
+    "post": {
+     "exposed_rate": 0.2041,
+     "clean_rate": 0.2382,
+     "diff_pp": -3.412,
+     "se_pp": 0.768,
+     "t": -4.44,
+     "n_rows": 22552,
+     "n_exposed_rows": 9035
+    },
+    "did": {
+     "pre_gap_pp": -1.816,
+     "se_pre_pp": 0.733,
+     "diff_in_gaps_pp": -1.596,
+     "se_pp": 0.718,
+     "t": -2.22,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -3.111,
+     "se_pre_pp": 0.758,
+     "diff_in_gaps_pp": -1.37,
+     "se_pp": 0.736,
+     "t": -1.86,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.098,
+     "clean_rate": 0.101,
+     "diff_pp": -0.303,
+     "se_pp": 0.48,
+     "t": -0.63,
+     "n_rows": 22552,
+     "n_exposed_rows": 9035
+    },
+    "post": {
+     "exposed_rate": 0.1192,
+     "clean_rate": 0.1309,
+     "diff_pp": -1.167,
+     "se_pp": 0.553,
+     "t": -2.11,
+     "n_rows": 22552,
+     "n_exposed_rows": 9035
+    },
+    "did": {
+     "pre_gap_pp": -0.303,
+     "se_pre_pp": 0.48,
+     "diff_in_gaps_pp": -0.864,
+     "se_pp": 0.726,
+     "t": -1.19,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -0.42,
+     "se_pre_pp": 0.481,
+     "diff_in_gaps_pp": -0.895,
+     "se_pp": 0.736,
+     "t": -1.22,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1195,
+    "clean_rate": 0.1376,
+    "diff_pp": -1.809,
+    "se_pp": 0.643,
+    "t": -2.81,
+    "n_rows": 17846,
+    "n_exposed_rows": 7248
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1195,
+    "clean_rate": 0.1376,
+    "diff_pp": -1.809,
+    "se_pp": 0.643,
+    "t": -2.81,
+    "n_rows": 17846,
+    "n_exposed_rows": 7248
+   }
+  },
+  "exposed_served": {
+   "n_exposed": 4987,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.1997,
+     "clean_rate": 0.2112,
+     "diff_pp": -1.15,
+     "se_pp": 0.812,
+     "t": -1.42,
+     "n_rows": 22552,
+     "n_exposed_rows": 4987
+    },
+    "post": {
+     "exposed_rate": 0.2288,
+     "clean_rate": 0.2233,
+     "diff_pp": 0.545,
+     "se_pp": 0.867,
+     "t": 0.63,
+     "n_rows": 22552,
+     "n_exposed_rows": 4987
+    },
+    "did": {
+     "pre_gap_pp": -1.15,
+     "se_pre_pp": 0.812,
+     "diff_in_gaps_pp": 1.695,
+     "se_pp": 0.82,
+     "t": 2.07,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -0.33,
+     "se_pre_pp": 0.791,
+     "diff_in_gaps_pp": 1.142,
+     "se_pp": 0.79,
+     "t": 1.44,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.1013,
+     "clean_rate": 0.0993,
+     "diff_pp": 0.192,
+     "se_pp": 0.533,
+     "t": 0.36,
+     "n_rows": 22552,
+     "n_exposed_rows": 4987
+    },
+    "post": {
+     "exposed_rate": 0.138,
+     "clean_rate": 0.1229,
+     "diff_pp": 1.51,
+     "se_pp": 0.652,
+     "t": 2.32,
+     "n_rows": 22552,
+     "n_exposed_rows": 4987
+    },
+    "did": {
+     "pre_gap_pp": 0.192,
+     "se_pre_pp": 0.533,
+     "diff_in_gaps_pp": 1.318,
+     "se_pp": 0.848,
+     "t": 1.56,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -0.024,
+     "se_pre_pp": 0.538,
+     "diff_in_gaps_pp": 1.503,
+     "se_pp": 0.828,
+     "t": 1.82,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1408,
+    "clean_rate": 0.1272,
+    "diff_pp": 1.364,
+    "se_pp": 0.755,
+    "t": 1.81,
+    "n_rows": 17846,
+    "n_exposed_rows": 3991
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1408,
+    "clean_rate": 0.1272,
+    "diff_pp": 1.364,
+    "se_pp": 0.755,
+    "t": 1.81,
+    "n_rows": 17846,
+    "n_exposed_rows": 3991
+   }
+  },
+  "icfr_exposed": {
+   "n_exposed": 7207,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.2887,
+     "clean_rate": 0.1711,
+     "diff_pp": 11.768,
+     "se_pp": 0.851,
+     "t": 13.83,
+     "n_rows": 22552,
+     "n_exposed_rows": 7207
+    },
+    "post": {
+     "exposed_rate": 0.3005,
+     "clean_rate": 0.1889,
+     "diff_pp": 11.168,
+     "se_pp": 0.916,
+     "t": 12.19,
+     "n_rows": 22552,
+     "n_exposed_rows": 7207
+    },
+    "did": {
+     "pre_gap_pp": 11.768,
+     "se_pre_pp": 0.851,
+     "diff_in_gaps_pp": -0.6,
+     "se_pp": 0.779,
+     "t": -0.77,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 12.217,
+     "se_pre_pp": 0.839,
+     "diff_in_gaps_pp": -0.892,
+     "se_pp": 0.772,
+     "t": -1.15,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.1232,
+     "clean_rate": 0.0888,
+     "diff_pp": 3.445,
+     "se_pp": 0.512,
+     "t": 6.72,
+     "n_rows": 22552,
+     "n_exposed_rows": 7207
+    },
+    "post": {
+     "exposed_rate": 0.1426,
+     "clean_rate": 0.1185,
+     "diff_pp": 2.416,
+     "se_pp": 0.617,
+     "t": 3.92,
+     "n_rows": 22552,
+     "n_exposed_rows": 7207
+    },
+    "did": {
+     "pre_gap_pp": 3.445,
+     "se_pre_pp": 0.512,
+     "diff_in_gaps_pp": -1.029,
+     "se_pp": 0.783,
+     "t": -1.31,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 3.38,
+     "se_pre_pp": 0.511,
+     "diff_in_gaps_pp": -0.944,
+     "se_pp": 0.78,
+     "t": -1.21,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1567,
+    "clean_rate": 0.1196,
+    "diff_pp": 3.708,
+    "se_pp": 0.759,
+    "t": 4.89,
+    "n_rows": 17846,
+    "n_exposed_rows": 5126
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1567,
+    "clean_rate": 0.1196,
+    "diff_pp": 3.708,
+    "se_pp": 0.759,
+    "t": 4.89,
+    "n_rows": 17846,
+    "n_exposed_rows": 5126
+   }
+  },
+  "icfr_exposed5y": {
+   "n_exposed": 4367,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.3364,
+     "clean_rate": 0.178,
+     "diff_pp": 15.838,
+     "se_pp": 1.05,
+     "t": 15.08,
+     "n_rows": 22552,
+     "n_exposed_rows": 4367
+    },
+    "post": {
+     "exposed_rate": 0.3476,
+     "clean_rate": 0.195,
+     "diff_pp": 15.261,
+     "se_pp": 1.129,
+     "t": 13.51,
+     "n_rows": 22552,
+     "n_exposed_rows": 4367
+    },
+    "did": {
+     "pre_gap_pp": 15.838,
+     "se_pre_pp": 1.05,
+     "diff_in_gaps_pp": -0.577,
+     "se_pp": 1.012,
+     "t": -0.57,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 15.391,
+     "se_pre_pp": 1.04,
+     "diff_in_gaps_pp": -0.489,
+     "se_pp": 0.998,
+     "t": -0.49,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.1296,
+     "clean_rate": 0.0926,
+     "diff_pp": 3.7,
+     "se_pp": 0.651,
+     "t": 5.68,
+     "n_rows": 22552,
+     "n_exposed_rows": 4367
+    },
+    "post": {
+     "exposed_rate": 0.1516,
+     "clean_rate": 0.1201,
+     "diff_pp": 3.149,
+     "se_pp": 0.779,
+     "t": 4.04,
+     "n_rows": 22552,
+     "n_exposed_rows": 4367
+    },
+    "did": {
+     "pre_gap_pp": 3.7,
+     "se_pre_pp": 0.651,
+     "diff_in_gaps_pp": -0.551,
+     "se_pp": 1.0,
+     "t": -0.55,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 3.701,
+     "se_pre_pp": 0.643,
+     "diff_in_gaps_pp": -0.586,
+     "se_pp": 0.989,
+     "t": -0.59,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1753,
+    "clean_rate": 0.1215,
+    "diff_pp": 5.381,
+    "se_pp": 1.013,
+    "t": 5.31,
+    "n_rows": 17846,
+    "n_exposed_rows": 2898
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1753,
+    "clean_rate": 0.1215,
+    "diff_pp": 5.381,
+    "se_pp": 1.013,
+    "t": 5.31,
+    "n_rows": 17846,
+    "n_exposed_rows": 2898
+   }
+  }
+ },
+ "M1_pairs_covered_formed_2010plus": {
+  "n_rows": 19631,
+  "pre_rate": 0.1993,
+  "post_rate": 0.2232,
+  "pre_new_rate": 0.1011,
+  "post_new_rate": 0.1269,
+  "exposed": {
+   "n_exposed": 14388,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.1828,
+     "clean_rate": 0.2445,
+     "diff_pp": -6.173,
+     "se_pp": 0.97,
+     "t": -6.36,
+     "n_rows": 19631,
+     "n_exposed_rows": 14388
+    },
+    "post": {
+     "exposed_rate": 0.2045,
+     "clean_rate": 0.2745,
+     "diff_pp": -6.999,
+     "se_pp": 1.044,
+     "t": -6.7,
+     "n_rows": 19631,
+     "n_exposed_rows": 14388
+    },
+    "did": {
+     "pre_gap_pp": -6.173,
+     "se_pre_pp": 0.97,
+     "diff_in_gaps_pp": -0.826,
+     "se_pp": 0.857,
+     "t": -0.96,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -6.041,
+     "se_pre_pp": 0.947,
+     "diff_in_gaps_pp": -0.94,
+     "se_pp": 0.844,
+     "t": -1.11,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.0996,
+     "clean_rate": 0.1053,
+     "diff_pp": -0.569,
+     "se_pp": 0.593,
+     "t": -0.96,
+     "n_rows": 19631,
+     "n_exposed_rows": 14388
+    },
+    "post": {
+     "exposed_rate": 0.1254,
+     "clean_rate": 0.131,
+     "diff_pp": -0.565,
+     "se_pp": 0.698,
+     "t": -0.81,
+     "n_rows": 19631,
+     "n_exposed_rows": 14388
+    },
+    "did": {
+     "pre_gap_pp": -0.569,
+     "se_pre_pp": 0.593,
+     "diff_in_gaps_pp": 0.004,
+     "se_pp": 0.914,
+     "t": 0.0,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -0.668,
+     "se_pre_pp": 0.59,
+     "diff_in_gaps_pp": 0.041,
+     "se_pp": 0.901,
+     "t": 0.05,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1264,
+    "clean_rate": 0.1467,
+    "diff_pp": -2.03,
+    "se_pp": 0.845,
+    "t": -2.4,
+    "n_rows": 15719,
+    "n_exposed_rows": 11758
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1264,
+    "clean_rate": 0.1467,
+    "diff_pp": -2.03,
+    "se_pp": 0.845,
+    "t": -2.4,
+    "n_rows": 15719,
+    "n_exposed_rows": 11758
+   }
+  },
+  "exposed5y": {
+   "n_exposed": 7384,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.1834,
+     "clean_rate": 0.2089,
+     "diff_pp": -2.55,
+     "se_pp": 0.747,
+     "t": -3.41,
+     "n_rows": 19631,
+     "n_exposed_rows": 7384
+    },
+    "post": {
+     "exposed_rate": 0.2045,
+     "clean_rate": 0.2344,
+     "diff_pp": -2.993,
+     "se_pp": 0.805,
+     "t": -3.72,
+     "n_rows": 19631,
+     "n_exposed_rows": 7384
+    },
+    "did": {
+     "pre_gap_pp": -2.55,
+     "se_pre_pp": 0.747,
+     "diff_in_gaps_pp": -0.443,
+     "se_pp": 0.773,
+     "t": -0.57,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -3.24,
+     "se_pre_pp": 0.786,
+     "diff_in_gaps_pp": -0.783,
+     "se_pp": 0.784,
+     "t": -1.0,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.098,
+     "clean_rate": 0.103,
+     "diff_pp": -0.491,
+     "se_pp": 0.512,
+     "t": -0.96,
+     "n_rows": 19631,
+     "n_exposed_rows": 7384
+    },
+    "post": {
+     "exposed_rate": 0.1222,
+     "clean_rate": 0.1297,
+     "diff_pp": -0.759,
+     "se_pp": 0.612,
+     "t": -1.24,
+     "n_rows": 19631,
+     "n_exposed_rows": 7384
+    },
+    "did": {
+     "pre_gap_pp": -0.491,
+     "se_pre_pp": 0.512,
+     "diff_in_gaps_pp": -0.268,
+     "se_pp": 0.803,
+     "t": -0.33,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -0.592,
+     "se_pre_pp": 0.522,
+     "diff_in_gaps_pp": -0.413,
+     "se_pp": 0.813,
+     "t": -0.51,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1242,
+    "clean_rate": 0.136,
+    "diff_pp": -1.182,
+    "se_pp": 0.702,
+    "t": -1.68,
+    "n_rows": 15719,
+    "n_exposed_rows": 6030
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1242,
+    "clean_rate": 0.136,
+    "diff_pp": -1.182,
+    "se_pp": 0.702,
+    "t": -1.68,
+    "n_rows": 15719,
+    "n_exposed_rows": 6030
+   }
+  },
+  "exposed_served": {
+   "n_exposed": 4659,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.196,
+     "clean_rate": 0.2003,
+     "diff_pp": -0.434,
+     "se_pp": 0.824,
+     "t": -0.53,
+     "n_rows": 19631,
+     "n_exposed_rows": 4659
+    },
+    "post": {
+     "exposed_rate": 0.2286,
+     "clean_rate": 0.2215,
+     "diff_pp": 0.711,
+     "se_pp": 0.882,
+     "t": 0.81,
+     "n_rows": 19631,
+     "n_exposed_rows": 4659
+    },
+    "did": {
+     "pre_gap_pp": -0.434,
+     "se_pre_pp": 0.824,
+     "diff_in_gaps_pp": 1.145,
+     "se_pp": 0.84,
+     "t": 1.36,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": -0.173,
+     "se_pre_pp": 0.814,
+     "diff_in_gaps_pp": 1.094,
+     "se_pp": 0.818,
+     "t": 1.34,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.1022,
+     "clean_rate": 0.1008,
+     "diff_pp": 0.138,
+     "se_pp": 0.561,
+     "t": 0.25,
+     "n_rows": 19631,
+     "n_exposed_rows": 4659
+    },
+    "post": {
+     "exposed_rate": 0.1369,
+     "clean_rate": 0.1238,
+     "diff_pp": 1.317,
+     "se_pp": 0.678,
+     "t": 1.94,
+     "n_rows": 19631,
+     "n_exposed_rows": 4659
+    },
+    "did": {
+     "pre_gap_pp": 0.138,
+     "se_pre_pp": 0.561,
+     "diff_in_gaps_pp": 1.18,
+     "se_pp": 0.886,
+     "t": 1.33,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 0.039,
+     "se_pre_pp": 0.565,
+     "diff_in_gaps_pp": 1.262,
+     "se_pp": 0.868,
+     "t": 1.45,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1407,
+    "clean_rate": 0.1286,
+    "diff_pp": 1.206,
+    "se_pp": 0.778,
+    "t": 1.55,
+    "n_rows": 15719,
+    "n_exposed_rows": 3746
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1407,
+    "clean_rate": 0.1286,
+    "diff_pp": 1.206,
+    "se_pp": 0.778,
+    "t": 1.55,
+    "n_rows": 15719,
+    "n_exposed_rows": 3746
+   }
+  },
+  "icfr_exposed": {
+   "n_exposed": 6539,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.284,
+     "clean_rate": 0.157,
+     "diff_pp": 12.702,
+     "se_pp": 0.88,
+     "t": 14.43,
+     "n_rows": 19631,
+     "n_exposed_rows": 6539
+    },
+    "post": {
+     "exposed_rate": 0.3028,
+     "clean_rate": 0.1834,
+     "diff_pp": 11.94,
+     "se_pp": 0.947,
+     "t": 12.61,
+     "n_rows": 19631,
+     "n_exposed_rows": 6539
+    },
+    "did": {
+     "pre_gap_pp": 12.702,
+     "se_pre_pp": 0.88,
+     "diff_in_gaps_pp": -0.762,
+     "se_pp": 0.817,
+     "t": -0.93,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 12.749,
+     "se_pre_pp": 0.879,
+     "diff_in_gaps_pp": -0.65,
+     "se_pp": 0.815,
+     "t": -0.8,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.1252,
+     "clean_rate": 0.0891,
+     "diff_pp": 3.619,
+     "se_pp": 0.551,
+     "t": 6.57,
+     "n_rows": 19631,
+     "n_exposed_rows": 6539
+    },
+    "post": {
+     "exposed_rate": 0.1438,
+     "clean_rate": 0.1185,
+     "diff_pp": 2.528,
+     "se_pp": 0.655,
+     "t": 3.86,
+     "n_rows": 19631,
+     "n_exposed_rows": 6539
+    },
+    "did": {
+     "pre_gap_pp": 3.619,
+     "se_pre_pp": 0.551,
+     "diff_in_gaps_pp": -1.09,
+     "se_pp": 0.835,
+     "t": -1.31,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 3.664,
+     "se_pre_pp": 0.552,
+     "diff_in_gaps_pp": -1.084,
+     "se_pp": 0.838,
+     "t": -1.29,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1585,
+    "clean_rate": 0.1201,
+    "diff_pp": 3.843,
+    "se_pp": 0.795,
+    "t": 4.83,
+    "n_rows": 15719,
+    "n_exposed_rows": 4682
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1585,
+    "clean_rate": 0.1201,
+    "diff_pp": 3.843,
+    "se_pp": 0.795,
+    "t": 4.83,
+    "n_rows": 15719,
+    "n_exposed_rows": 4682
+   }
+  },
+  "icfr_exposed5y": {
+   "n_exposed": 3700,
+   "adverse": {
+    "pre": {
+     "exposed_rate": 0.3368,
+     "clean_rate": 0.1673,
+     "diff_pp": 16.941,
+     "se_pp": 1.137,
+     "t": 14.9,
+     "n_rows": 19631,
+     "n_exposed_rows": 3700
+    },
+    "post": {
+     "exposed_rate": 0.36,
+     "clean_rate": 0.1914,
+     "diff_pp": 16.861,
+     "se_pp": 1.227,
+     "t": 13.74,
+     "n_rows": 19631,
+     "n_exposed_rows": 3700
+    },
+    "did": {
+     "pre_gap_pp": 16.941,
+     "se_pre_pp": 1.137,
+     "diff_in_gaps_pp": -0.08,
+     "se_pp": 1.101,
+     "t": -0.07,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 16.725,
+     "se_pre_pp": 1.123,
+     "diff_in_gaps_pp": -0.102,
+     "se_pp": 1.09,
+     "t": -0.09,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "new_adverse": {
+    "pre": {
+     "exposed_rate": 0.1346,
+     "clean_rate": 0.0933,
+     "diff_pp": 4.125,
+     "se_pp": 0.72,
+     "t": 5.73,
+     "n_rows": 19631,
+     "n_exposed_rows": 3700
+    },
+    "post": {
+     "exposed_rate": 0.1551,
+     "clean_rate": 0.1203,
+     "diff_pp": 3.48,
+     "se_pp": 0.86,
+     "t": 4.05,
+     "n_rows": 19631,
+     "n_exposed_rows": 3700
+    },
+    "did": {
+     "pre_gap_pp": 4.125,
+     "se_pre_pp": 0.72,
+     "diff_in_gaps_pp": -0.645,
+     "se_pp": 1.11,
+     "t": -0.58,
+     "controls": []
+    },
+    "did_cohortFE": {
+     "pre_gap_pp": 4.198,
+     "se_pre_pp": 0.71,
+     "diff_in_gaps_pp": -0.763,
+     "se_pp": 1.096,
+     "t": -0.7,
+     "controls": [
+      "formation-year FE + formation-year x post FE"
+     ]
+    }
+   },
+   "no_pre_adverse_post_gap": {
+    "exposed_rate": 0.1822,
+    "clean_rate": 0.1221,
+    "diff_pp": 6.003,
+    "se_pp": 1.121,
+    "t": 5.36,
+    "n_rows": 15719,
+    "n_exposed_rows": 2454
+   },
+   "no_pre_adverse_post_new_gap": {
+    "exposed_rate": 0.1822,
+    "clean_rate": 0.1221,
+    "diff_pp": 6.003,
+    "se_pp": 1.121,
+    "t": 5.36,
+    "n_rows": 15719,
+    "n_exposed_rows": 2454
+   }
+  }
+ },
+ "M1_restatement_outcomes_same_pairs": {
+  "exposed": {
+   "did_onset": {
+    "pre_gap_pp": 2.178,
+    "se_pre_pp": 0.846,
+    "diff_in_gaps_pp": -0.739,
+    "se_pp": 1.009,
+    "t": -0.73,
+    "controls": []
+   },
+   "did_onset_cohortFE": {
+    "pre_gap_pp": 2.019,
+    "se_pre_pp": 0.824,
+    "diff_in_gaps_pp": -0.37,
+    "se_pp": 1.005,
+    "t": -0.37,
+    "controls": [
+     "formation-year FE + formation-year x post FE"
+    ]
+   },
+   "did_file": {
+    "pre_gap_pp": 4.571,
+    "se_pre_pp": 0.892,
+    "diff_in_gaps_pp": -5.146,
+    "se_pp": 1.066,
+    "t": -4.83,
+    "controls": []
+   }
+  },
+  "exposed5y": {
+   "did_onset": {
+    "pre_gap_pp": 2.726,
+    "se_pre_pp": 0.768,
+    "diff_in_gaps_pp": 0.782,
+    "se_pp": 0.898,
+    "t": 0.87,
+    "controls": []
+   },
+   "did_onset_cohortFE": {
+    "pre_gap_pp": 0.945,
+    "se_pre_pp": 0.756,
+    "diff_in_gaps_pp": 0.148,
+    "se_pp": 0.931,
+    "t": 0.16,
+    "controls": [
+     "formation-year FE + formation-year x post FE"
+    ]
+   },
+   "did_file": {
+    "pre_gap_pp": 7.879,
+    "se_pre_pp": 0.849,
+    "diff_in_gaps_pp": -5.22,
+    "se_pp": 1.0,
+    "t": -5.22,
+    "controls": []
+   }
+  }
+ },
+ "M2_panel": {
+  "n_firm_years": 82711,
+  "n_firms": 9659,
+  "adverse_rate": 0.1397,
+  "new_adverse_rate": 0.0407,
+  "models": {
+   "adverse_any_exposed_lag1": {
+    "exposure_coef": {
+     "coef_pp": 0.042,
+     "se_pp": 0.226,
+     "t": 0.19
+    },
+    "n": 82711,
+    "within_r2": 0.00065,
+    "controls": [
+     "nnew_lag1",
+     "degree_lag",
+     "betweenness_lag",
+     "size",
+     "leverage",
+     "roa",
+     "had_prior_restate"
+    ]
+   },
+   "adverse_recent_exposed_lag1": {
+    "exposure_coef": {
+     "coef_pp": 0.019,
+     "se_pp": 0.207,
+     "t": 0.09
+    },
+    "n": 82711,
+    "within_r2": 0.00064,
+    "controls": [
+     "nnew_lag1",
+     "degree_lag",
+     "betweenness_lag",
+     "size",
+     "leverage",
+     "roa",
+     "had_prior_restate"
+    ]
+   },
+   "adverse_inbound_recent_lag1": {
+    "exposure_coef": {
+     "coef_pp": 0.041,
+     "se_pp": 0.311,
+     "t": 0.13
+    },
+    "n": 82711,
+    "within_r2": 0.00068,
+    "controls": [
+     "nnew_in_lag1",
+     "nnew_out_lag1",
+     "nexp5_out_lag1",
+     "degree_lag",
+     "betweenness_lag",
+     "size",
+     "leverage",
+     "roa",
+     "had_prior_restate"
+    ]
+   },
+   "adverse_recent_stock_boy": {
+    "exposure_coef": {
+     "coef_pp": -0.247,
+     "se_pp": 0.163,
+     "t": -1.52
+    },
+    "n": 82711,
+    "within_r2": 0.0009,
+    "controls": [
+     "nalive_boy",
+     "degree_lag",
+     "betweenness_lag",
+     "size",
+     "leverage",
+     "roa",
+     "had_prior_restate"
+    ]
+   },
+   "new_adverse_recent_exposed_lag1": {
+    "exposure_coef": {
+     "coef_pp": -0.042,
+     "se_pp": 0.169,
+     "t": -0.25
+    },
+    "n": 82711,
+    "within_r2": 0.00033,
+    "controls": [
+     "nnew_lag1",
+     "degree_lag",
+     "betweenness_lag",
+     "size",
+     "leverage",
+     "roa",
+     "had_prior_restate"
+    ]
+   },
+   "new_adverse_any_exposed_lag1": {
+    "exposure_coef": {
+     "coef_pp": 0.001,
+     "se_pp": 0.183,
+     "t": 0.01
+    },
+    "n": 82711,
+    "within_r2": 0.00032,
+    "controls": [
+     "nnew_lag1",
+     "degree_lag",
+     "betweenness_lag",
+     "size",
+     "leverage",
+     "roa",
+     "had_prior_restate"
+    ]
+   },
+   "onset_recent_exposed_lag1_same_firm_years": {
+    "exposure_coef": {
+     "coef_pp": 0.324,
+     "se_pp": 0.268,
+     "t": 1.21
+    },
+    "n": 82711
+   }
+  }
+ },
+ "M3_appointments": {
+  "n_appointments": 20238,
+  "n_pairs": 31643,
+  "share_multi_origin": 0.3441,
+  "mean_origins": 1.564,
+  "share_mixed_exposure_among_multi_origin": 0.4297,
+  "share_mixed_recent_among_multi_origin": 0.5127,
+  "any_exposed": {
+   "n_exposed": 15371,
+   "pre_file": {
+    "exposed_rate": 0.3056,
+    "clean_rate": 0.2546,
+    "diff_pp": 5.107,
+    "se_pp": 0.822,
+    "t": 6.21,
+    "n_rows": 20238,
+    "n_exposed_rows": 15371
+   },
+   "post_file": {
+    "exposed_rate": 0.2573,
+    "clean_rate": 0.2774,
+    "diff_pp": -2.008,
+    "se_pp": 0.839,
+    "t": -2.39,
+    "n_rows": 20238,
+    "n_exposed_rows": 15371
+   },
+   "did_file": {
+    "pre_gap_pp": 5.107,
+    "se_pre_pp": 0.822,
+    "diff_in_gaps_pp": -7.114,
+    "se_pp": 1.089,
+    "t": -6.54,
+    "controls": []
+   },
+   "pre_onset": {
+    "exposed_rate": 0.265,
+    "clean_rate": 0.248,
+    "diff_pp": 1.698,
+    "se_pp": 0.825,
+    "t": 2.06,
+    "n_rows": 20238,
+    "n_exposed_rows": 15371
+   },
+   "post_onset": {
+    "exposed_rate": 0.1838,
+    "clean_rate": 0.182,
+    "diff_pp": 0.175,
+    "se_pp": 0.734,
+    "t": 0.24,
+    "n_rows": 20238,
+    "n_exposed_rows": 15371
+   },
+   "did_onset": {
+    "pre_gap_pp": 1.698,
+    "se_pre_pp": 0.825,
+    "diff_in_gaps_pp": -1.524,
+    "se_pp": 0.978,
+    "t": -1.56,
+    "controls": []
+   },
+   "did_onset_cohortFE": {
+    "pre_gap_pp": 2.016,
+    "se_pre_pp": 0.819,
+    "diff_in_gaps_pp": -1.43,
+    "se_pp": 0.991,
+    "t": -1.44,
+    "controls": [
+     "formation-year FE + formation-year x post FE"
+    ]
+   },
+   "never_filed_post_onset": {
+    "exposed_rate": 0.1627,
+    "clean_rate": 0.1712,
+    "diff_pp": -0.853,
+    "se_pp": 1.037,
+    "t": -0.82,
+    "n_rows": 8410,
+    "n_exposed_rows": 5840
+   }
+  },
+  "all_exposed": {
+   "n_exposed": 12379,
+   "pre_file": {
+    "exposed_rate": 0.3124,
+    "clean_rate": 0.2634,
+    "diff_pp": 4.899,
+    "se_pp": 0.746,
+    "t": 6.57,
+    "n_rows": 20238,
+    "n_exposed_rows": 12379
+   },
+   "post_file": {
+    "exposed_rate": 0.2612,
+    "clean_rate": 0.2635,
+    "diff_pp": -0.227,
+    "se_pp": 0.735,
+    "t": -0.31,
+    "n_rows": 20238,
+    "n_exposed_rows": 12379
+   },
+   "did_file": {
+    "pre_gap_pp": 4.899,
+    "se_pre_pp": 0.746,
+    "diff_in_gaps_pp": -5.126,
+    "se_pp": 0.979,
+    "t": -5.23,
+    "controls": []
+   },
+   "pre_onset": {
+    "exposed_rate": 0.2675,
+    "clean_rate": 0.2504,
+    "diff_pp": 1.714,
+    "se_pp": 0.718,
+    "t": 2.39,
+    "n_rows": 20238,
+    "n_exposed_rows": 12379
+   },
+   "post_onset": {
+    "exposed_rate": 0.1897,
+    "clean_rate": 0.1734,
+    "diff_pp": 1.624,
+    "se_pp": 0.631,
+    "t": 2.57,
+    "n_rows": 20238,
+    "n_exposed_rows": 12379
+   },
+   "did_onset": {
+    "pre_gap_pp": 1.714,
+    "se_pre_pp": 0.718,
+    "diff_in_gaps_pp": -0.089,
+    "se_pp": 0.86,
+    "t": -0.1,
+    "controls": []
+   },
+   "did_onset_cohortFE": {
+    "pre_gap_pp": 1.685,
+    "se_pre_pp": 0.713,
+    "diff_in_gaps_pp": -0.076,
+    "se_pp": 0.862,
+    "t": -0.09,
+    "controls": [
+     "formation-year FE + formation-year x post FE"
+    ]
+   },
+   "never_filed_post_onset": {
+    "exposed_rate": 0.1705,
+    "clean_rate": 0.159,
+    "diff_pp": 1.15,
+    "se_pp": 0.95,
+    "t": 1.21,
+    "n_rows": 8410,
+    "n_exposed_rows": 4568
+   }
+  },
+  "any_recent": {
+   "n_exposed": 10075,
+   "pre_file": {
+    "exposed_rate": 0.3335,
+    "clean_rate": 0.2536,
+    "diff_pp": 7.993,
+    "se_pp": 0.741,
+    "t": 10.79,
+    "n_rows": 20238,
+    "n_exposed_rows": 10075
+   },
+   "post_file": {
+    "exposed_rate": 0.2731,
+    "clean_rate": 0.2513,
+    "diff_pp": 2.175,
+    "se_pp": 0.714,
+    "t": 3.05,
+    "n_rows": 20238,
+    "n_exposed_rows": 10075
+   },
+   "did_file": {
+    "pre_gap_pp": 7.993,
+    "se_pre_pp": 0.741,
+    "diff_in_gaps_pp": -5.818,
+    "se_pp": 0.945,
+    "t": -6.16,
+    "controls": []
+   },
+   "pre_onset": {
+    "exposed_rate": 0.2733,
+    "clean_rate": 0.2486,
+    "diff_pp": 2.46,
+    "se_pp": 0.702,
+    "t": 3.51,
+    "n_rows": 20238,
+    "n_exposed_rows": 10075
+   },
+   "post_onset": {
+    "exposed_rate": 0.1955,
+    "clean_rate": 0.1713,
+    "diff_pp": 2.423,
+    "se_pp": 0.63,
+    "t": 3.84,
+    "n_rows": 20238,
+    "n_exposed_rows": 10075
+   },
+   "did_onset": {
+    "pre_gap_pp": 2.46,
+    "se_pre_pp": 0.702,
+    "diff_in_gaps_pp": -0.038,
+    "se_pp": 0.836,
+    "t": -0.05,
+    "controls": []
+   },
+   "did_onset_cohortFE": {
+    "pre_gap_pp": 1.51,
+    "se_pre_pp": 0.708,
+    "diff_in_gaps_pp": -0.989,
+    "se_pp": 0.843,
+    "t": -1.17,
+    "controls": [
+     "formation-year FE + formation-year x post FE"
+    ]
+   },
+   "never_filed_post_onset": {
+    "exposed_rate": 0.1762,
+    "clean_rate": 0.1564,
+    "diff_pp": 1.982,
+    "se_pp": 0.95,
+    "t": 2.09,
+    "n_rows": 8410,
+    "n_exposed_rows": 3786
+   }
+  },
+  "all_recent": {
+   "n_exposed": 6505,
+   "pre_file": {
+    "exposed_rate": 0.3554,
+    "clean_rate": 0.264,
+    "diff_pp": 9.146,
+    "se_pp": 0.814,
+    "t": 11.24,
+    "n_rows": 20238,
+    "n_exposed_rows": 6505
+   },
+   "post_file": {
+    "exposed_rate": 0.2822,
+    "clean_rate": 0.2526,
+    "diff_pp": 2.964,
+    "se_pp": 0.773,
+    "t": 3.83,
+    "n_rows": 20238,
+    "n_exposed_rows": 6505
+   },
+   "did_file": {
+    "pre_gap_pp": 9.146,
+    "se_pre_pp": 0.814,
+    "diff_in_gaps_pp": -6.181,
+    "se_pp": 1.055,
+    "t": -5.86,
+    "controls": []
+   },
+   "pre_onset": {
+    "exposed_rate": 0.2755,
+    "clean_rate": 0.254,
+    "diff_pp": 2.149,
+    "se_pp": 0.773,
+    "t": 2.78,
+    "n_rows": 20238,
+    "n_exposed_rows": 6505
+   },
+   "post_onset": {
+    "exposed_rate": 0.2066,
+    "clean_rate": 0.1724,
+    "diff_pp": 3.425,
+    "se_pp": 0.68,
+    "t": 5.04,
+    "n_rows": 20238,
+    "n_exposed_rows": 6505
+   },
+   "did_onset": {
+    "pre_gap_pp": 2.149,
+    "se_pre_pp": 0.773,
+    "diff_in_gaps_pp": 1.276,
+    "se_pp": 0.915,
+    "t": 1.4,
+    "controls": []
+   },
+   "did_onset_cohortFE": {
+    "pre_gap_pp": 0.9,
+    "se_pre_pp": 0.782,
+    "diff_in_gaps_pp": 0.16,
+    "se_pp": 0.947,
+    "t": 0.17,
+    "controls": [
+     "formation-year FE + formation-year x post FE"
+    ]
+   },
+   "never_filed_post_onset": {
+    "exposed_rate": 0.185,
+    "clean_rate": 0.1573,
+    "diff_pp": 2.776,
+    "se_pp": 1.104,
+    "t": 2.51,
+    "n_rows": 8410,
+    "n_exposed_rows": 2421
+   }
+  },
+  "share_recent_continuous_onset_cohortFE": {
+   "pre_gap_pp_per_unit": 1.505,
+   "diff_in_gaps_pp_per_unit": -0.563,
+   "se_pp": 0.972,
+   "t": -0.58
+  },
+  "share_exposed_continuous_onset_cohortFE": {
+   "pre_gap_pp_per_unit": 2.175,
+   "diff_in_gaps_pp_per_unit": -0.741,
+   "se_pp": 1.015,
+   "t": -0.73
+  }
+ }
+}

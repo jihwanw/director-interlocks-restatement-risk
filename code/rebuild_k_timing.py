@@ -60,6 +60,8 @@ _ap.add_argument("--person-key", default="name", choices=["name", "name_mid"], h
 _ap.add_argument("--drop-estimated-dates", action="store_true", help="drop tenure spells whose start or end event carries is_effective_date_estimate = 1")
 _ap.add_argument("--sample", default="cap", choices=["cap", "artifacts"], help="cap = drop directors with more than --max-firms firms; artifacts = keep every director, drop lifecycles with a sponsor-family/fund/REIT or shell/blank-check registrant and (unless --keep-common-surnames) directors whose surname is shared by more than 150 names")
 _ap.add_argument("--keep-common-surnames", action="store_true")
+_ap.add_argument("--panel-filter", default="none", choices=["none", "feed_covered"], help="Module Q9 (2026-12-31): restrict the firm-year panel to feed-covered firm-years before estimation")
+_ap.add_argument("--out-tag", default="", help="Module Q9: appended to the output JSON name")
 _ap.add_argument("--drop-appointments", default="", help="Module Q2 (2026-12-25): CSV of destination appointments (director, dst, birth) whose proxy-reported board start is earlier than the feed date; lifecycles they date are dropped")
 _args = _ap.parse_args()
 MAX_FIRMS, SUFFIX = _args.max_firms, _args.suffix
@@ -646,7 +648,7 @@ K1["audit_committee_split"] = {"share_appointments_with_committee_text": round(f
                                "share_of_recorded_naming_audit": round(float((eq.loc[eq.dst_ac >= 0, "dst_ac"] == 1).mean()), 4) if (eq.dst_ac >= 0).any() else None}
 for lab_, m_ in (("audit_committee_named", eq.dst_ac == 1), ("committees_named_not_audit", eq.dst_ac == 0), ("no_committee_recorded", eq.dst_ac == -1)):
     s_ = eq[m_]
-    blk_ = {"n_rows": int(len(s_)), "n_appointments": int(s_.groupby(["director", "dst", "birth"]).ngroups), "exposed_share": round(float(s_.exposed.mean()), 4), "exposed5y_share": round(float(s_.exposed5y.mean()), 4)}
+    blk_ = {"n_rows": int(len(s_)), "n_appointments": int(s_.groupby(["director", "dst", "birth"]).ngroups), "exposed_share": round(float(s_.exposed.mean()), 4) if len(s_) else None, "exposed5y_share": round(float(s_.exposed5y.mean()), 4) if len(s_) else None}   # 2026-12-31: null, not NaN, when no appointment has committee text (variants without the auxiliary pull)
     for ex_ in ("exposed", "exposed5y", "exposed_served"):
         if s_[ex_].sum() < 20 or (s_[ex_] == 0).sum() < 20: continue
         blk_[ex_] = {"pre_file": gap(s_, "pre_file_3y", ex_), "post_file": gap(s_, "out_file_3y", ex_), "did_file": did(s_, "pre_file_3y", "out_file_3y", ex_), "did_file_cohortFE": did_fe(s_, "pre_file_3y", "out_file_3y", exp=ex_),
@@ -912,6 +914,9 @@ for c in ["degree_lag", "betweenness_lag", "nnew_lag1", "nexp_lag1", "nexp5_lag1
 p = p[(p.year >= 2005) & (p.year <= FORM_HI)].replace([np.inf, -np.inf], np.nan).dropna(subset=["size", "leverage", "roa"])
 p = p[p.groupby("gvkey")["year"].transform("count") >= 2].copy()
 p.to_csv(f"data/integrated_panel_k{SUFFIX}.csv", index=False)
+if _args.panel_filter == "feed_covered":   # Module Q9: estimation on feed-covered firm-years only; the CSV above is the full panel
+    from feed_coverage import feed_covered
+    p = feed_covered(p, directors_file=_args.directors_file)   # no re-application of the two-year rule, as in Q8 (rebuild_q8_feed_coverage.py)
 pp_ = p.set_index(["gvkey", "year"])
 def fe(dep, exog):
     r = PanelOLS(pp_[dep], pp_[exog], entity_effects=True, time_effects=True, drop_absorbed=True).fit(cov_type="clustered", cluster_entity=True)
@@ -1099,5 +1104,5 @@ OUT["K7_firm_counts"] = {"D&O universe firms (any board-member event)": int(bd.c
                          "firms in yearly networks (any year)": int(pn.company.nunique()),
                          "panel firms (gvkey, Compustat-linked, 2005-2023)": int(p.gvkey.nunique()),
                          "panel firm-years": int(len(p))}
-json.dump(OUT, open(f"results_rebuild/K_rebuild{SUFFIX}.json", "w"), indent=2, default=float)
-log(f"saved results_rebuild/K_rebuild{SUFFIX}.json")
+json.dump(OUT, open(f"results_rebuild/K_rebuild{SUFFIX}{_args.out_tag}.json", "w"), indent=2, default=float)
+log(f"saved results_rebuild/K_rebuild{SUFFIX}{_args.out_tag}.json")

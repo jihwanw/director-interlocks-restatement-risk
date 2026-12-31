@@ -23,7 +23,7 @@ import numpy as np, pandas as pd
 from lifelines import CoxPHFitter
 from linearmodels.panel import PanelOLS
 
-ap = argparse.ArgumentParser(); ap.add_argument("--suffix", default="_le6"); ap.add_argument("--max-firms", type=int, default=6); ap.add_argument("--n-perm", type=int, default=1000)
+ap = argparse.ArgumentParser(); ap.add_argument("--suffix", default="_le6"); ap.add_argument("--max-firms", type=int, default=6); ap.add_argument("--n-perm", type=int, default=1000); ap.add_argument("--panel-filter", default="none", choices=["none", "feed_covered"]); ap.add_argument("--out-tag", default="")   # Module Q9 options (2026-12-31)
 A = ap.parse_args(); SUFFIX = A.suffix; MAX_FIRMS = A.max_firms
 T0 = time.time()
 def log(m): print(f"[{time.time()-T0:7.1f}s] {m}", flush=True)
@@ -336,6 +336,8 @@ for y in range(2005, 2024):
         rows.append((j, y, len(n1), sum(1 for k in n1 if k in rec) / len(n1), len(n2), (sum(1 for k in n2 if k in rec) / len(n2)) if n2 else 0.0))
 ts = pd.DataFrame(rows, columns=["cik", "year", "deg", "direct_recent_share", "n2", "twostep_recent_share"])
 pnl = pd.read_csv(f"data/integrated_panel_k{SUFFIX}.csv", dtype={"cik": str}); pnl["cik"] = norm_cik(pnl["cik"])
+if A.panel_filter == "feed_covered":   # Module Q9: feed-covered firm-years only
+    from feed_coverage import feed_covered; pnl = feed_covered(pnl)
 pnl = pnl.merge(ts.assign(year=ts.year + 1).rename(columns={"direct_recent_share": "direct_recent_share_lag1", "twostep_recent_share": "twostep_recent_share_lag1", "n2": "n2_lag1", "deg": "deg_lag1"}), on=["cik", "year"], how="left")
 for c in ("direct_recent_share_lag1", "twostep_recent_share_lag1", "n2_lag1", "deg_lag1"): pnl[c] = pnl[c].fillna(0)
 pp_ = pnl.set_index(["gvkey", "year"]); ctrl = ["degree_lag", "betweenness_lag", "size", "leverage", "roa"]
@@ -588,5 +590,5 @@ log(f"D5 permutation: observed {100*stat:+.2f}, p(two-sided) {D_['permutation_re
 OUT["D_bounds"] = D_
 
 os.makedirs("results_rebuild", exist_ok=True)
-json.dump(OUT, open(f"results_rebuild/L_identification{SUFFIX}.json", "w"), indent=1, default=str)
+json.dump(OUT, open(f"results_rebuild/L_identification{SUFFIX}{A.out_tag}.json", "w"), indent=1, default=str)
 log(f"saved results_rebuild/L_identification{SUFFIX}.json")

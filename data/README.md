@@ -4,14 +4,17 @@ All inputs come from WRDS (institutional subscription required) and from the SEC
 
 | File expected by the code | Source | Script |
 |---|---|---|
-| `directors_officers_full.csv` | Audit Analytics `audit.feed17_director_and_officer_chan` (board-member and officer events; June 2026 extract) | `code/00_download_wrds_data.py` |
-| `restatements_with_dates.csv` | Audit Analytics `audit.feed39_financial_restatements` | `code/00_download_wrds_data.py` |
+| `directors_officers_full.csv` | Audit Analytics `audit.feed17_director_and_officer_chan` (board-member and officer events; June 2026 extract) | `code/00b_download_noninteractive.py` |
+| `restatements_with_dates.csv` | Audit Analytics `audit.feed39_financial_restatements` | `code/00b_download_noninteractive.py` |
 | `auditor_company.csv` | Audit Analytics `audit.feed07_current_auditor` (one current auditor per registrant as of the extract) | `code/00b_download_noninteractive.py` |
-| `compustat_financials.csv`, `cik_gvkey_crosswalk.csv` | Compustat `comp.funda`, `comp.company` | `code/00_download_wrds_data.py` |
+| `compustat_financials.csv` | Compustat `comp.funda` | `code/00b_download_noninteractive.py` |
+| `cik_gvkey_crosswalk.csv` | Compustat CIK–gvkey link (27,234 rows; the producing query is not in this repository, see note below) | — |
 | `directors_officers_wrds_2026-10-13.csv.gz` | `audit.feed17_director_and_officer_chan` (middle names, suffixes, estimated-date flag, committee text) | `code/fetch_wrds_extracts_2026-10-13.py` |
 | `comp_funda_sich_2004_2024.csv` | `comp.funda` historical SIC | `code/fetch_wrds_extracts_2026-10-13.py` |
 | `sox404_icfr_wrds_2026-10-13.csv.gz` | `audit.feed11_sox_404_internal_controls` | `code/fetch_wrds_extracts_2026-10-13.py` |
 | `sec_sic_by_cik.csv`, `sec_address_by_cik.csv` | SEC EDGAR submissions API (SIC, names, business address) | `code/fetch_sec_sic.py`, `code/fetch_sec_address.py` |
+
+Note (2026-12-31). The four June 2026 extracts were written by `code/00b_download_noninteractive.py` (its counts match `download_manifest.json`); `code/00_download_wrds_data.py` is an earlier interactive version that pulls the auditor file from `audit.feed01_audit_opinions` and was not used for the files above. The crosswalk's CIKs agree with the CIK that `comp.funda` records for 17,847 of the 17,863 gvkeys in both files; the other 16 are registrants that later moved to a new CIK.
 
 ## Files written by the proxy-statement modules (Q1 to Q4, 2026-12-25/26)
 

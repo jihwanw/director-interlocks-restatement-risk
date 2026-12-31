@@ -560,6 +560,26 @@ OUT["derived"]["Q73_carrier_change_vs_unexposed_pp"] = _cv
 claim("C107_icfr_carrier_vs_unexposed", f"other exposed pairs {_Q73['formation_year_fe']['delta_noncarrier_exposed_pp']:.2f} (SE {_Q73['formation_year_fe']['se_noncarrier_pp']:.2f}) adjusted, {_Q73['unadjusted']['delta_noncarrier_exposed_pp']:.2f} unadjusted; carriers against unexposed {_cv['formation_year_fe']:+.2f} adjusted and {_cv['unadjusted']:+.2f} unadjusted",
       _Q73["formation_year_fe"]["delta_noncarrier_exposed_pp"] < -1.96 * _Q73["formation_year_fe"]["se_noncarrier_pp"] and abs(_cv["formation_year_fe"]) < 0.5 and _cv["unadjusted"] < 1.0, "")
 
+# 2026-12-31 module Q8 (PREREG_Q8_feed_coverage): within-firm estimates on firm-years the director feed covers (reading rule 2)
+_Q8 = json.load(open(f"{R}/Q8_feed_coverage{S}.json")); _q8 = _Q8["S1_from_first_event_year"]
+claim("C108_within_firm_on_feed_covered_years", f"flow {_q8['row13_flow']['coef_pp']:.2f} (SE {_q8['row13_flow']['se_pp']:.2f}), stock {_q8['row14_stock']['coef_pp']:.2f} (SE {_q8['row14_stock']['se_pp']:.2f}), inbound {_q8['row16_inbound']['coef_pp']:.2f} (SE {_q8['row16_inbound']['se_pp']:.2f}) on {_Q8['coverage']['firm_years_S1']:,} firm-years; none distinguishable; {_Q8['coverage']['firm_years_no_feed_event']:,} firm-years without a feed event and {_Q8['coverage']['firm_years_before_first_event_year']:,} before the first event",
+      all(v["pass"] for v in _Q8["known_answers"]["K1_full_reproduces_stored"].values()) and _Q8["known_answers"]["K2_dropped_rows_are_outside_coverage"]["pass"] and all(abs(v["t"]) < 1.96 for v in _q8.values()) and _Q8["reading_rule_outcome"] == 2, "")
+
+# 2026-12-31 module Q9 (PREREG_Q9_feed_coverage_all_panel): sentences of Sections 4.6, 5.1 and Appendix residual that report feed-covered values (reading rule 3)
+_Q9 = json.load(open(f"{R}/Q9_feed_coverage_all{S}.json")); _r9 = {(r_["module"], r_["block"], r_["name"], r_["term"]): r_ for r_ in _Q9["rows"] if r_["sample"] == S}
+_c0 = _r9[("K", "models", "contemporaneous_file_no_turnover (old timing, old controls)", "nexp_t")]; _c1 = _r9[("K", "models", "lag1_file_no_turnover_control", "nexp_lag1")]
+_c2 = _r9[("K", "models", "contemporaneous_file (old timing)", "nexp_t")]; _c3 = _r9[("K", "models", "lag1_file", "nexp_lag1")]
+_n1 = _r9[("K", "nickell_check", "lag1_onset_exposed5y_plus_prior_yearFE_only", "nexp5_lag1")]; _n2 = _r9[("K", "nickell_check", "lag1_onset_exposed5y_plus_pre2005_history_yearFE_only", "nexp5_lag1")]
+_o1 = _r9[("K", "onset_rows_2005_2020", "lag1_onset_exposed5y_plus_prior", "exposure")]; _o2 = _r9[("K", "onset_rows_2005_2020", "lag1_onset_inbound_recent5y_plus_prior", "exposure")]
+_t1 = _r9[("L", "two_step_placebo", "restate_onset", "twostep_recent_share_lag1")]; _t0 = _r9[("L", "two_step_placebo", "restate_onset", "recent_exposed_ties_lag1")]
+_t2 = _r9[("L", "two_step_placebo", "restate_onset", "direct_recent_share_lag1_alt")]; _t3 = _r9[("L", "two_step_placebo", "restate_onset", "twostep_recent_share_lag1_alt")]
+claim("C109_other_firm_year_estimates_on_feed_covered_years",
+      f"no-turnover filings {_c0['s1']['coef_pp']:.2f} (t {_c0['s1']['t']:.1f}) / {_c1['s1']['coef_pp']:.2f} (t {_c1['s1']['t']:.1f}), with turnover {_c2['s1']['coef_pp']:.2f} / {_c3['s1']['coef_pp']:.2f}; year effects only {_n1['s1']['coef_pp']:.2f} (t {_n1['s1']['t']:.1f}) and {_n2['s1']['coef_pp']:.2f} (t {_n2['s1']['t']:.1f}); 2005-2020 {_o1['s1']['coef_pp']:.2f} and {_o2['s1']['coef_pp']:.2f}; two-step {_t1['s1']['coef_pp']:.1f} (SE {_t1['s1']['se_pp']:.1f}), ties {_t0['s1']['coef_pp']:.2f}, direct {_t2['s1']['coef_pp']:.2f} (SE {_t2['s1']['se_pp']:.2f}), two-step alt {_t3['s1']['coef_pp']:.2f} (SE {_t3['s1']['se_pp']:.2f}); {_Q9['expected_range_check']['passed']} of {_Q9['expected_range_check']['total']} ranges held",
+      all(v for k_, v in _Q9["known_answers"].items() if k_.startswith("K3_")) and all(v["pass"] for k_, v in _Q9["known_answers"]["K2_q8_rows_reproduced"].items() if isinstance(v, dict)) and not _Q9["bug_boundary_flags"]
+      and _c0["full"]["t"] > 1.96 and _c0["s1"]["t"] < 1.96 and _c1["s1"]["t"] > 1.96 and _n1["full"]["t"] > 1.96 and _n2["full"]["t"] > 1.96 and _n1["s1"]["t"] < 1.96 and _n2["s1"]["t"] < 1.96
+      and _t1["full"]["t"] > 1.96 and abs(_t1["s1"]["t"]) < 1.96 and abs(_o1["s1"]["t"]) < 1.96 and abs(_o2["s1"]["t"]) < 1.96
+      and len(_Q9["expected_range_check"]["outside"]) == 4 and all(":contemporaneous_file (old timing):" in k_ for k_ in _Q9["expected_range_check"]["outside"]), "")
+
 OUT["summary"] = {"claims": len(OUT["claims"]), "failed": len(fails)}
 os.makedirs(R, exist_ok=True); json.dump(OUT, open(f"{R}/N_claims{S}.json", "w"), indent=1)
 print(f"wrote {R}/N_claims{S}.json; {len(OUT['claims'])} claims, {len(fails)} failed")

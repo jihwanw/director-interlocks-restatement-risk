@@ -48,7 +48,7 @@ mis_as_earlier = int(((V.hand == "misparse") & (V.status_llm == "earlier")).sum(
 OUT["Q2_llm_validation"] = {"n_hand_ok": int(len(okset)), "agreement_on_ok": round(agree, 4), "n_hand_misparse": int((V.hand == "misparse").sum()), "misparse_classified_earlier": mis_as_earlier,
                             "pass": bool(agree >= 0.90 and mis_as_earlier <= 2),
                             "disagreements": V[(V.hand.isin(["earlier", "confirmed"])) & (V.status_llm != V.hand)][["key", "hand", "status_llm", "llm_start_year", "quote"]].to_dict("records"),
-                            "misparse_cases": V[V.hand == "misparse"][["key", "status_llm", "llm_start_year", "quote"]].to_dict("records")}
+                            "misparse_cases": V[V.hand == "misparse"][["key", "status_llm", "llm_start_year", "quote"]].astype(object).where(lambda d: d.notna(), None).to_dict("records")}   # 2026-12-31: missing year written as null, not NaN (gate 6 finite-JSON check)
 def rate(sub):
     p = sub[sub.status_llm.isin(["earlier", "confirmed", "later"])]; e = int((p.status_llm == "earlier").sum()); n = len(p)
     lo, hi = proportion_confint(e, n, method="wilson") if n else (np.nan, np.nan)

@@ -1,0 +1,140 @@
+{
+ "generated": "2026-12-31 11:14",
+ "suffix": "_art",
+ "prereg": "prereg/PREREG_Q8_feed_coverage_2026-12-31.md (sha256 ee67bd7d\u2026)",
+ "coverage": {
+  "firm_years_full": 133231,
+  "firm_years_no_feed_event": 19519,
+  "firm_years_before_first_event_year": 21809,
+  "firm_years_S1": 91903,
+  "firm_years_S2": 84116,
+  "onset_rate_full": 0.071,
+  "onset_rate_S1": 0.0884
+ },
+ "full_panel": {
+  "row13_flow": {
+   "coef": 0.004777945085471658,
+   "se": 0.0025658737442455022,
+   "t": 1.86,
+   "coef_pp": 0.478,
+   "se_pp": 0.257,
+   "n": 133231
+  },
+  "row14_stock": {
+   "coef": 0.003998429498217101,
+   "se": 0.0016596784030152014,
+   "t": 2.41,
+   "coef_pp": 0.4,
+   "se_pp": 0.166,
+   "n": 133231
+  },
+  "row16_inbound": {
+   "coef": 0.005238169966941338,
+   "se": 0.0037623493541652235,
+   "t": 1.39,
+   "coef_pp": 0.524,
+   "se_pp": 0.376,
+   "n": 133231
+  }
+ },
+ "S1_from_first_event_year": {
+  "row13_flow": {
+   "coef": 0.003214529409635046,
+   "se": 0.0026094741797708498,
+   "t": 1.23,
+   "coef_pp": 0.321,
+   "se_pp": 0.261,
+   "n": 91903
+  },
+  "row14_stock": {
+   "coef": 0.0026044845081647228,
+   "se": 0.0018141202964780932,
+   "t": 1.44,
+   "coef_pp": 0.26,
+   "se_pp": 0.181,
+   "n": 91903
+  },
+  "row16_inbound": {
+   "coef": 0.004285336357153314,
+   "se": 0.003826511998291673,
+   "t": 1.12,
+   "coef_pp": 0.429,
+   "se_pp": 0.383,
+   "n": 91903
+  }
+ },
+ "S2_after_first_event_year": {
+  "row13_flow": {
+   "coef": 0.00273626384113211,
+   "se": 0.0026271244850029343,
+   "t": 1.04,
+   "coef_pp": 0.274,
+   "se_pp": 0.263,
+   "n": 84116
+  },
+  "row14_stock": {
+   "coef": 0.0027885344009412867,
+   "se": 0.0019104271747067362,
+   "t": 1.46,
+   "coef_pp": 0.279,
+   "se_pp": 0.191,
+   "n": 84116
+  },
+  "row16_inbound": {
+   "coef": 0.0031332684810513687,
+   "se": 0.003871034550176502,
+   "t": 0.81,
+   "coef_pp": 0.313,
+   "se_pp": 0.387,
+   "n": 84116
+  }
+ },
+ "known_answers": {
+  "K1_full_reproduces_stored": {
+   "row13_flow": {
+    "found": 0.004777945085471658,
+    "stored": 0.004778,
+    "pass": true
+   },
+   "row14_stock": {
+    "found": 0.003998429498217101,
+    "stored": 0.003998,
+    "pass": true
+   },
+   "row16_inbound": {
+    "found": 0.005238169966941338,
+    "stored": 0.005238,
+    "pass": true
+   }
+  },
+  "K2_dropped_rows_are_outside_coverage": {
+   "n_dropped": 41328,
+   "pass": true
+  }
+ },
+ "preregistration_check": {
+  "items": {
+   "S1_from_first_event_year:row13_flow_coef_in_[0.2,0.8]": true,
+   "S1_from_first_event_year:row13_flow_se_in_[0.24,0.35]": true,
+   "S1_from_first_event_year:row13_flow_bug_boundary_ok": true,
+   "S1_from_first_event_year:row14_stock_coef_in_[0.15,0.7]": true,
+   "S1_from_first_event_year:row14_stock_se_in_[0.15,0.25]": true,
+   "S1_from_first_event_year:row14_stock_bug_boundary_ok": true,
+   "S1_from_first_event_year:row16_inbound_coef_in_[0.2,0.9]": true,
+   "S1_from_first_event_year:row16_inbound_se_in_[0.33,0.5]": true,
+   "S1_from_first_event_year:row16_inbound_bug_boundary_ok": true,
+   "S2_after_first_event_year:row13_flow_coef_in_[0.2,0.8]": true,
+   "S2_after_first_event_year:row13_flow_se_in_[0.24,0.35]": true,
+   "S2_after_first_event_year:row13_flow_bug_boundary_ok": true,
+   "S2_after_first_event_year:row14_stock_coef_in_[0.15,0.7]": true,
+   "S2_after_first_event_year:row14_stock_se_in_[0.15,0.25]": true,
+   "S2_after_first_event_year:row14_stock_bug_boundary_ok": true,
+   "S2_after_first_event_year:row16_inbound_coef_in_[0.2,0.9]": true,
+   "S2_after_first_event_year:row16_inbound_se_in_[0.33,0.5]": true,
+   "S2_after_first_event_year:row16_inbound_bug_boundary_ok": true
+  },
+  "passed": 18,
+  "total": 18
+ },
+ "reading_rule_outcome": 2
+}

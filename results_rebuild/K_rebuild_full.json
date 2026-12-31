@@ -3532,14 +3532,14 @@
       "audit_committee_named": {
         "n_rows": 0,
         "n_appointments": 0,
-        "exposed_share": NaN,
-        "exposed5y_share": NaN
+        "exposed_share": null,
+        "exposed5y_share": null
       },
       "committees_named_not_audit": {
         "n_rows": 0,
         "n_appointments": 0,
-        "exposed_share": NaN,
-        "exposed5y_share": NaN
+        "exposed_share": null,
+        "exposed5y_share": null
       },
       "no_committee_recorded": {
         "n_rows": 55557,

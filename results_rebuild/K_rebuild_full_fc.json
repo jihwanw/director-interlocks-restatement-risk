@@ -1,0 +1,7272 @@
+{
+  "director_firm_counts": {
+    "directors_with_interlocks": 19415,
+    "median_firms": 2.0,
+    "p90_firms": 5.0,
+    "max_firms": 58,
+    "share_directors_gt6": 0.0392,
+    "share_directors_gt10": 0.0086,
+    "share_edges_from_directors_gt6": 0.4501,
+    "share_edges_from_directors_gt10": 0.3016,
+    "share_edges_from_directors_gt20": 0.1948,
+    "cap_applied": 0,
+    "registrant_types": {
+      "n_blank_check_ciks": 1852,
+      "n_fund_like_ciks": 281,
+      "share_edges_with_blank_check_firm_directors_gt6": 0.0532,
+      "share_edges_with_blank_check_firm_directors_le6": 0.0863,
+      "share_edges_with_fund_like_firm_directors_gt6": 0.042,
+      "share_edges_with_fund_like_firm_directors_le6": 0.0031,
+      "share_edges_with_either_directors_gt6": 0.0951,
+      "share_edges_with_either_directors_le6": 0.0893,
+      "n_edges_gt6": 38244,
+      "n_edges_le6": 46732,
+      "seat_shares_directors_gt6": {
+        "operating_company": 0.8124,
+        "fund_partnership_reit_family": 0.1616,
+        "shell_or_blank_check": 0.0206,
+        "no_sic": 0.0054
+      },
+      "n_seats_directors_gt6": 7957,
+      "share_directors_common_surname_gt150_directors_gt6": 0.1143,
+      "seat_shares_directors_2to6": {
+        "operating_company": 0.9253,
+        "fund_partnership_reit_family": 0.0435,
+        "shell_or_blank_check": 0.0253,
+        "no_sic": 0.0059
+      },
+      "n_seats_directors_2to6": 57455,
+      "share_directors_common_surname_gt150_directors_2to6": 0.0352,
+      "note": "seat shares are over distinct director-firm seats; common surname = shared by more than 150 distinct director names in the feed"
+    }
+  },
+  "sample_definition": {
+    "mode": "cap",
+    "max_firms": 0,
+    "keep_common_surnames": false,
+    "n_lifecycles_before": 84976,
+    "q2_drop_appointments": {
+      "n_listed": 1803,
+      "lifecycles_dropped": 2321
+    },
+    "n_lifecycles_after": 82655
+  },
+  "K0_edges": {
+    "spells": 136229,
+    "departure_events_without_observed_appointment": 71000,
+    "event_flow": {
+      "all_dno_events": 568332,
+      "non_board_member_events_removed": 279354,
+      "board_member_events_not_start_or_end_unused": 14672,
+      "board_member_start_or_end_events": 274306,
+      "start_events": 154504,
+      "end_events": 119802,
+      "repeat_start_events_ignored": 16172,
+      "spells_closed_by_a_departure": 47635,
+      "spells_open_at_horizon": 88594,
+      "departures_on_the_appointment_day_ignored": 0,
+      "departures_after_horizon_spell_censored": 1167,
+      "appointments_after_horizon_no_spell": 2073,
+      "zero_duration_spells_dropped": 30
+    },
+    "person_key": {
+      "mode": "name",
+      "spells_with_estimated_endpoint": 0
+    },
+    "aux_merge": {
+      "file": null
+    },
+    "edge_lifecycles_all": 82655,
+    "edge_lifecycles_2004_2023": 74877,
+    "unique_pairs_2004_2023": 57120,
+    "share_ongoing_at_horizon_2004_2023": 0.5062,
+    "origin_identified_share": 0.7924,
+    "terminated_by_counts": {
+      "ongoing": 37906,
+      "destination": 18083,
+      "origin": 11881,
+      "both": 7007
+    },
+    "duration_years_median": 5.02,
+    "share_duration_lt_30d": 0.0106,
+    "share_duration_lt_1y": 0.1087,
+    "share_duration_lt_30d_closed_only": 0.0214,
+    "old_pipeline_edges_for_reference": 155663,
+    "definition": "board-member events only; spell closes on any departure action; horizon 2025-12-31"
+  },
+  "restatements": {
+    "n_filings_to_horizon": 28880,
+    "share_with_period_begin": 0.9165,
+    "median_years_file_minus_begin": 1.62,
+    "share_filings_without_period_begin": 0.0835
+  },
+  "direction": {
+    "rows_both_directions": 149754,
+    "rows_appointment_direction": 59334,
+    "share_origin_identified": 0.7924
+  },
+  "K1_pairs": {
+    "outcome_file_in_window": {
+      "exposed_rate": 0.3041,
+      "clean_rate": 0.2821,
+      "diff_pp": 2.193,
+      "se_pp": 0.691,
+      "t": 3.17,
+      "ci95_pp": [
+        0.84,
+        3.55
+      ],
+      "n_rows": 59334,
+      "n_exposed_rows": 39475
+    },
+    "outcome_onset_in_window": {
+      "exposed_rate": 0.2106,
+      "clean_rate": 0.1893,
+      "diff_pp": 2.13,
+      "se_pp": 0.607,
+      "t": 3.51,
+      "ci95_pp": [
+        0.94,
+        3.32
+      ],
+      "n_rows": 59334,
+      "n_exposed_rows": 39475
+    },
+    "outcome_file_in_window_exposed5y": {
+      "exposed_rate": 0.3332,
+      "clean_rate": 0.2763,
+      "diff_pp": 5.689,
+      "se_pp": 0.583,
+      "t": 9.76,
+      "ci95_pp": [
+        4.55,
+        6.83
+      ],
+      "n_rows": 59334,
+      "n_exposed_rows": 21335
+    },
+    "outcome_onset_in_window_exposed5y": {
+      "exposed_rate": 0.2407,
+      "clean_rate": 0.1825,
+      "diff_pp": 5.82,
+      "se_pp": 0.529,
+      "t": 10.99,
+      "ci95_pp": [
+        4.78,
+        6.86
+      ],
+      "n_rows": 59334,
+      "n_exposed_rows": 21335
+    },
+    "placebo_pre_file": {
+      "exposed_rate": 0.2243,
+      "clean_rate": 0.1892,
+      "diff_pp": 3.511,
+      "se_pp": 0.543,
+      "t": 6.47,
+      "ci95_pp": [
+        2.45,
+        4.57
+      ],
+      "n_rows": 59334,
+      "n_exposed_rows": 39475
+    },
+    "placebo_pre_onset": {
+      "exposed_rate": 0.2066,
+      "clean_rate": 0.1883,
+      "diff_pp": 1.831,
+      "se_pp": 0.563,
+      "t": 3.25,
+      "ci95_pp": [
+        0.73,
+        2.93
+      ],
+      "n_rows": 59334,
+      "n_exposed_rows": 39475
+    },
+    "equal_window_3y": {
+      "n_rows": 55557,
+      "pre_file": {
+        "exposed_rate": 0.2944,
+        "clean_rate": 0.2471,
+        "diff_pp": 4.735,
+        "se_pp": 0.645,
+        "t": 7.34,
+        "ci95_pp": [
+          3.47,
+          6.0
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 36913
+      },
+      "post_file": {
+        "exposed_rate": 0.2596,
+        "clean_rate": 0.2534,
+        "diff_pp": 0.615,
+        "se_pp": 0.676,
+        "t": 0.91,
+        "ci95_pp": [
+          -0.71,
+          1.94
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 36913
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2793,
+        "clean_rate": 0.2499,
+        "diff_pp": 2.939,
+        "se_pp": 0.662,
+        "t": 4.44,
+        "ci95_pp": [
+          1.64,
+          4.24
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 36913
+      },
+      "post_onset": {
+        "exposed_rate": 0.1787,
+        "clean_rate": 0.1603,
+        "diff_pp": 1.848,
+        "se_pp": 0.535,
+        "t": 3.45,
+        "ci95_pp": [
+          0.8,
+          2.9
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 36913
+      },
+      "pre_severe": {
+        "exposed_rate": 0.0171,
+        "clean_rate": 0.0166,
+        "diff_pp": 0.047,
+        "se_pp": 0.227,
+        "t": 0.21,
+        "ci95_pp": [
+          -0.4,
+          0.49
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 36913
+      },
+      "post_severe": {
+        "exposed_rate": 0.0141,
+        "clean_rate": 0.0159,
+        "diff_pp": -0.179,
+        "se_pp": 0.155,
+        "t": -1.16,
+        "ci95_pp": [
+          -0.48,
+          0.12
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 36913
+      },
+      "did_file": {
+        "pre_gap_pp": 4.735,
+        "post_change_clean_pp": 0.633,
+        "diff_in_gaps_pp": -4.119,
+        "se_pp": 0.765,
+        "t": -5.39,
+        "ci95_pp": [
+          -5.62,
+          -2.62
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_onset": {
+        "pre_gap_pp": 2.939,
+        "post_change_clean_pp": -8.968,
+        "diff_in_gaps_pp": -1.091,
+        "se_pp": 0.689,
+        "t": -1.58,
+        "ci95_pp": [
+          -2.44,
+          0.26
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_severe": {
+        "pre_gap_pp": 0.047,
+        "post_change_clean_pp": -0.07,
+        "diff_in_gaps_pp": -0.226,
+        "se_pp": 0.261,
+        "t": -0.86,
+        "ci95_pp": [
+          -0.74,
+          0.29
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_file_exposed5y": {
+        "pre_gap_pp": 7.357,
+        "post_change_clean_pp": -0.55,
+        "diff_in_gaps_pp": -4.211,
+        "se_pp": 0.715,
+        "t": -5.89,
+        "ci95_pp": [
+          -5.61,
+          -2.81
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_file_cohortFE": {
+        "pre_gap_pp": 6.033,
+        "se_pre_pp": 0.622,
+        "diff_in_gaps_pp": -4.303,
+        "se_pp": 0.699,
+        "t": -6.15,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_onset_cohortFE_recent": {
+        "pre_gap_pp": 3.035,
+        "se_pre_pp": 0.541,
+        "diff_in_gaps_pp": -0.907,
+        "se_pp": 0.606,
+        "t": -1.5,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_file_cohortFE_recent": {
+        "pre_gap_pp": 5.548,
+        "se_pre_pp": 0.589,
+        "diff_in_gaps_pp": -3.288,
+        "se_pp": 0.675,
+        "t": -4.87,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_onset_cohortFE_present": {
+        "pre_gap_pp": 2.504,
+        "se_pre_pp": 0.571,
+        "diff_in_gaps_pp": -0.696,
+        "se_pp": 0.669,
+        "t": -1.04,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_file_cohortFE_present": {
+        "pre_gap_pp": 1.826,
+        "se_pre_pp": 0.555,
+        "diff_in_gaps_pp": 0.383,
+        "se_pp": 0.711,
+        "t": 0.54,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_onset_cohortFE_present_at_filing": {
+        "pre_gap_pp": 2.405,
+        "se_pre_pp": 0.521,
+        "diff_in_gaps_pp": -0.275,
+        "se_pp": 0.601,
+        "t": -0.46,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_file_cohortFE_present_at_filing": {
+        "pre_gap_pp": 3.565,
+        "se_pre_pp": 0.528,
+        "diff_in_gaps_pp": -1.219,
+        "se_pp": 0.643,
+        "t": -1.9,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_onset_cohortFE_present_expost": {
+        "pre_gap_pp": 3.865,
+        "se_pre_pp": 0.53,
+        "diff_in_gaps_pp": -1.619,
+        "se_pp": 0.617,
+        "t": -2.62,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_file_cohortFE_present_expost": {
+        "pre_gap_pp": 1.896,
+        "se_pre_pp": 0.525,
+        "diff_in_gaps_pp": 2.064,
+        "se_pp": 0.684,
+        "t": 3.01,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_onset_cohortFE": {
+        "pre_gap_pp": 2.78,
+        "se_pre_pp": 0.603,
+        "diff_in_gaps_pp": -0.734,
+        "se_pp": 0.643,
+        "t": -1.14,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_file_cohortFE_sameauditor": {
+        "pre_gap_pp": 6.007,
+        "se_pre_pp": 0.616,
+        "diff_in_gaps_pp": -4.304,
+        "se_pp": 0.7,
+        "t": -6.15,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "same_current_auditor (+ x post)"
+        ]
+      },
+      "share_same_current_auditor": 0.185,
+      "director_clustered": {
+        "pre_file": {
+          "diff_pp": 4.735,
+          "se_pp_director_clustered": 0.726
+        },
+        "post_file": {
+          "diff_pp": 0.615,
+          "se_pp_director_clustered": 0.715
+        },
+        "did_file": {
+          "diff_in_gaps_pp": -4.119,
+          "se_pp_director_clustered": 0.788
+        },
+        "pre_onset": {
+          "diff_pp": 2.939,
+          "se_pp_director_clustered": 0.737
+        },
+        "post_onset": {
+          "diff_pp": 1.848,
+          "se_pp_director_clustered": 0.532
+        },
+        "did_onset": {
+          "diff_in_gaps_pp": -1.091,
+          "se_pp_director_clustered": 0.64
+        },
+        "n_directors": 15366,
+        "max_pairs_per_director": 830
+      },
+      "did_file_cohortFE_feedage": {
+        "pre_gap_pp": 5.801,
+        "se_pre_pp": 0.657,
+        "diff_in_gaps_pp": -2.982,
+        "se_pp": 0.714,
+        "t": -4.18,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "dst_feed_age (+ x post)",
+          "src_feed_age (+ x post)"
+        ]
+      },
+      "did_onset_cohortFE_feedage": {
+        "pre_gap_pp": 3.54,
+        "se_pre_pp": 0.617,
+        "diff_in_gaps_pp": -1.355,
+        "se_pp": 0.671,
+        "t": -2.02,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "dst_feed_age (+ x post)",
+          "src_feed_age (+ x post)"
+        ]
+      },
+      "did_file_cohortFE_feedage_dstsize": {
+        "pre_gap_pp": 2.705,
+        "se_pre_pp": 0.627,
+        "diff_in_gaps_pp": -1.673,
+        "se_pp": 0.804,
+        "t": -2.08,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "dst_feed_age (+ x post)",
+          "src_feed_age (+ x post)",
+          "dst_size (+ x post)"
+        ],
+        "n_rows": 39434
+      },
+      "did_onset_cohortFE_feedage_dstsize": {
+        "pre_gap_pp": 2.053,
+        "se_pre_pp": 0.639,
+        "diff_in_gaps_pp": -1.418,
+        "se_pp": 0.766,
+        "t": -1.85,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "dst_feed_age (+ x post)",
+          "src_feed_age (+ x post)",
+          "dst_size (+ x post)"
+        ],
+        "n_rows": 39434
+      },
+      "mean_dst_size_exposed_clean": [
+        7.18,
+        6.5
+      ],
+      "did_onset_cellFE_any": {
+        "pre_gap_pp": 2.704,
+        "se_pre_pp": 0.531,
+        "diff_in_gaps_pp": -1.672,
+        "se_pp": 0.604,
+        "t": -2.77,
+        "controls": [
+          "cell FE + cell x post FE"
+        ]
+      },
+      "did_file_cellFE_any": {
+        "pre_gap_pp": 4.473,
+        "se_pre_pp": 0.512,
+        "diff_in_gaps_pp": -3.346,
+        "se_pp": 0.667,
+        "t": -5.02,
+        "controls": [
+          "cell FE + cell x post FE"
+        ]
+      },
+      "did_onset_cellFE_recent": {
+        "pre_gap_pp": 2.539,
+        "se_pre_pp": 0.489,
+        "diff_in_gaps_pp": -1.495,
+        "se_pp": 0.573,
+        "t": -2.61,
+        "controls": [
+          "cell FE + cell x post FE"
+        ]
+      },
+      "did_file_cellFE_recent": {
+        "pre_gap_pp": 3.93,
+        "se_pre_pp": 0.494,
+        "diff_in_gaps_pp": -2.577,
+        "se_pp": 0.635,
+        "t": -4.06,
+        "controls": [
+          "cell FE + cell x post FE"
+        ]
+      },
+      "did_onset_cellFE_present": {
+        "pre_gap_pp": 2.093,
+        "se_pre_pp": 0.544,
+        "diff_in_gaps_pp": -0.694,
+        "se_pp": 0.651,
+        "t": -1.07,
+        "controls": [
+          "cell FE + cell x post FE"
+        ]
+      },
+      "did_file_cellFE_present": {
+        "pre_gap_pp": 1.328,
+        "se_pre_pp": 0.521,
+        "diff_in_gaps_pp": 0.333,
+        "se_pp": 0.683,
+        "t": 0.49,
+        "controls": [
+          "cell FE + cell x post FE"
+        ]
+      },
+      "did_onset_cohortFE_recent_dstsize": {
+        "pre_gap_pp": 1.666,
+        "se_pre_pp": 0.565,
+        "diff_in_gaps_pp": -1.116,
+        "se_pp": 0.658,
+        "t": -1.69,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "dst_feed_age (+ x post)",
+          "src_feed_age (+ x post)",
+          "dst_size (+ x post)"
+        ],
+        "n_rows": 39434
+      },
+      "adjusted_change_precision": {
+        "any": {
+          "upper95_two_sided_pp": 0.53,
+          "lower95_two_sided_pp": -1.99,
+          "mde80_two_sided_pp": 1.8
+        },
+        "recent": {
+          "upper95_two_sided_pp": 0.28,
+          "lower95_two_sided_pp": -2.09,
+          "mde80_two_sided_pp": 1.7
+        },
+        "recent_cells": {
+          "upper95_two_sided_pp": -0.37,
+          "lower95_two_sided_pp": -2.62,
+          "mde80_two_sided_pp": 1.61
+        },
+        "present": {
+          "upper95_two_sided_pp": 0.62,
+          "lower95_two_sided_pp": -2.01,
+          "mde80_two_sided_pp": 1.87
+        },
+        "present_at_filing": {
+          "upper95_two_sided_pp": 0.9,
+          "lower95_two_sided_pp": -1.45,
+          "mde80_two_sided_pp": 1.68
+        },
+        "present_expost": {
+          "upper95_two_sided_pp": -0.41,
+          "lower95_two_sided_pp": -2.83,
+          "mde80_two_sided_pp": 1.73
+        },
+        "max_upper95_pp": 0.9,
+        "mde80_range_pp": [
+          1.61,
+          1.87
+        ]
+      },
+      "did_file_severe_source": {
+        "pre_gap_pp": 1.54,
+        "post_change_clean_pp": -2.083,
+        "diff_in_gaps_pp": -0.268,
+        "se_pp": 1.119,
+        "t": -0.24,
+        "ci95_pp": [
+          -2.46,
+          1.92
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      }
+    },
+    "both_compustat_linked": {
+      "n_rows": 43717,
+      "pre_file": {
+        "exposed_rate": 0.2964,
+        "clean_rate": 0.2628,
+        "diff_pp": 3.362,
+        "se_pp": 0.59,
+        "t": 5.7,
+        "ci95_pp": [
+          2.21,
+          4.52
+        ],
+        "n_rows": 43717,
+        "n_exposed_rows": 30612
+      },
+      "post_file": {
+        "exposed_rate": 0.2624,
+        "clean_rate": 0.2758,
+        "diff_pp": -1.336,
+        "se_pp": 0.611,
+        "t": -2.19,
+        "ci95_pp": [
+          -2.53,
+          -0.14
+        ],
+        "n_rows": 43717,
+        "n_exposed_rows": 30612
+      },
+      "did_file": {
+        "pre_gap_pp": 3.362,
+        "post_change_clean_pp": 1.297,
+        "diff_in_gaps_pp": -4.698,
+        "se_pp": 0.759,
+        "t": -6.19,
+        "ci95_pp": [
+          -6.18,
+          -3.21
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "post_onset": {
+        "exposed_rate": 0.1803,
+        "clean_rate": 0.1757,
+        "diff_pp": 0.466,
+        "se_pp": 0.514,
+        "t": 0.91,
+        "ci95_pp": [
+          -0.54,
+          1.47
+        ],
+        "n_rows": 43717,
+        "n_exposed_rows": 30612
+      },
+      "did_onset": {
+        "pre_gap_pp": 1.249,
+        "post_change_clean_pp": -9.416,
+        "diff_in_gaps_pp": -0.782,
+        "se_pp": 0.686,
+        "t": -1.14,
+        "ci95_pp": [
+          -2.13,
+          0.56
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2623,
+        "clean_rate": 0.2804,
+        "diff_pp": -1.807,
+        "se_pp": 0.944,
+        "t": -1.91,
+        "ci95_pp": [
+          -3.66,
+          0.04
+        ],
+        "n_rows": 18269,
+        "n_exposed_rows": 11906
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1614,
+        "clean_rate": 0.1592,
+        "diff_pp": 0.223,
+        "se_pp": 0.729,
+        "t": 0.31,
+        "ci95_pp": [
+          -1.21,
+          1.65
+        ],
+        "n_rows": 18269,
+        "n_exposed_rows": 11906
+      }
+    },
+    "equal_window_formed_2008plus": {
+      "n_rows": 50747,
+      "pre_file": {
+        "exposed_rate": 0.2876,
+        "clean_rate": 0.2393,
+        "diff_pp": 4.831,
+        "se_pp": 0.675,
+        "t": 7.16,
+        "ci95_pp": [
+          3.51,
+          6.15
+        ],
+        "n_rows": 50747,
+        "n_exposed_rows": 34794
+      },
+      "post_file": {
+        "exposed_rate": 0.251,
+        "clean_rate": 0.2332,
+        "diff_pp": 1.78,
+        "se_pp": 0.693,
+        "t": 2.57,
+        "ci95_pp": [
+          0.42,
+          3.14
+        ],
+        "n_rows": 50747,
+        "n_exposed_rows": 34794
+      },
+      "did_file": {
+        "pre_gap_pp": 4.831,
+        "post_change_clean_pp": -0.602,
+        "diff_in_gaps_pp": -3.051,
+        "se_pp": 0.759,
+        "t": -4.02,
+        "ci95_pp": [
+          -4.54,
+          -1.56
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_file_cohortFE": {
+        "pre_gap_pp": 5.637,
+        "se_pre_pp": 0.657,
+        "diff_in_gaps_pp": -3.96,
+        "se_pp": 0.741,
+        "t": -5.34,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2794,
+        "clean_rate": 0.2483,
+        "diff_pp": 3.11,
+        "se_pp": 0.701,
+        "t": 4.44,
+        "ci95_pp": [
+          1.74,
+          4.48
+        ],
+        "n_rows": 50747,
+        "n_exposed_rows": 34794
+      },
+      "post_onset": {
+        "exposed_rate": 0.1784,
+        "clean_rate": 0.1578,
+        "diff_pp": 2.059,
+        "se_pp": 0.565,
+        "t": 3.64,
+        "ci95_pp": [
+          0.95,
+          3.17
+        ],
+        "n_rows": 50747,
+        "n_exposed_rows": 34794
+      },
+      "did_onset": {
+        "pre_gap_pp": 3.11,
+        "post_change_clean_pp": -9.052,
+        "diff_in_gaps_pp": -1.051,
+        "se_pp": 0.727,
+        "t": -1.45,
+        "ci95_pp": [
+          -2.48,
+          0.37
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2476,
+        "clean_rate": 0.2149,
+        "diff_pp": 3.271,
+        "se_pp": 1.105,
+        "t": 2.96,
+        "ci95_pp": [
+          1.11,
+          5.44
+        ],
+        "n_rows": 22002,
+        "n_exposed_rows": 13812
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1615,
+        "clean_rate": 0.135,
+        "diff_pp": 2.641,
+        "se_pp": 0.866,
+        "t": 3.05,
+        "ci95_pp": [
+          0.94,
+          4.34
+        ],
+        "n_rows": 22002,
+        "n_exposed_rows": 13812
+      }
+    },
+    "exposure_served_during_misstatement": {
+      "share_exposed_served": 0.2092,
+      "pre_file": {
+        "exposed_rate": 0.2805,
+        "clean_rate": 0.278,
+        "diff_pp": 0.246,
+        "se_pp": 0.6,
+        "t": 0.41,
+        "ci95_pp": [
+          -0.93,
+          1.42
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 11622
+      },
+      "post_file": {
+        "exposed_rate": 0.2669,
+        "clean_rate": 0.255,
+        "diff_pp": 1.187,
+        "se_pp": 0.606,
+        "t": 1.96,
+        "ci95_pp": [
+          -0.0,
+          2.38
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 11622
+      },
+      "did_file": {
+        "pre_gap_pp": 0.246,
+        "post_change_clean_pp": -2.301,
+        "diff_in_gaps_pp": 0.942,
+        "se_pp": 0.762,
+        "t": 1.24,
+        "ci95_pp": [
+          -0.55,
+          2.44
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2898,
+        "clean_rate": 0.2641,
+        "diff_pp": 2.57,
+        "se_pp": 0.615,
+        "t": 4.18,
+        "ci95_pp": [
+          1.37,
+          3.77
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 11622
+      },
+      "post_onset": {
+        "exposed_rate": 0.1822,
+        "clean_rate": 0.17,
+        "diff_pp": 1.215,
+        "se_pp": 0.513,
+        "t": 2.37,
+        "ci95_pp": [
+          0.21,
+          2.22
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 11622
+      },
+      "did_onset": {
+        "pre_gap_pp": 2.57,
+        "post_change_clean_pp": -9.409,
+        "diff_in_gaps_pp": -1.355,
+        "se_pp": 0.704,
+        "t": -1.92,
+        "ci95_pp": [
+          -2.73,
+          0.03
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2817,
+        "clean_rate": 0.2458,
+        "diff_pp": 3.593,
+        "se_pp": 0.999,
+        "t": 3.6,
+        "ci95_pp": [
+          1.63,
+          5.55
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 4867
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1732,
+        "clean_rate": 0.1495,
+        "diff_pp": 2.371,
+        "se_pp": 0.803,
+        "t": 2.95,
+        "ci95_pp": [
+          0.8,
+          3.94
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 4867
+      },
+      "life_plus1y_file": {
+        "exposed_rate": 0.3097,
+        "clean_rate": 0.2933,
+        "diff_pp": 1.637,
+        "se_pp": 0.611,
+        "t": 2.68,
+        "ci95_pp": [
+          0.44,
+          2.83
+        ],
+        "n_rows": 59334,
+        "n_exposed_rows": 12449
+      },
+      "life_plus1y_onset": {
+        "exposed_rate": 0.2119,
+        "clean_rate": 0.2012,
+        "diff_pp": 1.069,
+        "se_pp": 0.543,
+        "t": 1.97,
+        "ci95_pp": [
+          0.0,
+          2.13
+        ],
+        "n_rows": 59334,
+        "n_exposed_rows": 12449
+      },
+      "never_restated_pre_onset": {
+        "exposed_rate": 0.197,
+        "clean_rate": 0.157,
+        "diff_pp": 4.0,
+        "se_pp": 0.884,
+        "t": 4.52,
+        "ci95_pp": [
+          2.27,
+          5.73
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 4867
+      },
+      "never_restated_did_onset": {
+        "pre_gap_pp": 4.0,
+        "post_change_clean_pp": -0.755,
+        "diff_in_gaps_pp": -1.629,
+        "se_pp": 1.058,
+        "t": -1.54,
+        "ci95_pp": [
+          -3.7,
+          0.45
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      }
+    },
+    "exposure_recent_5y": {
+      "share_exposed5y": 0.3689,
+      "pre_file": {
+        "exposed_rate": 0.325,
+        "clean_rate": 0.2514,
+        "diff_pp": 7.357,
+        "se_pp": 0.591,
+        "t": 12.46,
+        "ci95_pp": [
+          6.2,
+          8.51
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 20496
+      },
+      "post_file": {
+        "exposed_rate": 0.2774,
+        "clean_rate": 0.2459,
+        "diff_pp": 3.146,
+        "se_pp": 0.573,
+        "t": 5.49,
+        "ci95_pp": [
+          2.02,
+          4.27
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 20496
+      },
+      "did_file": {
+        "pre_gap_pp": 7.357,
+        "post_change_clean_pp": -0.55,
+        "diff_in_gaps_pp": -4.211,
+        "se_pp": 0.715,
+        "t": -5.89,
+        "ci95_pp": [
+          -5.61,
+          -2.81
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2872,
+        "clean_rate": 0.2591,
+        "diff_pp": 2.806,
+        "se_pp": 0.559,
+        "t": 5.02,
+        "ci95_pp": [
+          1.71,
+          3.9
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 20496
+      },
+      "post_onset": {
+        "exposed_rate": 0.1962,
+        "clean_rate": 0.1587,
+        "diff_pp": 3.754,
+        "se_pp": 0.495,
+        "t": 7.58,
+        "ci95_pp": [
+          2.78,
+          4.72
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 20496
+      },
+      "did_onset": {
+        "pre_gap_pp": 2.806,
+        "post_change_clean_pp": -10.042,
+        "diff_in_gaps_pp": 0.948,
+        "se_pp": 0.632,
+        "t": 1.5,
+        "ci95_pp": [
+          -0.29,
+          2.19
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_pre_onset": {
+        "exposed_rate": 0.1773,
+        "clean_rate": 0.1587,
+        "diff_pp": 1.858,
+        "se_pp": 0.751,
+        "t": 2.47,
+        "ci95_pp": [
+          0.39,
+          3.33
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 8264
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1795,
+        "clean_rate": 0.1415,
+        "diff_pp": 3.791,
+        "se_pp": 0.722,
+        "t": 5.25,
+        "ci95_pp": [
+          2.38,
+          5.21
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 8264
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2769,
+        "clean_rate": 0.2408,
+        "diff_pp": 3.604,
+        "se_pp": 0.889,
+        "t": 4.06,
+        "ci95_pp": [
+          1.86,
+          5.35
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 8264
+      },
+      "never_restated_did_onset": {
+        "pre_gap_pp": 1.858,
+        "post_change_clean_pp": -1.716,
+        "diff_in_gaps_pp": 1.934,
+        "se_pp": 0.91,
+        "t": 2.13,
+        "ci95_pp": [
+          0.15,
+          3.72
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_did_onset_cohortFE": {
+        "pre_gap_pp": 2.54,
+        "se_pre_pp": 0.697,
+        "diff_in_gaps_pp": 0.062,
+        "se_pp": 0.862,
+        "t": 0.07,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      }
+    },
+    "exposure_present_expost": {
+      "share": 0.2792,
+      "pre_file": {
+        "exposed_rate": 0.2868,
+        "clean_rate": 0.2754,
+        "diff_pp": 1.139,
+        "se_pp": 0.553,
+        "t": 2.06,
+        "ci95_pp": [
+          0.06,
+          2.22
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 15514
+      },
+      "post_file": {
+        "exposed_rate": 0.2854,
+        "clean_rate": 0.2467,
+        "diff_pp": 3.871,
+        "se_pp": 0.573,
+        "t": 6.75,
+        "ci95_pp": [
+          2.75,
+          4.99
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 15514
+      },
+      "did_file": {
+        "pre_gap_pp": 1.139,
+        "post_change_clean_pp": -2.867,
+        "diff_in_gaps_pp": 2.732,
+        "se_pp": 0.718,
+        "t": 3.8,
+        "ci95_pp": [
+          1.32,
+          4.14
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2991,
+        "clean_rate": 0.258,
+        "diff_pp": 4.118,
+        "se_pp": 0.562,
+        "t": 7.32,
+        "ci95_pp": [
+          3.02,
+          5.22
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 15514
+      },
+      "post_onset": {
+        "exposed_rate": 0.1883,
+        "clean_rate": 0.1664,
+        "diff_pp": 2.192,
+        "se_pp": 0.474,
+        "t": 4.62,
+        "ci95_pp": [
+          1.26,
+          3.12
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 15514
+      },
+      "did_onset": {
+        "pre_gap_pp": 4.118,
+        "post_change_clean_pp": -9.155,
+        "diff_in_gaps_pp": -1.925,
+        "se_pp": 0.651,
+        "t": -2.96,
+        "ci95_pp": [
+          -3.2,
+          -0.65
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1799,
+        "clean_rate": 0.1448,
+        "diff_pp": 3.515,
+        "se_pp": 0.727,
+        "t": 4.84,
+        "ci95_pp": [
+          2.09,
+          4.94
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 6619
+      },
+      "never_restated_pre_onset": {
+        "exposed_rate": 0.2142,
+        "clean_rate": 0.147,
+        "diff_pp": 6.726,
+        "se_pp": 0.835,
+        "t": 8.05,
+        "ci95_pp": [
+          5.09,
+          8.36
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 6619
+      }
+    },
+    "exposure_present_at_filing": {
+      "share": 0.2923,
+      "pre_file": {
+        "exposed_rate": 0.304,
+        "clean_rate": 0.2681,
+        "diff_pp": 3.589,
+        "se_pp": 0.553,
+        "t": 6.49,
+        "ci95_pp": [
+          2.5,
+          4.67
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 16239
+      },
+      "post_file": {
+        "exposed_rate": 0.2708,
+        "clean_rate": 0.252,
+        "diff_pp": 1.881,
+        "se_pp": 0.537,
+        "t": 3.51,
+        "ci95_pp": [
+          0.83,
+          2.93
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 16239
+      },
+      "did_file": {
+        "pre_gap_pp": 3.589,
+        "post_change_clean_pp": -1.605,
+        "diff_in_gaps_pp": -1.708,
+        "se_pp": 0.689,
+        "t": -2.48,
+        "ci95_pp": [
+          -3.06,
+          -0.36
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.287,
+        "clean_rate": 0.2622,
+        "diff_pp": 2.472,
+        "se_pp": 0.551,
+        "t": 4.49,
+        "ci95_pp": [
+          1.39,
+          3.55
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 16239
+      },
+      "post_onset": {
+        "exposed_rate": 0.1889,
+        "clean_rate": 0.1658,
+        "diff_pp": 2.306,
+        "se_pp": 0.45,
+        "t": 5.13,
+        "ci95_pp": [
+          1.42,
+          3.19
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 16239
+      },
+      "did_onset": {
+        "pre_gap_pp": 2.472,
+        "post_change_clean_pp": -9.644,
+        "diff_in_gaps_pp": -0.165,
+        "se_pp": 0.623,
+        "t": -0.27,
+        "ci95_pp": [
+          -1.39,
+          1.05
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_pre_onset": {
+        "exposed_rate": 0.192,
+        "clean_rate": 0.155,
+        "diff_pp": 3.699,
+        "se_pp": 0.788,
+        "t": 4.69,
+        "ci95_pp": [
+          2.15,
+          5.24
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 6663
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1744,
+        "clean_rate": 0.1467,
+        "diff_pp": 2.767,
+        "se_pp": 0.717,
+        "t": 3.86,
+        "ci95_pp": [
+          1.36,
+          4.17
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 6663
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2801,
+        "clean_rate": 0.2428,
+        "diff_pp": 3.723,
+        "se_pp": 0.904,
+        "t": 4.12,
+        "ci95_pp": [
+          1.95,
+          5.5
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 6663
+      },
+      "never_restated_did_onset": {
+        "pre_gap_pp": 3.699,
+        "post_change_clean_pp": -0.824,
+        "diff_in_gaps_pp": -0.932,
+        "se_pp": 0.939,
+        "t": -0.99,
+        "ci95_pp": [
+          -2.77,
+          0.91
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      }
+    },
+    "observable_pre_window_both_firms_3y_in_feed": {
+      "n_rows": 30346,
+      "share_rows": 0.5462,
+      "mean_dst_feed_age_exposed": 6.09,
+      "mean_dst_feed_age_clean": 4.76,
+      "pre_file": {
+        "exposed_rate": 0.3128,
+        "clean_rate": 0.2611,
+        "diff_pp": 5.17,
+        "se_pp": 0.975,
+        "t": 5.3,
+        "ci95_pp": [
+          3.26,
+          7.08
+        ],
+        "n_rows": 30346,
+        "n_exposed_rows": 22497
+      },
+      "post_file": {
+        "exposed_rate": 0.2225,
+        "clean_rate": 0.1977,
+        "diff_pp": 2.474,
+        "se_pp": 0.864,
+        "t": 2.86,
+        "ci95_pp": [
+          0.78,
+          4.17
+        ],
+        "n_rows": 30346,
+        "n_exposed_rows": 22497
+      },
+      "did_file": {
+        "pre_gap_pp": 5.17,
+        "post_change_clean_pp": -6.332,
+        "diff_in_gaps_pp": -2.696,
+        "se_pp": 0.961,
+        "t": -2.81,
+        "ci95_pp": [
+          -4.58,
+          -0.81
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2556,
+        "clean_rate": 0.2131,
+        "diff_pp": 4.244,
+        "se_pp": 0.845,
+        "t": 5.02,
+        "ci95_pp": [
+          2.59,
+          5.9
+        ],
+        "n_rows": 30346,
+        "n_exposed_rows": 22497
+      },
+      "post_onset": {
+        "exposed_rate": 0.175,
+        "clean_rate": 0.1553,
+        "diff_pp": 1.974,
+        "se_pp": 0.791,
+        "t": 2.49,
+        "ci95_pp": [
+          0.42,
+          3.52
+        ],
+        "n_rows": 30346,
+        "n_exposed_rows": 22497
+      },
+      "did_onset": {
+        "pre_gap_pp": 4.244,
+        "post_change_clean_pp": -5.784,
+        "diff_in_gaps_pp": -2.27,
+        "se_pp": 0.898,
+        "t": -2.53,
+        "ci95_pp": [
+          -4.03,
+          -0.51
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1317,
+        "clean_rate": 0.1059,
+        "diff_pp": 2.575,
+        "se_pp": 1.661,
+        "t": 1.55,
+        "ci95_pp": [
+          -0.68,
+          5.83
+        ],
+        "n_rows": 8097,
+        "n_exposed_rows": 5331
+      }
+    },
+    "board_refresh_test": {
+      "share_dst_filed_12m_before": 0.1314,
+      "exposed_share_if_dst_filed_12m_before": 0.7065,
+      "exposed_share_otherwise": 0.6581,
+      "diff_pp": 4.844,
+      "se_pp": 0.861,
+      "recent_exposed_share_if_dst_filed_12m_before": 0.424,
+      "recent_exposed_share_otherwise": 0.3606,
+      "recent_diff_pp": 6.336,
+      "recent_se_pp": 0.856,
+      "any_diff_pp_yearFE": 5.561,
+      "any_se_pp_yearFE": 0.766,
+      "recent_diff_pp_yearFE": 4.839,
+      "recent_se_pp_yearFE": 0.767
+    },
+    "clean_destinations_no_history": {
+      "n_rows": 21129,
+      "share_of_rows": 0.3803,
+      "exposed": {
+        "n_exposed": 12562,
+        "post_file": {
+          "exposed_rate": 0.1247,
+          "clean_rate": 0.1259,
+          "diff_pp": -0.121,
+          "se_pp": 0.761,
+          "t": -0.16,
+          "ci95_pp": [
+            -1.61,
+            1.37
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 12562
+        },
+        "post_onset": {
+          "exposed_rate": 0.1356,
+          "clean_rate": 0.1244,
+          "diff_pp": 1.122,
+          "se_pp": 0.784,
+          "t": 1.43,
+          "ci95_pp": [
+            -0.42,
+            2.66
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 12562
+        },
+        "post_severe": {
+          "exposed_rate": 0.0072,
+          "clean_rate": 0.0064,
+          "diff_pp": 0.082,
+          "se_pp": 0.155,
+          "t": 0.53,
+          "ci95_pp": [
+            -0.22,
+            0.39
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 12562
+        },
+        "post_onset_yearFE": {
+          "diff_pp": 1.844,
+          "se_pp": 0.708,
+          "t": 2.6
+        },
+        "post_file_yearFE": {
+          "diff_pp": 1.805,
+          "se_pp": 0.653,
+          "t": 2.76
+        }
+      },
+      "exposed5y": {
+        "n_exposed": 6938,
+        "post_file": {
+          "exposed_rate": 0.1453,
+          "clean_rate": 0.1154,
+          "diff_pp": 2.986,
+          "se_pp": 0.706,
+          "t": 4.23,
+          "ci95_pp": [
+            1.6,
+            4.37
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 6938
+        },
+        "post_onset": {
+          "exposed_rate": 0.1521,
+          "clean_rate": 0.1209,
+          "diff_pp": 3.121,
+          "se_pp": 0.72,
+          "t": 4.34,
+          "ci95_pp": [
+            1.71,
+            4.53
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 6938
+        },
+        "post_severe": {
+          "exposed_rate": 0.0088,
+          "clean_rate": 0.006,
+          "diff_pp": 0.28,
+          "se_pp": 0.144,
+          "t": 1.95,
+          "ci95_pp": [
+            -0.0,
+            0.56
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 6938
+        },
+        "post_onset_yearFE": {
+          "diff_pp": 2.049,
+          "se_pp": 0.706,
+          "t": 2.9
+        },
+        "post_file_yearFE": {
+          "diff_pp": 1.949,
+          "se_pp": 0.681,
+          "t": 2.86
+        }
+      },
+      "exposed_served": {
+        "n_exposed": 4000,
+        "post_file": {
+          "exposed_rate": 0.1325,
+          "clean_rate": 0.1235,
+          "diff_pp": 0.897,
+          "se_pp": 0.801,
+          "t": 1.12,
+          "ci95_pp": [
+            -0.67,
+            2.47
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 4000
+        },
+        "post_onset": {
+          "exposed_rate": 0.1432,
+          "clean_rate": 0.1283,
+          "diff_pp": 1.499,
+          "se_pp": 0.798,
+          "t": 1.88,
+          "ci95_pp": [
+            -0.06,
+            3.06
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 4000
+        },
+        "post_severe": {
+          "exposed_rate": 0.0083,
+          "clean_rate": 0.0066,
+          "diff_pp": 0.165,
+          "se_pp": 0.216,
+          "t": 0.77,
+          "ci95_pp": [
+            -0.26,
+            0.59
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 4000
+        },
+        "post_onset_yearFE": {
+          "diff_pp": 2.377,
+          "se_pp": 0.734,
+          "t": 3.24
+        },
+        "post_file_yearFE": {
+          "diff_pp": 2.682,
+          "se_pp": 0.742,
+          "t": 3.61
+        }
+      },
+      "exposed_present_at_filing": {
+        "n_exposed": 5498,
+        "post_file": {
+          "exposed_rate": 0.1342,
+          "clean_rate": 0.1221,
+          "diff_pp": 1.217,
+          "se_pp": 0.714,
+          "t": 1.7,
+          "ci95_pp": [
+            -0.18,
+            2.62
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 5498
+        },
+        "post_onset": {
+          "exposed_rate": 0.1437,
+          "clean_rate": 0.1267,
+          "diff_pp": 1.702,
+          "se_pp": 0.711,
+          "t": 2.39,
+          "ci95_pp": [
+            0.31,
+            3.1
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 5498
+        },
+        "post_severe": {
+          "exposed_rate": 0.0084,
+          "clean_rate": 0.0064,
+          "diff_pp": 0.197,
+          "se_pp": 0.19,
+          "t": 1.03,
+          "ci95_pp": [
+            -0.18,
+            0.57
+          ],
+          "n_rows": 21129,
+          "n_exposed_rows": 5498
+        },
+        "post_onset_yearFE": {
+          "diff_pp": 1.98,
+          "se_pp": 0.663,
+          "t": 2.99
+        },
+        "post_file_yearFE": {
+          "diff_pp": 2.27,
+          "se_pp": 0.657,
+          "t": 3.46
+        }
+      }
+    },
+    "never_restated_yearFE": {
+      "post_onset_yearFE_exposed": {
+        "diff_pp": 2.747,
+        "se_pp": 0.742,
+        "t": 3.7
+      },
+      "post_onset_yearFE_exposed5y": {
+        "diff_pp": 2.602,
+        "se_pp": 0.714,
+        "t": 3.64
+      },
+      "post_onset_yearFE_exposed_served": {
+        "diff_pp": 3.248,
+        "se_pp": 0.724,
+        "t": 4.48
+      },
+      "post_onset_yearFE_exposed_present_at_filing": {
+        "diff_pp": 2.974,
+        "se_pp": 0.664,
+        "t": 4.48
+      }
+    },
+    "blank_check_flag": {
+      "ciks_fetched": 21427,
+      "ciks_fetched_ok": 21427,
+      "n_blank_check_ciks": 1852,
+      "share_pairs_with_blank_check_firm": 0.0702,
+      "share_restatement_filings_2020_2023_by_blank_check": 0.3086
+    },
+    "excluding_blank_check_firms": {
+      "n_rows": 51658,
+      "pre_file": {
+        "exposed_rate": 0.2922,
+        "clean_rate": 0.2466,
+        "diff_pp": 4.563,
+        "se_pp": 0.678,
+        "t": 6.73,
+        "ci95_pp": [
+          3.23,
+          5.89
+        ],
+        "n_rows": 51658,
+        "n_exposed_rows": 34521
+      },
+      "post_file": {
+        "exposed_rate": 0.2478,
+        "clean_rate": 0.2398,
+        "diff_pp": 0.802,
+        "se_pp": 0.678,
+        "t": 1.18,
+        "ci95_pp": [
+          -0.53,
+          2.13
+        ],
+        "n_rows": 51658,
+        "n_exposed_rows": 34521
+      },
+      "did_file": {
+        "pre_gap_pp": 4.563,
+        "post_change_clean_pp": -0.677,
+        "diff_in_gaps_pp": -3.761,
+        "se_pp": 0.764,
+        "t": -4.92,
+        "ci95_pp": [
+          -5.26,
+          -2.26
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_file_cohortFE": {
+        "pre_gap_pp": 5.965,
+        "se_pre_pp": 0.655,
+        "diff_in_gaps_pp": -3.825,
+        "se_pp": 0.699,
+        "t": -5.47,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2627,
+        "clean_rate": 0.2325,
+        "diff_pp": 3.017,
+        "se_pp": 0.658,
+        "t": 4.58,
+        "ci95_pp": [
+          1.73,
+          4.31
+        ],
+        "n_rows": 51658,
+        "n_exposed_rows": 34521
+      },
+      "post_onset": {
+        "exposed_rate": 0.1784,
+        "clean_rate": 0.1601,
+        "diff_pp": 1.838,
+        "se_pp": 0.558,
+        "t": 3.3,
+        "ci95_pp": [
+          0.75,
+          2.93
+        ],
+        "n_rows": 51658,
+        "n_exposed_rows": 34521
+      },
+      "did_onset": {
+        "pre_gap_pp": 3.017,
+        "post_change_clean_pp": -7.242,
+        "diff_in_gaps_pp": -1.179,
+        "se_pp": 0.684,
+        "t": -1.72,
+        "ci95_pp": [
+          -2.52,
+          0.16
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.234,
+        "clean_rate": 0.2191,
+        "diff_pp": 1.488,
+        "se_pp": 1.008,
+        "t": 1.48,
+        "ci95_pp": [
+          -0.49,
+          3.46
+        ],
+        "n_rows": 22545,
+        "n_exposed_rows": 13571
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1611,
+        "clean_rate": 0.141,
+        "diff_pp": 2.012,
+        "se_pp": 0.826,
+        "t": 2.44,
+        "ci95_pp": [
+          0.39,
+          3.63
+        ],
+        "n_rows": 22545,
+        "n_exposed_rows": 13571
+      },
+      "life_plus1y_file": {
+        "exposed_rate": 0.2956,
+        "clean_rate": 0.2719,
+        "diff_pp": 2.37,
+        "se_pp": 0.707,
+        "t": 3.35,
+        "ci95_pp": [
+          0.99,
+          3.76
+        ],
+        "n_rows": 54745,
+        "n_exposed_rows": 36605
+      },
+      "recent5y_did_onset": {
+        "pre_gap_pp": 3.49,
+        "post_change_clean_pp": -8.229,
+        "diff_in_gaps_pp": 0.536,
+        "se_pp": 0.635,
+        "t": 0.84,
+        "ci95_pp": [
+          -0.71,
+          1.78
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "recent5y_post_onset": {
+        "exposed_rate": 0.1976,
+        "clean_rate": 0.1574,
+        "diff_pp": 4.025,
+        "se_pp": 0.517,
+        "t": 7.78,
+        "ci95_pp": [
+          3.01,
+          5.04
+        ],
+        "n_rows": 51658,
+        "n_exposed_rows": 19224
+      },
+      "recent5y_pre_onset": {
+        "exposed_rate": 0.2746,
+        "clean_rate": 0.2397,
+        "diff_pp": 3.49,
+        "se_pp": 0.562,
+        "t": 6.21,
+        "ci95_pp": [
+          2.39,
+          4.59
+        ],
+        "n_rows": 51658,
+        "n_exposed_rows": 19224
+      },
+      "clean_post_onset": {
+        "exposed_rate": 0.1332,
+        "clean_rate": 0.1214,
+        "diff_pp": 1.173,
+        "se_pp": 0.809,
+        "t": 1.45,
+        "ci95_pp": [
+          -0.41,
+          2.76
+        ],
+        "n_rows": 19708,
+        "n_exposed_rows": 11745
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.1511,
+        "clean_rate": 0.1174,
+        "diff_pp": 3.371,
+        "se_pp": 0.746,
+        "t": 4.52,
+        "ci95_pp": [
+          1.91,
+          4.83
+        ],
+        "n_rows": 19708,
+        "n_exposed_rows": 6460
+      }
+    },
+    "common_name_sensitivity": {
+      "surname_shared_by_at_most_150_names": {
+        "n_rows": 50259,
+        "share_rows_kept": 0.9046,
+        "pre_file": {
+          "exposed_rate": 0.2961,
+          "clean_rate": 0.246,
+          "diff_pp": 5.009,
+          "se_pp": 0.687,
+          "t": 7.29,
+          "ci95_pp": [
+            3.66,
+            6.36
+          ],
+          "n_rows": 50259,
+          "n_exposed_rows": 33286
+        },
+        "post_file": {
+          "exposed_rate": 0.2586,
+          "clean_rate": 0.2512,
+          "diff_pp": 0.747,
+          "se_pp": 0.721,
+          "t": 1.04,
+          "ci95_pp": [
+            -0.67,
+            2.16
+          ],
+          "n_rows": 50259,
+          "n_exposed_rows": 33286
+        },
+        "did_file": {
+          "pre_gap_pp": 5.009,
+          "post_change_clean_pp": 0.518,
+          "diff_in_gaps_pp": -4.262,
+          "se_pp": 0.818,
+          "t": -5.21,
+          "ci95_pp": [
+            -5.86,
+            -2.66
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "pre_onset": {
+          "exposed_rate": 0.2785,
+          "clean_rate": 0.2496,
+          "diff_pp": 2.886,
+          "se_pp": 0.703,
+          "t": 4.11,
+          "ci95_pp": [
+            1.51,
+            4.26
+          ],
+          "n_rows": 50259,
+          "n_exposed_rows": 33286
+        },
+        "post_onset": {
+          "exposed_rate": 0.1776,
+          "clean_rate": 0.1553,
+          "diff_pp": 2.228,
+          "se_pp": 0.562,
+          "t": 3.97,
+          "ci95_pp": [
+            1.13,
+            3.33
+          ],
+          "n_rows": 50259,
+          "n_exposed_rows": 33286
+        },
+        "did_onset": {
+          "pre_gap_pp": 2.886,
+          "post_change_clean_pp": -9.433,
+          "diff_in_gaps_pp": -0.659,
+          "se_pp": 0.731,
+          "t": -0.9,
+          "ci95_pp": [
+            -2.09,
+            0.77
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "clean_destinations_post_onset": {
+          "exposed_rate": 0.1359,
+          "clean_rate": 0.1217,
+          "diff_pp": 1.42,
+          "se_pp": 0.835,
+          "t": 1.7,
+          "ci95_pp": [
+            -0.22,
+            3.06
+          ],
+          "n_rows": 19117,
+          "n_exposed_rows": 11240
+        },
+        "clean_destinations_post_onset_recent5y": {
+          "exposed_rate": 0.1532,
+          "clean_rate": 0.1188,
+          "diff_pp": 3.445,
+          "se_pp": 0.772,
+          "t": 4.46,
+          "ci95_pp": [
+            1.93,
+            4.96
+          ],
+          "n_rows": 19117,
+          "n_exposed_rows": 6278
+        }
+      },
+      "surname_shared_by_at_most_50_names": {
+        "n_rows": 41185,
+        "share_rows_kept": 0.7413,
+        "pre_file": {
+          "exposed_rate": 0.2975,
+          "clean_rate": 0.2431,
+          "diff_pp": 5.442,
+          "se_pp": 0.716,
+          "t": 7.6,
+          "ci95_pp": [
+            4.04,
+            6.85
+          ],
+          "n_rows": 41185,
+          "n_exposed_rows": 27228
+        },
+        "post_file": {
+          "exposed_rate": 0.2568,
+          "clean_rate": 0.2513,
+          "diff_pp": 0.549,
+          "se_pp": 0.764,
+          "t": 0.72,
+          "ci95_pp": [
+            -0.95,
+            2.05
+          ],
+          "n_rows": 41185,
+          "n_exposed_rows": 27228
+        },
+        "did_file": {
+          "pre_gap_pp": 5.442,
+          "post_change_clean_pp": 0.824,
+          "diff_in_gaps_pp": -4.893,
+          "se_pp": 0.906,
+          "t": -5.4,
+          "ci95_pp": [
+            -6.67,
+            -3.12
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "pre_onset": {
+          "exposed_rate": 0.2788,
+          "clean_rate": 0.2512,
+          "diff_pp": 2.759,
+          "se_pp": 0.731,
+          "t": 3.78,
+          "ci95_pp": [
+            1.33,
+            4.19
+          ],
+          "n_rows": 41185,
+          "n_exposed_rows": 27228
+        },
+        "post_onset": {
+          "exposed_rate": 0.1761,
+          "clean_rate": 0.153,
+          "diff_pp": 2.317,
+          "se_pp": 0.584,
+          "t": 3.96,
+          "ci95_pp": [
+            1.17,
+            3.46
+          ],
+          "n_rows": 41185,
+          "n_exposed_rows": 27228
+        },
+        "did_onset": {
+          "pre_gap_pp": 2.759,
+          "post_change_clean_pp": -9.823,
+          "diff_in_gaps_pp": -0.442,
+          "se_pp": 0.776,
+          "t": -0.57,
+          "ci95_pp": [
+            -1.96,
+            1.08
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "clean_destinations_post_onset": {
+          "exposed_rate": 0.1345,
+          "clean_rate": 0.1214,
+          "diff_pp": 1.308,
+          "se_pp": 0.818,
+          "t": 1.6,
+          "ci95_pp": [
+            -0.3,
+            2.91
+          ],
+          "n_rows": 15707,
+          "n_exposed_rows": 9207
+        },
+        "clean_destinations_post_onset_recent5y": {
+          "exposed_rate": 0.1493,
+          "clean_rate": 0.119,
+          "diff_pp": 3.035,
+          "se_pp": 0.803,
+          "t": 3.78,
+          "ci95_pp": [
+            1.46,
+            4.61
+          ],
+          "n_rows": 15707,
+          "n_exposed_rows": 5217
+        }
+      }
+    },
+    "artifact_flags": {
+      "n_family_ciks": 1503,
+      "n_shell_ciks": 2000,
+      "share_pairs_flagged": 0.2637,
+      "share_flagged_among_high_seat_directors": 0.401,
+      "share_flagged_among_other_directors": 0.1811
+    },
+    "artifacts_removed_all_directors": {
+      "n_rows": 40904,
+      "pre_file": {
+        "exposed_rate": 0.3017,
+        "clean_rate": 0.2677,
+        "diff_pp": 3.4,
+        "se_pp": 0.654,
+        "t": 5.2,
+        "ci95_pp": [
+          2.12,
+          4.68
+        ],
+        "n_rows": 40904,
+        "n_exposed_rows": 28472
+      },
+      "post_file": {
+        "exposed_rate": 0.2548,
+        "clean_rate": 0.2634,
+        "diff_pp": -0.866,
+        "se_pp": 0.644,
+        "t": -1.34,
+        "ci95_pp": [
+          -2.13,
+          0.4
+        ],
+        "n_rows": 40904,
+        "n_exposed_rows": 28472
+      },
+      "did_file": {
+        "pre_gap_pp": 3.4,
+        "post_change_clean_pp": -0.426,
+        "diff_in_gaps_pp": -4.266,
+        "se_pp": 0.811,
+        "t": -5.26,
+        "ci95_pp": [
+          -5.86,
+          -2.68
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2688,
+        "clean_rate": 0.2572,
+        "diff_pp": 1.155,
+        "se_pp": 0.627,
+        "t": 1.84,
+        "ci95_pp": [
+          -0.07,
+          2.38
+        ],
+        "n_rows": 40904,
+        "n_exposed_rows": 28472
+      },
+      "post_onset": {
+        "exposed_rate": 0.1813,
+        "clean_rate": 0.1708,
+        "diff_pp": 1.042,
+        "se_pp": 0.545,
+        "t": 1.91,
+        "ci95_pp": [
+          -0.03,
+          2.11
+        ],
+        "n_rows": 40904,
+        "n_exposed_rows": 28472
+      },
+      "did_onset": {
+        "pre_gap_pp": 1.155,
+        "post_change_clean_pp": -8.639,
+        "diff_in_gaps_pp": -0.113,
+        "se_pp": 0.726,
+        "t": -0.16,
+        "ci95_pp": [
+          -1.54,
+          1.31
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2463,
+        "clean_rate": 0.2544,
+        "diff_pp": -0.81,
+        "se_pp": 0.981,
+        "t": -0.83,
+        "ci95_pp": [
+          -2.73,
+          1.11
+        ],
+        "n_rows": 16752,
+        "n_exposed_rows": 10766
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1669,
+        "clean_rate": 0.157,
+        "diff_pp": 0.988,
+        "se_pp": 0.824,
+        "t": 1.2,
+        "ci95_pp": [
+          -0.63,
+          2.6
+        ],
+        "n_rows": 16752,
+        "n_exposed_rows": 10766
+      },
+      "clean_post_onset": {
+        "exposed_rate": 0.1378,
+        "clean_rate": 0.136,
+        "diff_pp": 0.174,
+        "se_pp": 0.803,
+        "t": 0.22,
+        "ci95_pp": [
+          -1.4,
+          1.75
+        ],
+        "n_rows": 14410,
+        "n_exposed_rows": 9234
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.1557,
+        "clean_rate": 0.1269,
+        "diff_pp": 2.879,
+        "se_pp": 0.845,
+        "t": 3.41,
+        "ci95_pp": [
+          1.22,
+          4.53
+        ],
+        "n_rows": 14410,
+        "n_exposed_rows": 5126
+      },
+      "life_plus1y_file": {
+        "exposed_rate": 0.3017,
+        "clean_rate": 0.295,
+        "diff_pp": 0.667,
+        "se_pp": 0.655,
+        "t": 1.02,
+        "ci95_pp": [
+          -0.62,
+          1.95
+        ],
+        "n_rows": 43493,
+        "n_exposed_rows": 30217
+      }
+    },
+    "high_seat_directors_only": {
+      "n_rows": 20876,
+      "pre_file": {
+        "exposed_rate": 0.287,
+        "clean_rate": 0.2358,
+        "diff_pp": 5.125,
+        "se_pp": 1.242,
+        "t": 4.13,
+        "ci95_pp": [
+          2.69,
+          7.56
+        ],
+        "n_rows": 20876,
+        "n_exposed_rows": 13250
+      },
+      "post_file": {
+        "exposed_rate": 0.2585,
+        "clean_rate": 0.2271,
+        "diff_pp": 3.137,
+        "se_pp": 1.248,
+        "t": 2.51,
+        "ci95_pp": [
+          0.69,
+          5.58
+        ],
+        "n_rows": 20876,
+        "n_exposed_rows": 13250
+      },
+      "did_file": {
+        "pre_gap_pp": 5.125,
+        "post_change_clean_pp": -0.865,
+        "diff_in_gaps_pp": -1.987,
+        "se_pp": 1.361,
+        "t": -1.46,
+        "ci95_pp": [
+          -4.65,
+          0.68
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2836,
+        "clean_rate": 0.229,
+        "diff_pp": 5.467,
+        "se_pp": 1.235,
+        "t": 4.43,
+        "ci95_pp": [
+          3.05,
+          7.89
+        ],
+        "n_rows": 20876,
+        "n_exposed_rows": 13250
+      },
+      "post_onset": {
+        "exposed_rate": 0.1778,
+        "clean_rate": 0.1467,
+        "diff_pp": 3.108,
+        "se_pp": 0.963,
+        "t": 3.23,
+        "ci95_pp": [
+          1.22,
+          4.99
+        ],
+        "n_rows": 20876,
+        "n_exposed_rows": 13250
+      },
+      "did_onset": {
+        "pre_gap_pp": 5.467,
+        "post_change_clean_pp": -8.222,
+        "diff_in_gaps_pp": -2.359,
+        "se_pp": 1.249,
+        "t": -1.89,
+        "ci95_pp": [
+          -4.81,
+          0.09
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2599,
+        "clean_rate": 0.2033,
+        "diff_pp": 5.66,
+        "se_pp": 1.777,
+        "t": 3.19,
+        "ci95_pp": [
+          2.18,
+          9.14
+        ],
+        "n_rows": 9892,
+        "n_exposed_rows": 5583
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1655,
+        "clean_rate": 0.1251,
+        "diff_pp": 4.042,
+        "se_pp": 1.401,
+        "t": 2.88,
+        "ci95_pp": [
+          1.29,
+          6.79
+        ],
+        "n_rows": 9892,
+        "n_exposed_rows": 5583
+      },
+      "clean_post_onset": {
+        "exposed_rate": 0.1327,
+        "clean_rate": 0.1055,
+        "diff_pp": 2.718,
+        "se_pp": 1.395,
+        "t": 1.95,
+        "ci95_pp": [
+          -0.02,
+          5.45
+        ],
+        "n_rows": 8491,
+        "n_exposed_rows": 4672
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.1524,
+        "clean_rate": 0.1065,
+        "diff_pp": 4.59,
+        "se_pp": 1.318,
+        "t": 3.48,
+        "ci95_pp": [
+          2.01,
+          7.17
+        ],
+        "n_rows": 8491,
+        "n_exposed_rows": 2578
+      },
+      "life_plus1y_file": null
+    },
+    "high_seat_directors_only_artifacts_removed": {
+      "n_rows": 12505,
+      "pre_file": {
+        "exposed_rate": 0.3009,
+        "clean_rate": 0.283,
+        "diff_pp": 1.79,
+        "se_pp": 1.309,
+        "t": 1.37,
+        "ci95_pp": [
+          -0.77,
+          4.35
+        ],
+        "n_rows": 12505,
+        "n_exposed_rows": 8724
+      },
+      "post_file": {
+        "exposed_rate": 0.2644,
+        "clean_rate": 0.2679,
+        "diff_pp": -0.348,
+        "se_pp": 1.286,
+        "t": -0.27,
+        "ci95_pp": [
+          -2.87,
+          2.17
+        ],
+        "n_rows": 12505,
+        "n_exposed_rows": 8724
+      },
+      "did_file": {
+        "pre_gap_pp": 1.79,
+        "post_change_clean_pp": -1.508,
+        "diff_in_gaps_pp": -2.138,
+        "se_pp": 1.561,
+        "t": -1.37,
+        "ci95_pp": [
+          -5.2,
+          0.92
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2867,
+        "clean_rate": 0.2759,
+        "diff_pp": 1.083,
+        "se_pp": 1.255,
+        "t": 0.86,
+        "ci95_pp": [
+          -1.38,
+          3.54
+        ],
+        "n_rows": 12505,
+        "n_exposed_rows": 8724
+      },
+      "post_onset": {
+        "exposed_rate": 0.1815,
+        "clean_rate": 0.1669,
+        "diff_pp": 1.457,
+        "se_pp": 1.0,
+        "t": 1.46,
+        "ci95_pp": [
+          -0.5,
+          3.42
+        ],
+        "n_rows": 12505,
+        "n_exposed_rows": 8724
+      },
+      "did_onset": {
+        "pre_gap_pp": 1.083,
+        "post_change_clean_pp": -10.897,
+        "diff_in_gaps_pp": 0.374,
+        "se_pp": 1.467,
+        "t": 0.25,
+        "ci95_pp": [
+          -2.5,
+          3.25
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.2729,
+        "clean_rate": 0.2571,
+        "diff_pp": 1.575,
+        "se_pp": 1.99,
+        "t": 0.79,
+        "ci95_pp": [
+          -2.33,
+          5.48
+        ],
+        "n_rows": 5104,
+        "n_exposed_rows": 3346
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1862,
+        "clean_rate": 0.1547,
+        "diff_pp": 3.147,
+        "se_pp": 1.593,
+        "t": 1.98,
+        "ci95_pp": [
+          0.03,
+          6.27
+        ],
+        "n_rows": 5104,
+        "n_exposed_rows": 3346
+      },
+      "clean_post_onset": {
+        "exposed_rate": 0.1463,
+        "clean_rate": 0.1302,
+        "diff_pp": 1.61,
+        "se_pp": 1.582,
+        "t": 1.02,
+        "ci95_pp": [
+          -1.49,
+          4.71
+        ],
+        "n_rows": 4272,
+        "n_exposed_rows": 2782
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.1701,
+        "clean_rate": 0.1242,
+        "diff_pp": 4.597,
+        "se_pp": 1.804,
+        "t": 2.55,
+        "ci95_pp": [
+          1.06,
+          8.13
+        ],
+        "n_rows": 4272,
+        "n_exposed_rows": 1534
+      },
+      "life_plus1y_file": null
+    },
+    "most_connected_names": [
+      {
+        "rank": 1,
+        "firms_interlocked": 58,
+        "share_firms_shell": 0.0,
+        "share_firms_family": 1.0
+      },
+      {
+        "rank": 2,
+        "firms_interlocked": 53,
+        "share_firms_shell": 0.019,
+        "share_firms_family": 0.019
+      },
+      {
+        "rank": 3,
+        "firms_interlocked": 50,
+        "share_firms_shell": 0.0,
+        "share_firms_family": 1.0
+      },
+      {
+        "rank": 4,
+        "firms_interlocked": 49,
+        "share_firms_shell": 0.0,
+        "share_firms_family": 0.98
+      },
+      {
+        "rank": 5,
+        "firms_interlocked": 45,
+        "share_firms_shell": 0.0,
+        "share_firms_family": 1.0
+      }
+    ],
+    "event_time_gaps": {
+      "-3": {
+        "file": {
+          "exposed_rate": 0.1126,
+          "clean_rate": 0.0854,
+          "diff_pp": 2.715,
+          "se_pp": 0.372,
+          "t": 7.31,
+          "ci95_pp": [
+            1.99,
+            3.44
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "onset": {
+          "exposed_rate": 0.1067,
+          "clean_rate": 0.0877,
+          "diff_pp": 1.891,
+          "se_pp": 0.369,
+          "t": 5.12,
+          "ci95_pp": [
+            1.17,
+            2.61
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "file_recent5y": {
+          "exposed_rate": 0.1231,
+          "clean_rate": 0.092,
+          "diff_pp": 3.109,
+          "se_pp": 0.375,
+          "t": 8.28,
+          "ci95_pp": [
+            2.37,
+            3.84
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        },
+        "onset_recent5y": {
+          "exposed_rate": 0.1108,
+          "clean_rate": 0.0942,
+          "diff_pp": 1.655,
+          "se_pp": 0.349,
+          "t": 4.75,
+          "ci95_pp": [
+            0.97,
+            2.34
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        }
+      },
+      "-2": {
+        "file": {
+          "exposed_rate": 0.1171,
+          "clean_rate": 0.1028,
+          "diff_pp": 1.437,
+          "se_pp": 0.429,
+          "t": 3.35,
+          "ci95_pp": [
+            0.6,
+            2.28
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "onset": {
+          "exposed_rate": 0.1149,
+          "clean_rate": 0.0953,
+          "diff_pp": 1.966,
+          "se_pp": 0.415,
+          "t": 4.74,
+          "ci95_pp": [
+            1.15,
+            2.78
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "file_recent5y": {
+          "exposed_rate": 0.1339,
+          "clean_rate": 0.0997,
+          "diff_pp": 3.425,
+          "se_pp": 0.409,
+          "t": 8.37,
+          "ci95_pp": [
+            2.62,
+            4.23
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        },
+        "onset_recent5y": {
+          "exposed_rate": 0.1174,
+          "clean_rate": 0.103,
+          "diff_pp": 1.437,
+          "se_pp": 0.37,
+          "t": 3.88,
+          "ci95_pp": [
+            0.71,
+            2.16
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        }
+      },
+      "-1": {
+        "file": {
+          "exposed_rate": 0.1397,
+          "clean_rate": 0.1149,
+          "diff_pp": 2.479,
+          "se_pp": 0.439,
+          "t": 5.65,
+          "ci95_pp": [
+            1.62,
+            3.34
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "onset": {
+          "exposed_rate": 0.1217,
+          "clean_rate": 0.1148,
+          "diff_pp": 0.686,
+          "se_pp": 0.444,
+          "t": 1.54,
+          "ci95_pp": [
+            -0.18,
+            1.56
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "file_recent5y": {
+          "exposed_rate": 0.151,
+          "clean_rate": 0.1199,
+          "diff_pp": 3.105,
+          "se_pp": 0.418,
+          "t": 7.42,
+          "ci95_pp": [
+            2.28,
+            3.93
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        },
+        "onset_recent5y": {
+          "exposed_rate": 0.125,
+          "clean_rate": 0.1161,
+          "diff_pp": 0.881,
+          "se_pp": 0.389,
+          "t": 2.26,
+          "ci95_pp": [
+            0.12,
+            1.64
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        }
+      },
+      "0": {
+        "file": {
+          "exposed_rate": 0.1425,
+          "clean_rate": 0.1333,
+          "diff_pp": 0.924,
+          "se_pp": 0.493,
+          "t": 1.87,
+          "ci95_pp": [
+            -0.04,
+            1.89
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "onset": {
+          "exposed_rate": 0.0892,
+          "clean_rate": 0.0781,
+          "diff_pp": 1.106,
+          "se_pp": 0.384,
+          "t": 2.88,
+          "ci95_pp": [
+            0.35,
+            1.86
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "file_recent5y": {
+          "exposed_rate": 0.1475,
+          "clean_rate": 0.1347,
+          "diff_pp": 1.286,
+          "se_pp": 0.426,
+          "t": 3.02,
+          "ci95_pp": [
+            0.45,
+            2.12
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        },
+        "onset_recent5y": {
+          "exposed_rate": 0.0971,
+          "clean_rate": 0.0786,
+          "diff_pp": 1.854,
+          "se_pp": 0.361,
+          "t": 5.14,
+          "ci95_pp": [
+            1.15,
+            2.56
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        }
+      },
+      "1": {
+        "file": {
+          "exposed_rate": 0.1021,
+          "clean_rate": 0.0986,
+          "diff_pp": 0.349,
+          "se_pp": 0.403,
+          "t": 0.87,
+          "ci95_pp": [
+            -0.44,
+            1.14
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "onset": {
+          "exposed_rate": 0.0724,
+          "clean_rate": 0.0652,
+          "diff_pp": 0.714,
+          "se_pp": 0.325,
+          "t": 2.2,
+          "ci95_pp": [
+            0.08,
+            1.35
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "file_recent5y": {
+          "exposed_rate": 0.1119,
+          "clean_rate": 0.0946,
+          "diff_pp": 1.73,
+          "se_pp": 0.379,
+          "t": 4.56,
+          "ci95_pp": [
+            0.99,
+            2.47
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        },
+        "onset_recent5y": {
+          "exposed_rate": 0.0786,
+          "clean_rate": 0.0649,
+          "diff_pp": 1.369,
+          "se_pp": 0.323,
+          "t": 4.24,
+          "ci95_pp": [
+            0.74,
+            2.0
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        }
+      },
+      "2": {
+        "file": {
+          "exposed_rate": 0.0849,
+          "clean_rate": 0.0776,
+          "diff_pp": 0.726,
+          "se_pp": 0.376,
+          "t": 1.93,
+          "ci95_pp": [
+            -0.01,
+            1.46
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "onset": {
+          "exposed_rate": 0.0612,
+          "clean_rate": 0.0534,
+          "diff_pp": 0.78,
+          "se_pp": 0.328,
+          "t": 2.38,
+          "ci95_pp": [
+            0.14,
+            1.42
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 36913
+        },
+        "file_recent5y": {
+          "exposed_rate": 0.0911,
+          "clean_rate": 0.0774,
+          "diff_pp": 1.379,
+          "se_pp": 0.344,
+          "t": 4.01,
+          "ci95_pp": [
+            0.71,
+            2.05
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        },
+        "onset_recent5y": {
+          "exposed_rate": 0.0684,
+          "clean_rate": 0.0528,
+          "diff_pp": 1.561,
+          "se_pp": 0.291,
+          "t": 5.37,
+          "ci95_pp": [
+            0.99,
+            2.13
+          ],
+          "n_rows": 55557,
+          "n_exposed_rows": 20496
+        }
+      }
+    },
+    "appointment_weighted": {
+      "n_appointments": 29352,
+      "mean_pairs_per_appointment": 1.893,
+      "pre_file": {
+        "diff_pp": 4.637,
+        "se_pp": 0.598,
+        "t": 7.75
+      },
+      "post_file": {
+        "diff_pp": -1.046,
+        "se_pp": 0.619,
+        "t": -1.69
+      },
+      "did_file": {
+        "diff_in_gaps_pp": -5.683,
+        "se_pp": 0.788,
+        "t": -7.21
+      },
+      "pre_onset": {
+        "diff_pp": 1.536,
+        "se_pp": 0.598,
+        "t": 2.57
+      },
+      "post_onset": {
+        "diff_pp": 1.285,
+        "se_pp": 0.512,
+        "t": 2.51
+      },
+      "did_onset": {
+        "diff_in_gaps_pp": -0.251,
+        "se_pp": 0.688,
+        "t": -0.36
+      },
+      "clean_post_onset": {
+        "diff_pp": 0.415,
+        "se_pp": 0.73,
+        "t": 0.57
+      },
+      "clean_post_onset_recent5y": {
+        "diff_pp": 2.11,
+        "se_pp": 0.736,
+        "t": 2.87
+      }
+    },
+    "reverse_direction": {
+      "n_rows": 55557,
+      "life_plus1y_file": {
+        "exposed_rate": 0.2082,
+        "clean_rate": 0.1876,
+        "diff_pp": 2.058,
+        "se_pp": 0.494,
+        "t": 4.16,
+        "ci95_pp": [
+          1.09,
+          3.03
+        ],
+        "n_rows": 59334,
+        "n_exposed_rows": 32766
+      },
+      "life_plus1y_onset": {
+        "exposed_rate": 0.1538,
+        "clean_rate": 0.1282,
+        "diff_pp": 2.556,
+        "se_pp": 0.412,
+        "t": 6.21,
+        "ci95_pp": [
+          1.75,
+          3.36
+        ],
+        "n_rows": 59334,
+        "n_exposed_rows": 32766
+      },
+      "pre_file": {
+        "exposed_rate": 0.263,
+        "clean_rate": 0.221,
+        "diff_pp": 4.195,
+        "se_pp": 0.542,
+        "t": 7.74,
+        "ci95_pp": [
+          3.13,
+          5.26
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 30683
+      },
+      "post_file": {
+        "exposed_rate": 0.1728,
+        "clean_rate": 0.1654,
+        "diff_pp": 0.733,
+        "se_pp": 0.47,
+        "t": 1.56,
+        "ci95_pp": [
+          -0.19,
+          1.65
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 30683
+      },
+      "did_file": {
+        "pre_gap_pp": 4.195,
+        "post_change_clean_pp": -5.56,
+        "diff_in_gaps_pp": -3.461,
+        "se_pp": 0.547,
+        "t": -6.33,
+        "ci95_pp": [
+          -4.53,
+          -2.39
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.1965,
+        "clean_rate": 0.1859,
+        "diff_pp": 1.06,
+        "se_pp": 0.494,
+        "t": 2.14,
+        "ci95_pp": [
+          0.09,
+          2.03
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 30683
+      },
+      "post_onset": {
+        "exposed_rate": 0.1284,
+        "clean_rate": 0.1092,
+        "diff_pp": 1.925,
+        "se_pp": 0.371,
+        "t": 5.19,
+        "ci95_pp": [
+          1.2,
+          2.65
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 30683
+      },
+      "did_onset": {
+        "pre_gap_pp": 1.06,
+        "post_change_clean_pp": -7.667,
+        "diff_in_gaps_pp": 0.865,
+        "se_pp": 0.484,
+        "t": 1.79,
+        "ci95_pp": [
+          -0.08,
+          1.81
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.0876,
+        "clean_rate": 0.0828,
+        "diff_pp": 0.476,
+        "se_pp": 0.549,
+        "t": 0.87,
+        "ci95_pp": [
+          -0.6,
+          1.55
+        ],
+        "n_rows": 18644,
+        "n_exposed_rows": 8698
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.137,
+        "clean_rate": 0.1496,
+        "diff_pp": -1.256,
+        "se_pp": 0.788,
+        "t": -1.59,
+        "ci95_pp": [
+          -2.8,
+          0.29
+        ],
+        "n_rows": 18644,
+        "n_exposed_rows": 8698
+      },
+      "clean_post_onset": {
+        "exposed_rate": 0.0743,
+        "clean_rate": 0.0677,
+        "diff_pp": 0.666,
+        "se_pp": 0.489,
+        "t": 1.36,
+        "ci95_pp": [
+          -0.29,
+          1.62
+        ],
+        "n_rows": 17291,
+        "n_exposed_rows": 8127
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.0791,
+        "clean_rate": 0.0667,
+        "diff_pp": 1.239,
+        "se_pp": 0.502,
+        "t": 2.47,
+        "ci95_pp": [
+          0.26,
+          2.22
+        ],
+        "n_rows": 17291,
+        "n_exposed_rows": 5702
+      },
+      "did_onset_cohortFE": {
+        "pre_gap_pp": 1.224,
+        "se_pre_pp": 0.457,
+        "diff_in_gaps_pp": 0.471,
+        "se_pp": 0.452,
+        "t": 1.04,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_file_cohortFE": {
+        "pre_gap_pp": 4.301,
+        "se_pre_pp": 0.52,
+        "diff_in_gaps_pp": -2.881,
+        "se_pp": 0.523,
+        "t": -5.51,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "recent_did_onset": {
+        "pre_gap_pp": 2.555,
+        "post_change_clean_pp": -7.208,
+        "diff_in_gaps_pp": 0.05,
+        "se_pp": 0.475,
+        "t": 0.1,
+        "ci95_pp": [
+          -0.88,
+          0.98
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "recent_did_onset_cohortFE": {
+        "pre_gap_pp": 1.799,
+        "se_pre_pp": 0.452,
+        "diff_in_gaps_pp": -0.323,
+        "se_pp": 0.451,
+        "t": -0.72,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "did_onset_cohortFE_excl_blank_check": {
+        "pre_gap_pp": 2.025,
+        "se_pre_pp": 0.454,
+        "diff_in_gaps_pp": -0.244,
+        "se_pp": 0.452,
+        "t": -0.54,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "recent_did_onset_cohortFE_excl_blank_check": {
+        "pre_gap_pp": 2.159,
+        "se_pre_pp": 0.462,
+        "diff_in_gaps_pp": -0.628,
+        "se_pp": 0.464,
+        "t": -1.35,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      }
+    },
+    "cap_definition": {
+      "cap_is_cumulative_firms_interlocked_2004_2025": true,
+      "share_pairs_director_concurrent_seats_le6": 0.8232,
+      "mean_seats_at_birth": 6.04
+    },
+    "concurrent_seats_le6_at_formation": {
+      "n_rows": 45735,
+      "pre_file": {
+        "exposed_rate": 0.3029,
+        "clean_rate": 0.2597,
+        "diff_pp": 4.326,
+        "se_pp": 0.569,
+        "t": 7.6,
+        "ci95_pp": [
+          3.21,
+          5.44
+        ],
+        "n_rows": 45735,
+        "n_exposed_rows": 31267
+      },
+      "post_file": {
+        "exposed_rate": 0.2657,
+        "clean_rate": 0.2767,
+        "diff_pp": -1.104,
+        "se_pp": 0.595,
+        "t": -1.86,
+        "ci95_pp": [
+          -2.27,
+          0.06
+        ],
+        "n_rows": 45735,
+        "n_exposed_rows": 31267
+      },
+      "did_file": {
+        "pre_gap_pp": 4.326,
+        "post_change_clean_pp": 1.707,
+        "diff_in_gaps_pp": -5.43,
+        "se_pp": 0.765,
+        "t": -7.1,
+        "ci95_pp": [
+          -6.93,
+          -3.93
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2813,
+        "clean_rate": 0.2662,
+        "diff_pp": 1.511,
+        "se_pp": 0.575,
+        "t": 2.63,
+        "ci95_pp": [
+          0.38,
+          2.64
+        ],
+        "n_rows": 45735,
+        "n_exposed_rows": 31267
+      },
+      "post_onset": {
+        "exposed_rate": 0.1845,
+        "clean_rate": 0.1749,
+        "diff_pp": 0.954,
+        "se_pp": 0.502,
+        "t": 1.9,
+        "ci95_pp": [
+          -0.03,
+          1.94
+        ],
+        "n_rows": 45735,
+        "n_exposed_rows": 31267
+      },
+      "did_onset": {
+        "pre_gap_pp": 1.511,
+        "post_change_clean_pp": -9.124,
+        "diff_in_gaps_pp": -0.558,
+        "se_pp": 0.681,
+        "t": -0.82,
+        "ci95_pp": [
+          -1.89,
+          0.78
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1669,
+        "clean_rate": 0.16,
+        "diff_pp": 0.696,
+        "se_pp": 0.726,
+        "t": 0.96,
+        "ci95_pp": [
+          -0.73,
+          2.12
+        ],
+        "n_rows": 19610,
+        "n_exposed_rows": 12264
+      },
+      "clean_post_onset": {
+        "exposed_rate": 0.1421,
+        "clean_rate": 0.1436,
+        "diff_pp": -0.145,
+        "se_pp": 0.729,
+        "t": -0.2,
+        "ci95_pp": [
+          -1.57,
+          1.28
+        ],
+        "n_rows": 16521,
+        "n_exposed_rows": 10350
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.1572,
+        "clean_rate": 0.1348,
+        "diff_pp": 2.238,
+        "se_pp": 0.723,
+        "t": 3.1,
+        "ci95_pp": [
+          0.82,
+          3.65
+        ],
+        "n_rows": 16521,
+        "n_exposed_rows": 5802
+      }
+    },
+    "common_shock_controls": {
+      "share_same_sic2": 0.2307,
+      "exposed_share_same_sic2": 0.5805,
+      "exposed_share_diff_sic2": 0.6896,
+      "did_file_cohortFE_sameSIC": {
+        "pre_gap_pp": 5.684,
+        "se_pre_pp": 0.611,
+        "diff_in_gaps_pp": -4.471,
+        "se_pp": 0.7,
+        "t": -6.39,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "same_sic2 (+ x post)"
+        ]
+      },
+      "did_onset_cohortFE_sameSIC": {
+        "pre_gap_pp": 2.313,
+        "se_pre_pp": 0.592,
+        "diff_in_gaps_pp": -0.528,
+        "se_pp": 0.64,
+        "t": -0.82,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "same_sic2 (+ x post)"
+        ]
+      },
+      "did_file_cohortFE_dstIndustryXpost": {
+        "pre_gap_pp": 4.776,
+        "se_pre_pp": 0.538,
+        "diff_in_gaps_pp": -4.082,
+        "se_pp": 0.678,
+        "t": -6.02,
+        "n_industries": 73
+      },
+      "did_onset_cohortFE_dstIndustryXpost": {
+        "pre_gap_pp": 1.85,
+        "se_pre_pp": 0.532,
+        "diff_in_gaps_pp": -0.567,
+        "se_pp": 0.616,
+        "t": -0.92,
+        "n_industries": 73
+      },
+      "clean_post_onset_recent5y_same_sic2": {
+        "exposed_rate": 0.1382,
+        "clean_rate": 0.099,
+        "diff_pp": 3.924,
+        "se_pp": 1.467,
+        "t": 2.68,
+        "ci95_pp": [
+          1.05,
+          6.8
+        ],
+        "n_rows": 6065,
+        "n_exposed_rows": 1671
+      },
+      "clean_post_onset_recent5y_diff_sic2": {
+        "exposed_rate": 0.1564,
+        "clean_rate": 0.1307,
+        "diff_pp": 2.579,
+        "se_pp": 0.769,
+        "t": 3.35,
+        "ci95_pp": [
+          1.07,
+          4.09
+        ],
+        "n_rows": 15064,
+        "n_exposed_rows": 5267
+      },
+      "share_same_state": 0.1789,
+      "exposed_share_same_state": 0.5813,
+      "exposed_share_diff_state": 0.6825,
+      "did_file_cohortFE_sameSIC_sameState": {
+        "pre_gap_pp": 5.501,
+        "se_pre_pp": 0.594,
+        "diff_in_gaps_pp": -4.377,
+        "se_pp": 0.695,
+        "t": -6.3,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "same_sic2 (+ x post)",
+          "same_state (+ x post)"
+        ]
+      },
+      "did_onset_cohortFE_sameSIC_sameState": {
+        "pre_gap_pp": 2.165,
+        "se_pre_pp": 0.58,
+        "diff_in_gaps_pp": -0.465,
+        "se_pp": 0.637,
+        "t": -0.73,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "same_sic2 (+ x post)",
+          "same_state (+ x post)"
+        ]
+      },
+      "did_file_cohortFE_dstIndustryXpost_sameState": {
+        "pre_gap_pp": 4.642,
+        "se_pre_pp": 0.534,
+        "diff_in_gaps_pp": -4.005,
+        "se_pp": 0.675,
+        "t": -5.93,
+        "n_industries": 73
+      },
+      "did_onset_cohortFE_dstIndustryXpost_sameState": {
+        "pre_gap_pp": 1.728,
+        "se_pre_pp": 0.528,
+        "diff_in_gaps_pp": -0.495,
+        "se_pp": 0.615,
+        "t": -0.81,
+        "n_industries": 73
+      },
+      "clean_post_onset_recent5y_same_state": {
+        "exposed_rate": 0.155,
+        "clean_rate": 0.1,
+        "diff_pp": 5.502,
+        "se_pp": 1.781,
+        "t": 3.09,
+        "ci95_pp": [
+          2.01,
+          8.99
+        ],
+        "n_rows": 4645,
+        "n_exposed_rows": 1245
+      },
+      "clean_post_onset_recent5y_diff_state": {
+        "exposed_rate": 0.1514,
+        "clean_rate": 0.1274,
+        "diff_pp": 2.399,
+        "se_pp": 0.762,
+        "t": 3.15,
+        "ci95_pp": [
+          0.91,
+          3.89
+        ],
+        "n_rows": 16484,
+        "n_exposed_rows": 5693
+      },
+      "historical_sic": {
+        "n_rows_both_available": 30922,
+        "share_of_pairs": 0.5566,
+        "share_same_sic2_hist": 0.2325,
+        "agreement_with_current_same_sic2": 0.9388,
+        "share_dst_2digit_differs_current_vs_historical": 0.1667,
+        "did_file_cohortFE_sameSIChist": {
+          "pre_gap_pp": 3.312,
+          "se_pre_pp": 0.642,
+          "diff_in_gaps_pp": -3.323,
+          "se_pp": 0.87,
+          "t": -3.82,
+          "controls": [
+            "formation-year FE + formation-year x post FE",
+            "same_sic2_hist (+ x post)"
+          ]
+        },
+        "did_onset_cohortFE_sameSIChist": {
+          "pre_gap_pp": 0.724,
+          "se_pre_pp": 0.651,
+          "diff_in_gaps_pp": -0.536,
+          "se_pp": 0.783,
+          "t": -0.68,
+          "controls": [
+            "formation-year FE + formation-year x post FE",
+            "same_sic2_hist (+ x post)"
+          ]
+        },
+        "did_onset_cohortFE_sameSIChist_recent": {
+          "pre_gap_pp": 1.73,
+          "se_pre_pp": 0.589,
+          "diff_in_gaps_pp": -1.101,
+          "se_pp": 0.69,
+          "t": -1.6,
+          "controls": [
+            "formation-year FE + formation-year x post FE",
+            "same_sic2_hist (+ x post)"
+          ]
+        },
+        "did_file_cohortFE_dstHistIndustryXpost": {
+          "pre_gap_pp": 3.094,
+          "se_pre_pp": 0.645,
+          "diff_in_gaps_pp": -2.897,
+          "se_pp": 0.863,
+          "t": -3.36,
+          "n_industries": 70
+        },
+        "did_onset_cohortFE_dstHistIndustryXpost": {
+          "pre_gap_pp": 0.707,
+          "se_pre_pp": 0.648,
+          "diff_in_gaps_pp": -0.372,
+          "se_pp": 0.781,
+          "t": -0.48,
+          "n_industries": 70
+        },
+        "did_onset_cohortFE_dstHistIndustryXpost_recent": {
+          "pre_gap_pp": 1.452,
+          "se_pre_pp": 0.577,
+          "diff_in_gaps_pp": -0.887,
+          "se_pp": 0.687,
+          "t": -1.29,
+          "n_industries": 70
+        },
+        "same_subsample_current_sic_did_onset": {
+          "pre_gap_pp": 0.815,
+          "se_pre_pp": 0.652,
+          "diff_in_gaps_pp": -0.537,
+          "se_pp": 0.78,
+          "t": -0.69,
+          "controls": [
+            "formation-year FE + formation-year x post FE",
+            "same_sic2 (+ x post)"
+          ]
+        },
+        "clean_post_onset_recent5y_same_sic2_hist": {
+          "exposed_rate": 0.1138,
+          "clean_rate": 0.0933,
+          "diff_pp": 2.044,
+          "se_pp": 1.26,
+          "t": 1.62,
+          "ci95_pp": [
+            -0.43,
+            4.51
+          ],
+          "n_rows": 3114,
+          "n_exposed_rows": 1046
+        },
+        "clean_post_onset_recent5y_diff_sic2_hist": {
+          "exposed_rate": 0.1522,
+          "clean_rate": 0.1471,
+          "diff_pp": 0.517,
+          "se_pp": 0.993,
+          "t": 0.52,
+          "ci95_pp": [
+            -1.43,
+            2.46
+          ],
+          "n_rows": 7050,
+          "n_exposed_rows": 3140
+        }
+      }
+    },
+    "audit_committee_split": {
+      "share_appointments_with_committee_text": 0.0,
+      "share_appointments_audit_committee": 0.0,
+      "share_of_recorded_naming_audit": null,
+      "audit_committee_named": {
+        "n_rows": 0,
+        "n_appointments": 0,
+        "exposed_share": null,
+        "exposed5y_share": null
+      },
+      "committees_named_not_audit": {
+        "n_rows": 0,
+        "n_appointments": 0,
+        "exposed_share": null,
+        "exposed5y_share": null
+      },
+      "no_committee_recorded": {
+        "n_rows": 55557,
+        "n_appointments": 29352,
+        "exposed_share": 0.6644,
+        "exposed5y_share": 0.3689,
+        "exposed": {
+          "pre_file": {
+            "exposed_rate": 0.2944,
+            "clean_rate": 0.2471,
+            "diff_pp": 4.735,
+            "se_pp": 0.645,
+            "t": 7.34,
+            "ci95_pp": [
+              3.47,
+              6.0
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 36913
+          },
+          "post_file": {
+            "exposed_rate": 0.2596,
+            "clean_rate": 0.2534,
+            "diff_pp": 0.615,
+            "se_pp": 0.676,
+            "t": 0.91,
+            "ci95_pp": [
+              -0.71,
+              1.94
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 36913
+          },
+          "did_file": {
+            "pre_gap_pp": 4.735,
+            "post_change_clean_pp": 0.633,
+            "diff_in_gaps_pp": -4.119,
+            "se_pp": 0.765,
+            "t": -5.39,
+            "ci95_pp": [
+              -5.62,
+              -2.62
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_file_cohortFE": {
+            "pre_gap_pp": 6.033,
+            "se_pre_pp": 0.622,
+            "diff_in_gaps_pp": -4.303,
+            "se_pp": 0.699,
+            "t": -6.15,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "pre_onset": {
+            "exposed_rate": 0.2793,
+            "clean_rate": 0.2499,
+            "diff_pp": 2.939,
+            "se_pp": 0.662,
+            "t": 4.44,
+            "ci95_pp": [
+              1.64,
+              4.24
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 36913
+          },
+          "post_onset": {
+            "exposed_rate": 0.1787,
+            "clean_rate": 0.1603,
+            "diff_pp": 1.848,
+            "se_pp": 0.535,
+            "t": 3.45,
+            "ci95_pp": [
+              0.8,
+              2.9
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 36913
+          },
+          "did_onset": {
+            "pre_gap_pp": 2.939,
+            "post_change_clean_pp": -8.968,
+            "diff_in_gaps_pp": -1.091,
+            "se_pp": 0.689,
+            "t": -1.58,
+            "ci95_pp": [
+              -2.44,
+              0.26
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_cohortFE": {
+            "pre_gap_pp": 2.78,
+            "se_pre_pp": 0.603,
+            "diff_in_gaps_pp": -0.734,
+            "se_pp": 0.643,
+            "t": -1.14,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "never_restated_post_onset": {
+            "exposed_rate": 0.1624,
+            "clean_rate": 0.1418,
+            "diff_pp": 2.061,
+            "se_pp": 0.782,
+            "t": 2.64,
+            "ci95_pp": [
+              0.53,
+              3.59
+            ],
+            "n_rows": 24874,
+            "n_exposed_rows": 14928
+          }
+        },
+        "exposed5y": {
+          "pre_file": {
+            "exposed_rate": 0.325,
+            "clean_rate": 0.2514,
+            "diff_pp": 7.357,
+            "se_pp": 0.591,
+            "t": 12.46,
+            "ci95_pp": [
+              6.2,
+              8.51
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 20496
+          },
+          "post_file": {
+            "exposed_rate": 0.2774,
+            "clean_rate": 0.2459,
+            "diff_pp": 3.146,
+            "se_pp": 0.573,
+            "t": 5.49,
+            "ci95_pp": [
+              2.02,
+              4.27
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 20496
+          },
+          "did_file": {
+            "pre_gap_pp": 7.357,
+            "post_change_clean_pp": -0.55,
+            "diff_in_gaps_pp": -4.211,
+            "se_pp": 0.715,
+            "t": -5.89,
+            "ci95_pp": [
+              -5.61,
+              -2.81
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_file_cohortFE": {
+            "pre_gap_pp": 5.548,
+            "se_pre_pp": 0.589,
+            "diff_in_gaps_pp": -3.288,
+            "se_pp": 0.675,
+            "t": -4.87,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "pre_onset": {
+            "exposed_rate": 0.2872,
+            "clean_rate": 0.2591,
+            "diff_pp": 2.806,
+            "se_pp": 0.559,
+            "t": 5.02,
+            "ci95_pp": [
+              1.71,
+              3.9
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 20496
+          },
+          "post_onset": {
+            "exposed_rate": 0.1962,
+            "clean_rate": 0.1587,
+            "diff_pp": 3.754,
+            "se_pp": 0.495,
+            "t": 7.58,
+            "ci95_pp": [
+              2.78,
+              4.72
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 20496
+          },
+          "did_onset": {
+            "pre_gap_pp": 2.806,
+            "post_change_clean_pp": -10.042,
+            "diff_in_gaps_pp": 0.948,
+            "se_pp": 0.632,
+            "t": 1.5,
+            "ci95_pp": [
+              -0.29,
+              2.19
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_cohortFE": {
+            "pre_gap_pp": 3.035,
+            "se_pre_pp": 0.541,
+            "diff_in_gaps_pp": -0.907,
+            "se_pp": 0.606,
+            "t": -1.5,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "never_restated_post_onset": {
+            "exposed_rate": 0.1795,
+            "clean_rate": 0.1415,
+            "diff_pp": 3.791,
+            "se_pp": 0.722,
+            "t": 5.25,
+            "ci95_pp": [
+              2.38,
+              5.21
+            ],
+            "n_rows": 24874,
+            "n_exposed_rows": 8264
+          }
+        },
+        "exposed_served": {
+          "pre_file": {
+            "exposed_rate": 0.2805,
+            "clean_rate": 0.278,
+            "diff_pp": 0.246,
+            "se_pp": 0.6,
+            "t": 0.41,
+            "ci95_pp": [
+              -0.93,
+              1.42
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 11622
+          },
+          "post_file": {
+            "exposed_rate": 0.2669,
+            "clean_rate": 0.255,
+            "diff_pp": 1.187,
+            "se_pp": 0.606,
+            "t": 1.96,
+            "ci95_pp": [
+              -0.0,
+              2.38
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 11622
+          },
+          "did_file": {
+            "pre_gap_pp": 0.246,
+            "post_change_clean_pp": -2.301,
+            "diff_in_gaps_pp": 0.942,
+            "se_pp": 0.762,
+            "t": 1.24,
+            "ci95_pp": [
+              -0.55,
+              2.44
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_file_cohortFE": {
+            "pre_gap_pp": 1.826,
+            "se_pre_pp": 0.555,
+            "diff_in_gaps_pp": 0.383,
+            "se_pp": 0.711,
+            "t": 0.54,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "pre_onset": {
+            "exposed_rate": 0.2898,
+            "clean_rate": 0.2641,
+            "diff_pp": 2.57,
+            "se_pp": 0.615,
+            "t": 4.18,
+            "ci95_pp": [
+              1.37,
+              3.77
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 11622
+          },
+          "post_onset": {
+            "exposed_rate": 0.1822,
+            "clean_rate": 0.17,
+            "diff_pp": 1.215,
+            "se_pp": 0.513,
+            "t": 2.37,
+            "ci95_pp": [
+              0.21,
+              2.22
+            ],
+            "n_rows": 55557,
+            "n_exposed_rows": 11622
+          },
+          "did_onset": {
+            "pre_gap_pp": 2.57,
+            "post_change_clean_pp": -9.409,
+            "diff_in_gaps_pp": -1.355,
+            "se_pp": 0.704,
+            "t": -1.92,
+            "ci95_pp": [
+              -2.73,
+              0.03
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_cohortFE": {
+            "pre_gap_pp": 2.504,
+            "se_pre_pp": 0.571,
+            "diff_in_gaps_pp": -0.696,
+            "se_pp": 0.669,
+            "t": -1.04,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "never_restated_post_onset": {
+            "exposed_rate": 0.1732,
+            "clean_rate": 0.1495,
+            "diff_pp": 2.371,
+            "se_pp": 0.803,
+            "t": 2.95,
+            "ci95_pp": [
+              0.8,
+              3.94
+            ],
+            "n_rows": 24874,
+            "n_exposed_rows": 4867
+          }
+        }
+      }
+    },
+    "receptivity_heterogeneity": {
+      "n_history_free": 21129,
+      "n_with_size": 13380,
+      "size_bottom_tercile": {
+        "n_rows": 4461,
+        "post_onset_recent5y": {
+          "exposed_rate": 0.1619,
+          "clean_rate": 0.1608,
+          "diff_pp": 0.111,
+          "se_pp": 1.367,
+          "t": 0.08,
+          "ci95_pp": [
+            -2.57,
+            2.79
+          ],
+          "n_rows": 4461,
+          "n_exposed_rows": 1507
+        },
+        "post_onset_any": {
+          "exposed_rate": 0.1597,
+          "clean_rate": 0.1634,
+          "diff_pp": -0.372,
+          "se_pp": 1.296,
+          "t": -0.29,
+          "ci95_pp": [
+            -2.91,
+            2.17
+          ],
+          "n_rows": 4461,
+          "n_exposed_rows": 2674
+        },
+        "post_file_recent5y": {
+          "exposed_rate": 0.1274,
+          "clean_rate": 0.1242,
+          "diff_pp": 0.317,
+          "se_pp": 1.216,
+          "t": 0.26,
+          "ci95_pp": [
+            -2.07,
+            2.7
+          ],
+          "n_rows": 4461,
+          "n_exposed_rows": 1507
+        }
+      },
+      "size_middle_tercile": {
+        "n_rows": 4474,
+        "post_onset_recent5y": {
+          "exposed_rate": 0.1517,
+          "clean_rate": 0.1459,
+          "diff_pp": 0.583,
+          "se_pp": 1.329,
+          "t": 0.44,
+          "ci95_pp": [
+            -2.02,
+            3.19
+          ],
+          "n_rows": 4474,
+          "n_exposed_rows": 1575
+        },
+        "post_onset_any": {
+          "exposed_rate": 0.1437,
+          "clean_rate": 0.1563,
+          "diff_pp": -1.257,
+          "se_pp": 1.361,
+          "t": -0.92,
+          "ci95_pp": [
+            -3.93,
+            1.41
+          ],
+          "n_rows": 4474,
+          "n_exposed_rows": 2964
+        },
+        "post_file_recent5y": {
+          "exposed_rate": 0.1714,
+          "clean_rate": 0.1632,
+          "diff_pp": 0.827,
+          "se_pp": 1.403,
+          "t": 0.59,
+          "ci95_pp": [
+            -1.92,
+            3.58
+          ],
+          "n_rows": 4474,
+          "n_exposed_rows": 1575
+        }
+      },
+      "size_top_tercile": {
+        "n_rows": 4445,
+        "post_onset_recent5y": {
+          "exposed_rate": 0.1425,
+          "clean_rate": 0.1053,
+          "diff_pp": 3.717,
+          "se_pp": 1.395,
+          "t": 2.66,
+          "ci95_pp": [
+            0.98,
+            6.45
+          ],
+          "n_rows": 4445,
+          "n_exposed_rows": 1635
+        },
+        "post_onset_any": {
+          "exposed_rate": 0.12,
+          "clean_rate": 0.1163,
+          "diff_pp": 0.374,
+          "se_pp": 1.511,
+          "t": 0.25,
+          "ci95_pp": [
+            -2.59,
+            3.33
+          ],
+          "n_rows": 4445,
+          "n_exposed_rows": 3224
+        },
+        "post_file_recent5y": {
+          "exposed_rate": 0.1486,
+          "clean_rate": 0.1167,
+          "diff_pp": 3.19,
+          "se_pp": 1.4,
+          "t": 2.28,
+          "ci95_pp": [
+            0.45,
+            5.93
+          ],
+          "n_rows": 4445,
+          "n_exposed_rows": 1635
+        }
+      },
+      "dst_in_feed_lt3y": {
+        "n_rows": 12906,
+        "post_onset_recent5y": {
+          "exposed_rate": 0.1665,
+          "clean_rate": 0.1373,
+          "diff_pp": 2.92,
+          "se_pp": 0.935,
+          "t": 3.12,
+          "ci95_pp": [
+            1.09,
+            4.75
+          ],
+          "n_rows": 12906,
+          "n_exposed_rows": 4378
+        },
+        "post_onset_any": {
+          "exposed_rate": 0.1534,
+          "clean_rate": 0.1388,
+          "diff_pp": 1.457,
+          "se_pp": 0.927,
+          "t": 1.57,
+          "ci95_pp": [
+            -0.36,
+            3.27
+          ],
+          "n_rows": 12906,
+          "n_exposed_rows": 7473
+        },
+        "post_file_recent5y": {
+          "exposed_rate": 0.1816,
+          "clean_rate": 0.1461,
+          "diff_pp": 3.548,
+          "se_pp": 0.958,
+          "t": 3.7,
+          "ci95_pp": [
+            1.67,
+            5.43
+          ],
+          "n_rows": 12906,
+          "n_exposed_rows": 4378
+        }
+      },
+      "dst_in_feed_ge3y": {
+        "n_rows": 8223,
+        "post_onset_recent5y": {
+          "exposed_rate": 0.1273,
+          "clean_rate": 0.0961,
+          "diff_pp": 3.128,
+          "se_pp": 1.12,
+          "t": 2.79,
+          "ci95_pp": [
+            0.93,
+            5.32
+          ],
+          "n_rows": 8223,
+          "n_exposed_rows": 2560
+        },
+        "post_onset_any": {
+          "exposed_rate": 0.1096,
+          "clean_rate": 0.0996,
+          "diff_pp": 1.009,
+          "se_pp": 1.481,
+          "t": 0.68,
+          "ci95_pp": [
+            -1.89,
+            3.91
+          ],
+          "n_rows": 8223,
+          "n_exposed_rows": 5089
+        },
+        "post_file_recent5y": {
+          "exposed_rate": 0.0832,
+          "clean_rate": 0.0692,
+          "diff_pp": 1.398,
+          "se_pp": 0.971,
+          "t": 1.44,
+          "ci95_pp": [
+            -0.5,
+            3.3
+          ],
+          "n_rows": 8223,
+          "n_exposed_rows": 2560
+        }
+      },
+      "size_tercile_cutpoints_log_assets": [
+        5.54,
+        7.84
+      ],
+      "by_size_tercile_prepost": {
+        "never_filed__size_bottom_tercile": {
+          "n_rows": 5241,
+          "n_exposed5y": 1768,
+          "pre_onset_recent5y": {
+            "exposed_rate": 0.1657,
+            "clean_rate": 0.1578,
+            "diff_pp": 0.794,
+            "se_pp": 1.381,
+            "t": 0.57,
+            "ci95_pp": [
+              -1.91,
+              3.5
+            ],
+            "n_rows": 5241,
+            "n_exposed_rows": 1768
+          },
+          "post_onset_recent5y": {
+            "exposed_rate": 0.1742,
+            "clean_rate": 0.1699,
+            "diff_pp": 0.433,
+            "se_pp": 1.364,
+            "t": 0.32,
+            "ci95_pp": [
+              -2.24,
+              3.11
+            ],
+            "n_rows": 5241,
+            "n_exposed_rows": 1768
+          },
+          "did_onset_recent5y": {
+            "pre_gap_pp": 0.794,
+            "post_change_clean_pp": 1.209,
+            "diff_in_gaps_pp": -0.361,
+            "se_pp": 1.813,
+            "t": -0.2,
+            "ci95_pp": [
+              -3.91,
+              3.19
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_recent5y_cohortFE": {
+            "pre_gap_pp": 0.573,
+            "se_pre_pp": 1.287,
+            "diff_in_gaps_pp": -1.603,
+            "se_pp": 1.732,
+            "t": -0.93,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "post_onset_recent5y_yearFE": {
+            "diff_pp": -1.031,
+            "se_pp": 1.31,
+            "t": -0.79
+          }
+        },
+        "never_filed__size_middle_tercile": {
+          "n_rows": 5347,
+          "n_exposed5y": 1880,
+          "pre_onset_recent5y": {
+            "exposed_rate": 0.1766,
+            "clean_rate": 0.18,
+            "diff_pp": -0.339,
+            "se_pp": 1.311,
+            "t": -0.26,
+            "ci95_pp": [
+              -2.91,
+              2.23
+            ],
+            "n_rows": 5347,
+            "n_exposed_rows": 1880
+          },
+          "post_onset_recent5y": {
+            "exposed_rate": 0.1856,
+            "clean_rate": 0.169,
+            "diff_pp": 1.662,
+            "se_pp": 1.262,
+            "t": 1.32,
+            "ci95_pp": [
+              -0.81,
+              4.14
+            ],
+            "n_rows": 5347,
+            "n_exposed_rows": 1880
+          },
+          "did_onset_recent5y": {
+            "pre_gap_pp": -0.339,
+            "post_change_clean_pp": -1.096,
+            "diff_in_gaps_pp": 2.0,
+            "se_pp": 1.721,
+            "t": 1.16,
+            "ci95_pp": [
+              -1.37,
+              5.37
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_recent5y_cohortFE": {
+            "pre_gap_pp": 0.901,
+            "se_pre_pp": 1.174,
+            "diff_in_gaps_pp": -1.662,
+            "se_pp": 1.513,
+            "t": -1.1,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "post_onset_recent5y_yearFE": {
+            "diff_pp": -0.761,
+            "se_pp": 1.11,
+            "t": -0.69
+          }
+        },
+        "never_filed__size_top_tercile": {
+          "n_rows": 5190,
+          "n_exposed5y": 1954,
+          "pre_onset_recent5y": {
+            "exposed_rate": 0.1801,
+            "clean_rate": 0.1449,
+            "diff_pp": 3.521,
+            "se_pp": 1.636,
+            "t": 2.15,
+            "ci95_pp": [
+              0.32,
+              6.73
+            ],
+            "n_rows": 5190,
+            "n_exposed_rows": 1954
+          },
+          "post_onset_recent5y": {
+            "exposed_rate": 0.1904,
+            "clean_rate": 0.1384,
+            "diff_pp": 5.194,
+            "se_pp": 1.559,
+            "t": 3.33,
+            "ci95_pp": [
+              2.14,
+              8.25
+            ],
+            "n_rows": 5190,
+            "n_exposed_rows": 1954
+          },
+          "did_onset_recent5y": {
+            "pre_gap_pp": 3.521,
+            "post_change_clean_pp": -0.649,
+            "diff_in_gaps_pp": 1.672,
+            "se_pp": 1.806,
+            "t": 0.93,
+            "ci95_pp": [
+              -1.87,
+              5.21
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_recent5y_cohortFE": {
+            "pre_gap_pp": 3.016,
+            "se_pre_pp": 1.386,
+            "diff_in_gaps_pp": -1.92,
+            "se_pp": 1.566,
+            "t": -1.23,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "post_onset_recent5y_yearFE": {
+            "diff_pp": 1.096,
+            "se_pp": 1.286,
+            "t": 0.85
+          }
+        },
+        "all_pairs__size_bottom_tercile": {
+          "n_rows": 10636,
+          "n_exposed5y": 3865,
+          "pre_onset_recent5y": {
+            "exposed_rate": 0.3151,
+            "clean_rate": 0.2818,
+            "diff_pp": 3.335,
+            "se_pp": 1.139,
+            "t": 2.93,
+            "ci95_pp": [
+              1.1,
+              5.57
+            ],
+            "n_rows": 10636,
+            "n_exposed_rows": 3865
+          },
+          "post_onset_recent5y": {
+            "exposed_rate": 0.1964,
+            "clean_rate": 0.1828,
+            "diff_pp": 1.354,
+            "se_pp": 0.994,
+            "t": 1.36,
+            "ci95_pp": [
+              -0.59,
+              3.3
+            ],
+            "n_rows": 10636,
+            "n_exposed_rows": 3865
+          },
+          "did_onset_recent5y": {
+            "pre_gap_pp": 3.335,
+            "post_change_clean_pp": -9.895,
+            "diff_in_gaps_pp": -1.981,
+            "se_pp": 1.451,
+            "t": -1.37,
+            "ci95_pp": [
+              -4.82,
+              0.86
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_recent5y_cohortFE": {
+            "pre_gap_pp": 2.676,
+            "se_pre_pp": 1.119,
+            "diff_in_gaps_pp": -1.771,
+            "se_pp": 1.388,
+            "t": -1.28,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "post_onset_recent5y_yearFE": {
+            "diff_pp": 0.905,
+            "se_pp": 0.923,
+            "t": 0.98
+          }
+        },
+        "all_pairs__size_middle_tercile": {
+          "n_rows": 12811,
+          "n_exposed5y": 4966,
+          "pre_onset_recent5y": {
+            "exposed_rate": 0.29,
+            "clean_rate": 0.2943,
+            "diff_pp": -0.436,
+            "se_pp": 1.019,
+            "t": -0.43,
+            "ci95_pp": [
+              -2.43,
+              1.56
+            ],
+            "n_rows": 12811,
+            "n_exposed_rows": 4966
+          },
+          "post_onset_recent5y": {
+            "exposed_rate": 0.21,
+            "clean_rate": 0.1871,
+            "diff_pp": 2.29,
+            "se_pp": 0.898,
+            "t": 2.55,
+            "ci95_pp": [
+              0.53,
+              4.05
+            ],
+            "n_rows": 12811,
+            "n_exposed_rows": 4966
+          },
+          "did_onset_recent5y": {
+            "pre_gap_pp": -0.436,
+            "post_change_clean_pp": -10.72,
+            "diff_in_gaps_pp": 2.726,
+            "se_pp": 1.246,
+            "t": 2.19,
+            "ci95_pp": [
+              0.28,
+              5.17
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_recent5y_cohortFE": {
+            "pre_gap_pp": 0.614,
+            "se_pre_pp": 0.911,
+            "diff_in_gaps_pp": -1.414,
+            "se_pp": 1.063,
+            "t": -1.33,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "post_onset_recent5y_yearFE": {
+            "diff_pp": -0.799,
+            "se_pp": 0.774,
+            "t": -1.03
+          }
+        },
+        "all_pairs__size_top_tercile": {
+          "n_rows": 15987,
+          "n_exposed5y": 6336,
+          "pre_onset_recent5y": {
+            "exposed_rate": 0.2707,
+            "clean_rate": 0.2416,
+            "diff_pp": 2.904,
+            "se_pp": 0.966,
+            "t": 3.01,
+            "ci95_pp": [
+              1.01,
+              4.8
+            ],
+            "n_rows": 15987,
+            "n_exposed_rows": 6336
+          },
+          "post_onset_recent5y": {
+            "exposed_rate": 0.2307,
+            "clean_rate": 0.1764,
+            "diff_pp": 5.439,
+            "se_pp": 0.919,
+            "t": 5.92,
+            "ci95_pp": [
+              3.64,
+              7.24
+            ],
+            "n_rows": 15987,
+            "n_exposed_rows": 6336
+          },
+          "did_onset_recent5y": {
+            "pre_gap_pp": 2.904,
+            "post_change_clean_pp": -6.528,
+            "diff_in_gaps_pp": 2.535,
+            "se_pp": 1.022,
+            "t": 2.48,
+            "ci95_pp": [
+              0.53,
+              4.54
+            ],
+            "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+          },
+          "did_onset_recent5y_cohortFE": {
+            "pre_gap_pp": 1.842,
+            "se_pre_pp": 0.874,
+            "diff_in_gaps_pp": -0.878,
+            "se_pp": 0.961,
+            "t": -0.91,
+            "controls": [
+              "formation-year FE + formation-year x post FE"
+            ]
+          },
+          "post_onset_recent5y_yearFE": {
+            "diff_pp": 0.964,
+            "se_pp": 0.787,
+            "t": 1.22
+          }
+        }
+      }
+    },
+    "prior_exposure_stock": {
+      "share_pairs_with_prior_exposed_tie": 0.7297,
+      "mean_prior_exposed_ties": 3.631,
+      "did_file_cohortFE_priorstock": {
+        "pre_gap_pp": 4.62,
+        "se_pre_pp": 0.5,
+        "diff_in_gaps_pp": -3.346,
+        "se_pp": 0.596,
+        "t": -5.62,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "log1_prior_exposed (+ x post)",
+          "log1_prior_inbound (+ x post)"
+        ]
+      },
+      "did_onset_cohortFE_priorstock": {
+        "pre_gap_pp": 2.07,
+        "se_pre_pp": 0.473,
+        "diff_in_gaps_pp": -0.477,
+        "se_pp": 0.537,
+        "t": -0.89,
+        "controls": [
+          "formation-year FE + formation-year x post FE",
+          "log1_prior_exposed (+ x post)",
+          "log1_prior_inbound (+ x post)"
+        ]
+      },
+      "first_exposed_tie": {
+        "n_rows": 15018,
+        "pre_file": {
+          "exposed_rate": 0.2913,
+          "clean_rate": 0.2211,
+          "diff_pp": 7.019,
+          "se_pp": 0.854,
+          "t": 8.22,
+          "ci95_pp": [
+            5.35,
+            8.69
+          ],
+          "n_rows": 15018,
+          "n_exposed_rows": 8717
+        },
+        "post_file": {
+          "exposed_rate": 0.2905,
+          "clean_rate": 0.2949,
+          "diff_pp": -0.441,
+          "se_pp": 0.941,
+          "t": -0.47,
+          "ci95_pp": [
+            -2.29,
+            1.4
+          ],
+          "n_rows": 15018,
+          "n_exposed_rows": 8717
+        },
+        "did_file": {
+          "pre_gap_pp": 7.019,
+          "post_change_clean_pp": 7.38,
+          "diff_in_gaps_pp": -7.46,
+          "se_pp": 1.131,
+          "t": -6.6,
+          "ci95_pp": [
+            -9.68,
+            -5.24
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "pre_onset": {
+          "exposed_rate": 0.2777,
+          "clean_rate": 0.2452,
+          "diff_pp": 3.253,
+          "se_pp": 0.888,
+          "t": 3.66,
+          "ci95_pp": [
+            1.51,
+            4.99
+          ],
+          "n_rows": 15018,
+          "n_exposed_rows": 8717
+        },
+        "post_onset": {
+          "exposed_rate": 0.1918,
+          "clean_rate": 0.1741,
+          "diff_pp": 1.771,
+          "se_pp": 0.745,
+          "t": 2.38,
+          "ci95_pp": [
+            0.31,
+            3.23
+          ],
+          "n_rows": 15018,
+          "n_exposed_rows": 8717
+        },
+        "did_onset": {
+          "pre_gap_pp": 3.253,
+          "post_change_clean_pp": -7.11,
+          "diff_in_gaps_pp": -1.482,
+          "se_pp": 1.014,
+          "t": -1.46,
+          "ci95_pp": [
+            -3.47,
+            0.5
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "clean_post_onset": {
+          "exposed_rate": 0.1529,
+          "clean_rate": 0.148,
+          "diff_pp": 0.491,
+          "se_pp": 0.969,
+          "t": 0.51,
+          "ci95_pp": [
+            -1.41,
+            2.39
+          ],
+          "n_rows": 7405,
+          "n_exposed_rows": 3878
+        },
+        "clean_post_onset_recent5y": {
+          "exposed_rate": 0.1675,
+          "clean_rate": 0.142,
+          "diff_pp": 2.55,
+          "se_pp": 1.001,
+          "t": 2.55,
+          "ci95_pp": [
+            0.59,
+            4.51
+          ],
+          "n_rows": 7405,
+          "n_exposed_rows": 2477
+        }
+      }
+    },
+    "warrant_wave_2021": {
+      "filings_2021": 1595,
+      "filings_2021_blank_check": 485,
+      "share_blank_check": 0.3041,
+      "blank_check_filings_2021_04_12_to_06_30": 207,
+      "example_registrant": "dMY Technology Group, Inc. II",
+      "example_filing_date": "2021-04-27"
+    },
+    "worked_example": {
+      "origin": "MUFG Americas Holdings Corp",
+      "destination": "Stride, Inc.",
+      "tie_formed": "2017-04-13",
+      "origin_last_filing_before_tie": "2016-05-09",
+      "origin_filings_before_tie": 6,
+      "destination_first_onset_after_tie": "2017-07-01",
+      "destination_first_filing_after_tie": "2017-10-27",
+      "years_from_origin_filing_to_tie": 0.93,
+      "months_from_tie_to_onset": 2.6
+    },
+    "strict_clean_origins": {
+      "share_clean_origins_filing_within_3y_after": 0.1437,
+      "n_rows": 52877,
+      "pre_file": {
+        "exposed_rate": 0.2944,
+        "clean_rate": 0.2425,
+        "diff_pp": 5.197,
+        "se_pp": 0.695,
+        "t": 7.48,
+        "ci95_pp": [
+          3.83,
+          6.56
+        ],
+        "n_rows": 52877,
+        "n_exposed_rows": 36913
+      },
+      "post_file": {
+        "exposed_rate": 0.2596,
+        "clean_rate": 0.2292,
+        "diff_pp": 3.038,
+        "se_pp": 0.69,
+        "t": 4.4,
+        "ci95_pp": [
+          1.69,
+          4.39
+        ],
+        "n_rows": 52877,
+        "n_exposed_rows": 36913
+      },
+      "did_file": {
+        "pre_gap_pp": 5.197,
+        "post_change_clean_pp": -1.328,
+        "diff_in_gaps_pp": -2.159,
+        "se_pp": 0.779,
+        "t": -2.77,
+        "ci95_pp": [
+          -3.69,
+          -0.63
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2793,
+        "clean_rate": 0.2365,
+        "diff_pp": 4.286,
+        "se_pp": 0.69,
+        "t": 6.21,
+        "ci95_pp": [
+          2.93,
+          5.64
+        ],
+        "n_rows": 52877,
+        "n_exposed_rows": 36913
+      },
+      "post_onset": {
+        "exposed_rate": 0.1787,
+        "clean_rate": 0.1532,
+        "diff_pp": 2.559,
+        "se_pp": 0.558,
+        "t": 4.58,
+        "ci95_pp": [
+          1.46,
+          3.65
+        ],
+        "n_rows": 52877,
+        "n_exposed_rows": 36913
+      },
+      "did_onset": {
+        "pre_gap_pp": 4.286,
+        "post_change_clean_pp": -8.331,
+        "diff_in_gaps_pp": -1.728,
+        "se_pp": 0.713,
+        "t": -2.42,
+        "ci95_pp": [
+          -3.12,
+          -0.33
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "recent_pre_onset": {
+        "exposed_rate": 0.2872,
+        "clean_rate": 0.2532,
+        "diff_pp": 3.394,
+        "se_pp": 0.577,
+        "t": 5.89,
+        "ci95_pp": [
+          2.26,
+          4.52
+        ],
+        "n_rows": 52877,
+        "n_exposed_rows": 20496
+      },
+      "recent_post_onset": {
+        "exposed_rate": 0.1962,
+        "clean_rate": 0.1551,
+        "diff_pp": 4.117,
+        "se_pp": 0.505,
+        "t": 8.15,
+        "ci95_pp": [
+          3.13,
+          5.11
+        ],
+        "n_rows": 52877,
+        "n_exposed_rows": 20496
+      },
+      "recent_did_onset": {
+        "pre_gap_pp": 3.394,
+        "post_change_clean_pp": -9.817,
+        "diff_in_gaps_pp": 0.723,
+        "se_pp": 0.646,
+        "t": 1.12,
+        "ci95_pp": [
+          -0.54,
+          1.99
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.1521,
+        "clean_rate": 0.1152,
+        "diff_pp": 3.688,
+        "se_pp": 0.73,
+        "t": 5.05,
+        "ci95_pp": [
+          2.26,
+          5.12
+        ],
+        "n_rows": 20004,
+        "n_exposed_rows": 6938
+      },
+      "did_onset_cohortFE": {
+        "pre_gap_pp": 3.965,
+        "se_pre_pp": 0.629,
+        "diff_in_gaps_pp": -1.476,
+        "se_pp": 0.664,
+        "t": -2.22,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "recent_did_onset_cohortFE": {
+        "pre_gap_pp": 3.583,
+        "se_pre_pp": 0.56,
+        "diff_in_gaps_pp": -1.232,
+        "se_pp": 0.622,
+        "t": -1.98,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      }
+    },
+    "both_directions_pooled": {
+      "n_rows": 141958,
+      "life_plus1y_file": {
+        "exposed_rate": 0.2477,
+        "clean_rate": 0.1688,
+        "diff_pp": 7.883,
+        "se_pp": 0.973,
+        "t": 8.1,
+        "ci95_pp": [
+          5.98,
+          9.79
+        ],
+        "n_rows": 149754,
+        "n_exposed_rows": 80326
+      },
+      "life_plus1y_onset": {
+        "exposed_rate": 0.1748,
+        "clean_rate": 0.1147,
+        "diff_pp": 6.01,
+        "se_pp": 0.741,
+        "t": 8.11,
+        "ci95_pp": [
+          4.56,
+          7.46
+        ],
+        "n_rows": 149754,
+        "n_exposed_rows": 80326
+      },
+      "pre_file": {
+        "exposed_rate": 0.2825,
+        "clean_rate": 0.1702,
+        "diff_pp": 11.23,
+        "se_pp": 1.017,
+        "t": 11.04,
+        "ci95_pp": [
+          9.24,
+          13.22
+        ],
+        "n_rows": 141958,
+        "n_exposed_rows": 75561
+      },
+      "post_file": {
+        "exposed_rate": 0.2074,
+        "clean_rate": 0.147,
+        "diff_pp": 6.039,
+        "se_pp": 0.912,
+        "t": 6.62,
+        "ci95_pp": [
+          4.25,
+          7.83
+        ],
+        "n_rows": 141958,
+        "n_exposed_rows": 75561
+      },
+      "did_file": {
+        "pre_gap_pp": 11.23,
+        "post_change_clean_pp": -2.321,
+        "diff_in_gaps_pp": -5.191,
+        "se_pp": 0.647,
+        "t": -8.03,
+        "ci95_pp": [
+          -6.46,
+          -3.92
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2438,
+        "clean_rate": 0.154,
+        "diff_pp": 8.986,
+        "se_pp": 0.945,
+        "t": 9.51,
+        "ci95_pp": [
+          7.13,
+          10.84
+        ],
+        "n_rows": 141958,
+        "n_exposed_rows": 75561
+      },
+      "post_onset": {
+        "exposed_rate": 0.1453,
+        "clean_rate": 0.0944,
+        "diff_pp": 5.086,
+        "se_pp": 0.63,
+        "t": 8.08,
+        "ci95_pp": [
+          3.85,
+          6.32
+        ],
+        "n_rows": 141958,
+        "n_exposed_rows": 75561
+      },
+      "did_onset": {
+        "pre_gap_pp": 8.986,
+        "post_change_clean_pp": -5.955,
+        "diff_in_gaps_pp": -3.901,
+        "se_pp": 0.63,
+        "t": -6.19,
+        "ci95_pp": [
+          -5.14,
+          -2.67
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "never_restated_post_file": {
+        "exposed_rate": 0.198,
+        "clean_rate": 0.1138,
+        "diff_pp": 8.419,
+        "se_pp": 1.203,
+        "t": 7.0,
+        "ci95_pp": [
+          6.06,
+          10.78
+        ],
+        "n_rows": 66397,
+        "n_exposed_rows": 26799
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.1242,
+        "clean_rate": 0.0672,
+        "diff_pp": 5.696,
+        "se_pp": 0.866,
+        "t": 6.58,
+        "ci95_pp": [
+          4.0,
+          7.39
+        ],
+        "n_rows": 66397,
+        "n_exposed_rows": 26799
+      },
+      "reverse_direction_post_file": {
+        "exposed_rate": 0.1728,
+        "clean_rate": 0.1654,
+        "diff_pp": 0.733,
+        "se_pp": 0.47,
+        "t": 1.56,
+        "ci95_pp": [
+          -0.19,
+          1.65
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 30683
+      },
+      "reverse_direction_pre_file": {
+        "exposed_rate": 0.263,
+        "clean_rate": 0.221,
+        "diff_pp": 4.195,
+        "se_pp": 0.542,
+        "t": 7.74,
+        "ci95_pp": [
+          3.13,
+          5.26
+        ],
+        "n_rows": 55557,
+        "n_exposed_rows": 30683
+      }
+    },
+    "onset_formed_by_2019": {
+      "n_rows": 42950,
+      "pre_onset": {
+        "exposed_rate": 0.274,
+        "clean_rate": 0.2392,
+        "diff_pp": 3.479,
+        "se_pp": 0.76,
+        "t": 4.58,
+        "ci95_pp": [
+          1.99,
+          4.97
+        ],
+        "n_rows": 42950,
+        "n_exposed_rows": 28245
+      },
+      "post_onset": {
+        "exposed_rate": 0.2033,
+        "clean_rate": 0.1742,
+        "diff_pp": 2.903,
+        "se_pp": 0.663,
+        "t": 4.38,
+        "ci95_pp": [
+          1.6,
+          4.2
+        ],
+        "n_rows": 42950,
+        "n_exposed_rows": 28245
+      },
+      "did_onset": {
+        "pre_gap_pp": 3.479,
+        "post_change_clean_pp": -6.501,
+        "diff_in_gaps_pp": -0.576,
+        "se_pp": 0.788,
+        "t": -0.73,
+        "ci95_pp": [
+          -2.12,
+          0.97
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_onset_cohortFE": {
+        "pre_gap_pp": 3.332,
+        "se_pre_pp": 0.696,
+        "diff_in_gaps_pp": -0.423,
+        "se_pp": 0.741,
+        "t": -0.57,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "recent_pre_onset": {
+        "exposed_rate": 0.2809,
+        "clean_rate": 0.2495,
+        "diff_pp": 3.142,
+        "se_pp": 0.626,
+        "t": 5.02,
+        "ci95_pp": [
+          1.92,
+          4.37
+        ],
+        "n_rows": 42950,
+        "n_exposed_rows": 17284
+      },
+      "recent_post_onset": {
+        "exposed_rate": 0.2142,
+        "clean_rate": 0.1792,
+        "diff_pp": 3.502,
+        "se_pp": 0.58,
+        "t": 6.04,
+        "ci95_pp": [
+          2.36,
+          4.64
+        ],
+        "n_rows": 42950,
+        "n_exposed_rows": 17284
+      },
+      "recent_did_onset": {
+        "pre_gap_pp": 3.142,
+        "post_change_clean_pp": -7.025,
+        "diff_in_gaps_pp": 0.36,
+        "se_pp": 0.701,
+        "t": 0.51,
+        "ci95_pp": [
+          -1.01,
+          1.73
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "recent_did_onset_cohortFE": {
+        "pre_gap_pp": 2.896,
+        "se_pre_pp": 0.611,
+        "diff_in_gaps_pp": -0.161,
+        "se_pp": 0.686,
+        "t": -0.23,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      }
+    },
+    "attrition_after_window": {
+      "share_dst_active_after_window": 0.6415,
+      "share_exposed": 0.6536,
+      "share_clean": 0.6174,
+      "share_recent_exposed": 0.6695,
+      "share_not_recent": 0.6251,
+      "n_rows": 35638,
+      "pre_file": {
+        "exposed_rate": 0.2951,
+        "clean_rate": 0.2549,
+        "diff_pp": 4.022,
+        "se_pp": 0.81,
+        "t": 4.97,
+        "ci95_pp": [
+          2.43,
+          5.61
+        ],
+        "n_rows": 35638,
+        "n_exposed_rows": 24127
+      },
+      "post_file": {
+        "exposed_rate": 0.2934,
+        "clean_rate": 0.2932,
+        "diff_pp": 0.021,
+        "se_pp": 0.858,
+        "t": 0.02,
+        "ci95_pp": [
+          -1.66,
+          1.7
+        ],
+        "n_rows": 35638,
+        "n_exposed_rows": 24127
+      },
+      "did_file": {
+        "pre_gap_pp": 4.022,
+        "post_change_clean_pp": 3.831,
+        "diff_in_gaps_pp": -4.001,
+        "se_pp": 0.987,
+        "t": -4.05,
+        "ci95_pp": [
+          -5.94,
+          -2.07
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_file_cohortFE": {
+        "pre_gap_pp": 5.611,
+        "se_pre_pp": 0.718,
+        "diff_in_gaps_pp": -4.074,
+        "se_pp": 0.865,
+        "t": -4.71,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "pre_onset": {
+        "exposed_rate": 0.2862,
+        "clean_rate": 0.2557,
+        "diff_pp": 3.053,
+        "se_pp": 0.816,
+        "t": 3.74,
+        "ci95_pp": [
+          1.45,
+          4.65
+        ],
+        "n_rows": 35638,
+        "n_exposed_rows": 24127
+      },
+      "post_onset": {
+        "exposed_rate": 0.2293,
+        "clean_rate": 0.2165,
+        "diff_pp": 1.284,
+        "se_pp": 0.746,
+        "t": 1.72,
+        "ci95_pp": [
+          -0.18,
+          2.75
+        ],
+        "n_rows": 35638,
+        "n_exposed_rows": 24127
+      },
+      "did_onset": {
+        "pre_gap_pp": 3.053,
+        "post_change_clean_pp": -3.918,
+        "diff_in_gaps_pp": -1.769,
+        "se_pp": 0.895,
+        "t": -1.98,
+        "ci95_pp": [
+          -3.52,
+          -0.01
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_onset_cohortFE": {
+        "pre_gap_pp": 2.834,
+        "se_pre_pp": 0.714,
+        "diff_in_gaps_pp": -1.276,
+        "se_pp": 0.818,
+        "t": -1.56,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "recent_did_onset": {
+        "pre_gap_pp": 2.831,
+        "post_change_clean_pp": -5.48,
+        "diff_in_gaps_pp": 0.948,
+        "se_pp": 0.772,
+        "t": 1.23,
+        "ci95_pp": [
+          -0.56,
+          2.46
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "recent_did_onset_cohortFE": {
+        "pre_gap_pp": 2.369,
+        "se_pre_pp": 0.638,
+        "diff_in_gaps_pp": -0.955,
+        "se_pp": 0.721,
+        "t": -1.32,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      },
+      "clean_post_onset": {
+        "exposed_rate": 0.1739,
+        "clean_rate": 0.1742,
+        "diff_pp": -0.028,
+        "se_pp": 1.172,
+        "t": -0.02,
+        "ci95_pp": [
+          -2.33,
+          2.27
+        ],
+        "n_rows": 12829,
+        "n_exposed_rows": 7753
+      },
+      "clean_post_onset_recent5y": {
+        "exposed_rate": 0.1875,
+        "clean_rate": 0.1669,
+        "diff_pp": 2.057,
+        "se_pp": 0.963,
+        "t": 2.14,
+        "ci95_pp": [
+          0.17,
+          3.94
+        ],
+        "n_rows": 12829,
+        "n_exposed_rows": 4389
+      },
+      "never_restated_post_onset": {
+        "exposed_rate": 0.2061,
+        "clean_rate": 0.1941,
+        "diff_pp": 1.192,
+        "se_pp": 1.144,
+        "t": 1.04,
+        "ci95_pp": [
+          -1.05,
+          3.43
+        ],
+        "n_rows": 15148,
+        "n_exposed_rows": 9245
+      }
+    },
+    "destination_prior_restatement_share": {
+      "exposed": 0.5956,
+      "clean": 0.4665
+    },
+    "never_restated_destinations": {
+      "n_rows": 24874,
+      "share_of_rows": 0.4477,
+      "post_file_3y": {
+        "exposed_rate": 0.259,
+        "clean_rate": 0.2435,
+        "diff_pp": 1.546,
+        "se_pp": 1.026,
+        "t": 1.51,
+        "ci95_pp": [
+          -0.46,
+          3.56
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 14928
+      },
+      "post_onset_3y": {
+        "exposed_rate": 0.1624,
+        "clean_rate": 0.1418,
+        "diff_pp": 2.061,
+        "se_pp": 0.782,
+        "t": 2.64,
+        "ci95_pp": [
+          0.53,
+          3.59
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 14928
+      },
+      "pre_onset_3y": {
+        "exposed_rate": 0.1735,
+        "clean_rate": 0.1519,
+        "diff_pp": 2.158,
+        "se_pp": 0.853,
+        "t": 2.53,
+        "ci95_pp": [
+          0.49,
+          3.83
+        ],
+        "n_rows": 24874,
+        "n_exposed_rows": 14928
+      },
+      "did_onset": {
+        "pre_gap_pp": 2.158,
+        "post_change_clean_pp": -1.015,
+        "diff_in_gaps_pp": -0.097,
+        "se_pp": 0.986,
+        "t": -0.1,
+        "ci95_pp": [
+          -2.03,
+          1.84
+        ],
+        "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+      },
+      "did_onset_cohortFE": {
+        "pre_gap_pp": 2.004,
+        "se_pre_pp": 0.773,
+        "diff_in_gaps_pp": 0.743,
+        "se_pp": 0.889,
+        "t": 0.84,
+        "controls": [
+          "formation-year FE + formation-year x post FE"
+        ]
+      }
+    },
+    "equal_window_by_cohort": {
+      "2004-2007": {
+        "pre_file_pp": 11.37,
+        "post_file_pp": 2.662,
+        "did": {
+          "pre_gap_pp": 11.37,
+          "post_change_clean_pp": 7.952,
+          "diff_in_gaps_pp": -8.708,
+          "se_pp": 3.112,
+          "t": -2.8,
+          "ci95_pp": [
+            -14.81,
+            -2.61
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "exposed_share": 0.4405,
+        "n_rows": 4810
+      },
+      "2008-2012": {
+        "pre_file_pp": 8.042,
+        "post_file_pp": 4.635,
+        "did": {
+          "pre_gap_pp": 8.042,
+          "post_change_clean_pp": -4.087,
+          "diff_in_gaps_pp": -3.407,
+          "se_pp": 1.566,
+          "t": -2.18,
+          "ci95_pp": [
+            -6.48,
+            -0.34
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "exposed_share": 0.6334,
+        "n_rows": 14748
+      },
+      "2013-2017": {
+        "pre_file_pp": 4.413,
+        "post_file_pp": 2.088,
+        "did": {
+          "pre_gap_pp": 4.413,
+          "post_change_clean_pp": -0.132,
+          "diff_in_gaps_pp": -2.324,
+          "se_pp": 1.223,
+          "t": -1.9,
+          "ci95_pp": [
+            -4.72,
+            0.07
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "exposed_share": 0.7178,
+        "n_rows": 16168
+      },
+      "2018-2022": {
+        "pre_file_pp": 3.738,
+        "post_file_pp": -0.516,
+        "did": {
+          "pre_gap_pp": 3.738,
+          "post_change_clean_pp": 2.189,
+          "diff_in_gaps_pp": -4.255,
+          "se_pp": 1.175,
+          "t": -3.62,
+          "ci95_pp": [
+            -6.56,
+            -1.95
+          ],
+          "method": "stacked pre/post (3y each) rows per directional pair; exposed x post; two-way clustered (src, dst)"
+        },
+        "exposed_share": 0.6983,
+        "n_rows": 19831
+      }
+    },
+    "left_censoring_robustness_formed_2008plus": {
+      "file": {
+        "exposed_rate": 0.2959,
+        "clean_rate": 0.2625,
+        "diff_pp": 3.336,
+        "se_pp": 0.692,
+        "t": 4.82,
+        "ci95_pp": [
+          1.98,
+          4.69
+        ],
+        "n_rows": 54524,
+        "n_exposed_rows": 37356
+      },
+      "onset": {
+        "exposed_rate": 0.2073,
+        "clean_rate": 0.1773,
+        "diff_pp": 3.002,
+        "se_pp": 0.581,
+        "t": 5.17,
+        "ci95_pp": [
+          1.86,
+          4.14
+        ],
+        "n_rows": 54524,
+        "n_exposed_rows": 37356
+      }
+    },
+    "destination_firm_adjusted": {
+      "file": {
+        "raw_gap_pp": 15.9,
+        "raw_se_pp": 1.23,
+        "adjusted_gap_pp": 7.98,
+        "se_pp": 1.35,
+        "n_firms": 10623
+      },
+      "onset": {
+        "raw_gap_pp": 14.17,
+        "raw_se_pp": 1.03,
+        "adjusted_gap_pp": 4.53,
+        "se_pp": 1.14,
+        "n_firms": 10623
+      }
+    }
+  },
+  "K4_network_by_year": {
+    "2004": {
+      "nodes": 288,
+      "edges": 1794,
+      "n_communities": 105,
+      "modularity": 0.1509,
+      "cross_edge_ratio": 0.0,
+      "lcc_share": 0.2014
+    },
+    "2005": {
+      "nodes": 1157,
+      "edges": 2599,
+      "n_communities": 404,
+      "modularity": 0.5935,
+      "cross_edge_ratio": 0.0,
+      "lcc_share": 0.0501
+    },
+    "2006": {
+      "nodes": 2256,
+      "edges": 4068,
+      "n_communities": 646,
+      "modularity": 0.8294,
+      "cross_edge_ratio": 0.0,
+      "lcc_share": 0.0257
+    },
+    "2007": {
+      "nodes": 3379,
+      "edges": 5809,
+      "n_communities": 719,
+      "modularity": 0.9018,
+      "cross_edge_ratio": 0.0088,
+      "lcc_share": 0.3161
+    },
+    "2008": {
+      "nodes": 4269,
+      "edges": 7300,
+      "n_communities": 763,
+      "modularity": 0.9181,
+      "cross_edge_ratio": 0.0199,
+      "lcc_share": 0.453
+    },
+    "2009": {
+      "nodes": 4849,
+      "edges": 8892,
+      "n_communities": 768,
+      "modularity": 0.9106,
+      "cross_edge_ratio": 0.0341,
+      "lcc_share": 0.5533
+    },
+    "2010": {
+      "nodes": 5521,
+      "edges": 10923,
+      "n_communities": 680,
+      "modularity": 0.902,
+      "cross_edge_ratio": 0.0617,
+      "lcc_share": 0.6742
+    },
+    "2011": {
+      "nodes": 6161,
+      "edges": 13092,
+      "n_communities": 617,
+      "modularity": 0.8669,
+      "cross_edge_ratio": 0.1023,
+      "lcc_share": 0.7466
+    },
+    "2012": {
+      "nodes": 6778,
+      "edges": 15028,
+      "n_communities": 612,
+      "modularity": 0.8379,
+      "cross_edge_ratio": 0.1338,
+      "lcc_share": 0.7737
+    },
+    "2013": {
+      "nodes": 7295,
+      "edges": 17277,
+      "n_communities": 611,
+      "modularity": 0.8146,
+      "cross_edge_ratio": 0.1585,
+      "lcc_share": 0.7888
+    },
+    "2014": {
+      "nodes": 7765,
+      "edges": 19319,
+      "n_communities": 602,
+      "modularity": 0.798,
+      "cross_edge_ratio": 0.1756,
+      "lcc_share": 0.8049
+    },
+    "2015": {
+      "nodes": 8108,
+      "edges": 21059,
+      "n_communities": 599,
+      "modularity": 0.7784,
+      "cross_edge_ratio": 0.1952,
+      "lcc_share": 0.8167
+    },
+    "2016": {
+      "nodes": 8420,
+      "edges": 22867,
+      "n_communities": 597,
+      "modularity": 0.7662,
+      "cross_edge_ratio": 0.2066,
+      "lcc_share": 0.8194
+    },
+    "2017": {
+      "nodes": 8743,
+      "edges": 24203,
+      "n_communities": 594,
+      "modularity": 0.7558,
+      "cross_edge_ratio": 0.219,
+      "lcc_share": 0.8288
+    },
+    "2018": {
+      "nodes": 9171,
+      "edges": 25789,
+      "n_communities": 612,
+      "modularity": 0.7475,
+      "cross_edge_ratio": 0.2259,
+      "lcc_share": 0.8313
+    },
+    "2019": {
+      "nodes": 9556,
+      "edges": 27473,
+      "n_communities": 630,
+      "modularity": 0.7392,
+      "cross_edge_ratio": 0.2348,
+      "lcc_share": 0.8336
+    },
+    "2020": {
+      "nodes": 10062,
+      "edges": 29327,
+      "n_communities": 647,
+      "modularity": 0.7304,
+      "cross_edge_ratio": 0.2445,
+      "lcc_share": 0.8381
+    },
+    "2021": {
+      "nodes": 10803,
+      "edges": 31820,
+      "n_communities": 658,
+      "modularity": 0.7186,
+      "cross_edge_ratio": 0.2575,
+      "lcc_share": 0.8481
+    },
+    "2022": {
+      "nodes": 11224,
+      "edges": 33692,
+      "n_communities": 650,
+      "modularity": 0.7149,
+      "cross_edge_ratio": 0.2615,
+      "lcc_share": 0.8618
+    },
+    "2023": {
+      "nodes": 11520,
+      "edges": 35171,
+      "n_communities": 648,
+      "modularity": 0.712,
+      "cross_edge_ratio": 0.2657,
+      "lcc_share": 0.8677
+    }
+  },
+  "K4_h5": {
+    "n_rows_with_community": 59334,
+    "n_exposed_rows": 39475,
+    "n_exposed_unique_pairs": 36721,
+    "within_exposed_rate": 0.3075,
+    "cross_exposed_rate": 0.2926,
+    "n_within_exposed": 30252,
+    "n_cross_exposed": 9223,
+    "cross_minus_within_exposed_file": {
+      "diff_pp": -1.491,
+      "se_pp": 0.841,
+      "t": -1.77
+    },
+    "interaction_exposed_x_cross_file": {
+      "exposed_pp": 2.349,
+      "cross_pp": -1.506,
+      "exposed_x_cross_pp": 0.015,
+      "se_interaction_pp": 1.332,
+      "t_interaction": 0.01
+    },
+    "cross_minus_within_exposed_onset": {
+      "diff_pp": -1.419,
+      "se_pp": 0.736,
+      "t": -1.93
+    },
+    "interaction_exposed_x_cross_onset": {
+      "exposed_pp": 2.326,
+      "cross_pp": -1.065,
+      "exposed_x_cross_pp": -0.353,
+      "se_interaction_pp": 1.126,
+      "t_interaction": -0.31
+    },
+    "cross_minus_within_exposed_file_3y": {
+      "diff_pp": -1.183,
+      "se_pp": 0.837,
+      "t": -1.41,
+      "n_exposed": 36913,
+      "share_cross_exposed": 0.2274
+    },
+    "interaction_exposed_x_cross_file_3y": {
+      "exposed_pp": 0.759,
+      "cross_pp": -1.035,
+      "exposed_x_cross_pp": -0.147,
+      "se_interaction_pp": 1.34,
+      "t_interaction": -0.11,
+      "n_rows": 55557
+    },
+    "cross_minus_within_exposed_onset_3y": {
+      "diff_pp": -0.08,
+      "se_pp": 0.723,
+      "t": -0.11,
+      "n_exposed": 36913,
+      "share_cross_exposed": 0.2274
+    },
+    "interaction_exposed_x_cross_onset_3y": {
+      "exposed_pp": 1.926,
+      "cross_pp": 0.5,
+      "exposed_x_cross_pp": -0.58,
+      "se_interaction_pp": 1.119,
+      "t_interaction": -0.52,
+      "n_rows": 55557
+    },
+    "cross_minus_within_exposed_file_3y_2012plus": {
+      "diff_pp": 0.003,
+      "se_pp": 0.885,
+      "t": 0.0,
+      "n_exposed": 27750,
+      "share_cross_exposed": 0.277
+    },
+    "interaction_exposed_x_cross_file_3y_2012plus": {
+      "exposed_pp": 0.76,
+      "cross_pp": 0.309,
+      "exposed_x_cross_pp": -0.306,
+      "se_interaction_pp": 1.381,
+      "t_interaction": -0.22,
+      "n_rows": 39224
+    },
+    "cross_minus_within_exposed_onset_3y_2012plus": {
+      "diff_pp": 1.002,
+      "se_pp": 0.752,
+      "t": 1.33,
+      "n_exposed": 27750,
+      "share_cross_exposed": 0.277
+    },
+    "interaction_exposed_x_cross_onset_3y_2012plus": {
+      "exposed_pp": 1.158,
+      "cross_pp": 1.168,
+      "exposed_x_cross_pp": -0.166,
+      "se_interaction_pp": 1.128,
+      "t_interaction": -0.15,
+      "n_rows": 39224
+    }
+  },
+  "K3_cohorts_fixed_window": {
+    "2004-2007": {
+      "file_3y": {
+        "exposed_rate": 0.3997,
+        "clean_rate": 0.3731,
+        "diff_pp": 2.662,
+        "se_pp": 2.618,
+        "t": 1.02,
+        "ci95_pp": [
+          -2.47,
+          7.79
+        ],
+        "n_rows": 4810,
+        "n_exposed_rows": 2119
+      },
+      "onset_3y": {
+        "exposed_rate": 0.185,
+        "clean_rate": 0.175,
+        "diff_pp": 0.997,
+        "se_pp": 1.565,
+        "t": 0.64,
+        "ci95_pp": [
+          -2.07,
+          4.06
+        ],
+        "n_rows": 4810,
+        "n_exposed_rows": 2119
+      },
+      "pre_onset_3y": {
+        "exposed_rate": 0.2784,
+        "clean_rate": 0.2598,
+        "diff_pp": 1.868,
+        "se_pp": 1.555,
+        "t": 1.2,
+        "ci95_pp": [
+          -1.18,
+          4.92
+        ],
+        "n_rows": 4810,
+        "n_exposed_rows": 2119
+      },
+      "exposed_share": 0.4405,
+      "n_rows": 4810
+    },
+    "2008-2012": {
+      "file_3y": {
+        "exposed_rate": 0.2792,
+        "clean_rate": 0.2328,
+        "diff_pp": 4.635,
+        "se_pp": 1.494,
+        "t": 3.1,
+        "ci95_pp": [
+          1.71,
+          7.56
+        ],
+        "n_rows": 14748,
+        "n_exposed_rows": 9341
+      },
+      "onset_3y": {
+        "exposed_rate": 0.2378,
+        "clean_rate": 0.1844,
+        "diff_pp": 5.338,
+        "se_pp": 1.315,
+        "t": 4.06,
+        "ci95_pp": [
+          2.76,
+          7.91
+        ],
+        "n_rows": 14748,
+        "n_exposed_rows": 9341
+      },
+      "pre_onset_3y": {
+        "exposed_rate": 0.2814,
+        "clean_rate": 0.2325,
+        "diff_pp": 4.897,
+        "se_pp": 1.428,
+        "t": 3.43,
+        "ci95_pp": [
+          2.1,
+          7.7
+        ],
+        "n_rows": 14748,
+        "n_exposed_rows": 9341
+      },
+      "exposed_share": 0.6334,
+      "n_rows": 14748
+    },
+    "2013-2017": {
+      "file_3y": {
+        "exposed_rate": 0.2677,
+        "clean_rate": 0.2468,
+        "diff_pp": 2.088,
+        "se_pp": 1.045,
+        "t": 2.0,
+        "ci95_pp": [
+          0.04,
+          4.14
+        ],
+        "n_rows": 16168,
+        "n_exposed_rows": 11606
+      },
+      "onset_3y": {
+        "exposed_rate": 0.2024,
+        "clean_rate": 0.1732,
+        "diff_pp": 2.923,
+        "se_pp": 0.911,
+        "t": 3.21,
+        "ci95_pp": [
+          1.14,
+          4.71
+        ],
+        "n_rows": 16168,
+        "n_exposed_rows": 11606
+      },
+      "pre_onset_3y": {
+        "exposed_rate": 0.2818,
+        "clean_rate": 0.2503,
+        "diff_pp": 3.151,
+        "se_pp": 1.04,
+        "t": 3.03,
+        "ci95_pp": [
+          1.11,
+          5.19
+        ],
+        "n_rows": 16168,
+        "n_exposed_rows": 11606
+      },
+      "exposed_share": 0.7178,
+      "n_rows": 16168
+    },
+    "2018-2022": {
+      "file_3y": {
+        "exposed_rate": 0.2181,
+        "clean_rate": 0.2233,
+        "diff_pp": -0.516,
+        "se_pp": 0.916,
+        "t": -0.56,
+        "ci95_pp": [
+          -2.31,
+          1.28
+        ],
+        "n_rows": 19831,
+        "n_exposed_rows": 13847
+      },
+      "onset_3y": {
+        "exposed_rate": 0.1181,
+        "clean_rate": 0.122,
+        "diff_pp": -0.384,
+        "se_pp": 0.613,
+        "t": -0.63,
+        "ci95_pp": [
+          -1.59,
+          0.82
+        ],
+        "n_rows": 19831,
+        "n_exposed_rows": 13847
+      },
+      "pre_onset_3y": {
+        "exposed_rate": 0.2759,
+        "clean_rate": 0.261,
+        "diff_pp": 1.491,
+        "se_pp": 0.941,
+        "t": 1.59,
+        "ci95_pp": [
+          -0.35,
+          3.34
+        ],
+        "n_rows": 19831,
+        "n_exposed_rows": 13847
+      },
+      "exposed_share": 0.6983,
+      "n_rows": 19831
+    },
+    "linear_trend_in_gap_per_year_file_3y": {
+      "pp_per_year": -0.248,
+      "se_pp": 0.142,
+      "t": -1.75
+    }
+  },
+  "K2_panel": {
+    "estimation_sample": {
+      "firm_years": 98644,
+      "firms": 11948,
+      "years": [
+        2005,
+        2023
+      ],
+      "rate_file": 0.1195,
+      "rate_onset": 0.089,
+      "mean_nexp_lag1": 0.452,
+      "mean_nexp_boy": 1.8663,
+      "share_nexp_lag1_pos": 0.2211,
+      "firm_years_excl_blank_check": 96970,
+      "blank_check_firms_in_panel": 386
+    },
+    "models": {
+      "lag1_file_excl_blank_check": {
+        "dep": "restate_file",
+        "exposure": "nexp_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": -0.001053,
+          "se": 0.002164,
+          "t": -0.49,
+          "p": 0.62639
+        },
+        "turnover_coef": {
+          "coef": 0.003823,
+          "se": 0.001616,
+          "t": 2.37,
+          "p": 0.01799
+        },
+        "r2_within": 0.00111,
+        "n": 96970,
+        "oster": {
+          "beta_uncontrolled": 0.001629
+        }
+      },
+      "lag1_onset_excl_blank_check": {
+        "dep": "restate_onset",
+        "exposure": "nexp_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.001554,
+          "se": 0.00195,
+          "t": 0.8,
+          "p": 0.42566
+        },
+        "turnover_coef": {
+          "coef": -0.000875,
+          "se": 0.001434,
+          "t": -0.61,
+          "p": 0.54155
+        },
+        "r2_within": 0.00165,
+        "n": 96970,
+        "oster": {
+          "beta_uncontrolled": 0.000179
+        }
+      },
+      "contemporaneous_file_no_turnover (old timing, old controls)": {
+        "dep": "restate_file",
+        "exposure": "nexp_t",
+        "controls": [
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.001881,
+          "se": 0.000938,
+          "t": 2.0,
+          "p": 0.04498
+        },
+        "turnover_coef": {
+          "coef": -0.002025,
+          "se": 0.00054,
+          "t": -3.75,
+          "p": 0.00018
+        },
+        "r2_within": 0.00102,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.002582,
+          "R2_uncontrolled": 0.00012,
+          "beta_controlled": 0.001881,
+          "R2_controlled": 0.00102,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.001643,
+            "delta_for_beta0": 7.895
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.001087,
+            "delta_for_beta0": 2.369
+          }
+        }
+      },
+      "contemporaneous_file (old timing)": {
+        "dep": "restate_file",
+        "exposure": "nexp_t",
+        "controls": [
+          "nnew_t",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.003215,
+          "se": 0.002225,
+          "t": 1.44,
+          "p": 0.14851
+        },
+        "turnover_coef": {
+          "coef": -0.001071,
+          "se": 0.001603,
+          "t": -0.67,
+          "p": 0.50407
+        },
+        "r2_within": 0.00102,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.002582,
+          "R2_uncontrolled": 0.00012,
+          "beta_controlled": 0.003215,
+          "R2_controlled": 0.00102,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.00343,
+            "delta_for_beta0": -14.947
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.003932,
+            "delta_for_beta0": -4.484
+          }
+        }
+      },
+      "lag1_file": {
+        "dep": "restate_file",
+        "exposure": "nexp_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": -0.000671,
+          "se": 0.002168,
+          "t": -0.31,
+          "p": 0.75687
+        },
+        "turnover_coef": {
+          "coef": 0.003371,
+          "se": 0.001617,
+          "t": 2.09,
+          "p": 0.03705
+        },
+        "r2_within": 0.00117,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.001376,
+          "R2_uncontrolled": 3e-05,
+          "beta_controlled": -0.000671,
+          "R2_controlled": 0.00117,
+          "Rmax_1.3x": {
+            "beta_star_delta1": -0.001302,
+            "delta_for_beta0": -1.064
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": -0.002774,
+            "delta_for_beta0": -0.319
+          }
+        }
+      },
+      "lag1_file_plus_prior": {
+        "dep": "restate_file",
+        "exposure": "nexp_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa",
+          "had_prior_restate"
+        ],
+        "exposure_coef": {
+          "coef": 0.000247,
+          "se": 0.002145,
+          "t": 0.12,
+          "p": 0.90826
+        },
+        "turnover_coef": {
+          "coef": 0.003013,
+          "se": 0.001596,
+          "t": 1.89,
+          "p": 0.05909
+        },
+        "r2_within": 0.04192,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.001376,
+          "R2_uncontrolled": 3e-05,
+          "beta_controlled": 0.000247,
+          "R2_controlled": 0.04192,
+          "Rmax_1.3x": {
+            "beta_star_delta1": -9.2e-05,
+            "delta_for_beta0": 0.729
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": -0.000882,
+            "delta_for_beta0": 0.219
+          }
+        }
+      },
+      "lag1_onset": {
+        "dep": "restate_onset",
+        "exposure": "nexp_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.00204,
+          "se": 0.001944,
+          "t": 1.05,
+          "p": 0.29388
+        },
+        "turnover_coef": {
+          "coef": -0.001548,
+          "se": 0.001435,
+          "t": -1.08,
+          "p": 0.28075
+        },
+        "r2_within": 0.00167,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": -0.000261,
+          "R2_uncontrolled": 0.0,
+          "beta_controlled": 0.00204,
+          "R2_controlled": 0.00167,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.002731,
+            "delta_for_beta0": -2.953
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.004343,
+            "delta_for_beta0": -0.886
+          }
+        }
+      },
+      "lag1_onset_plus_prior": {
+        "dep": "restate_onset",
+        "exposure": "nexp_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa",
+          "had_prior_restate"
+        ],
+        "exposure_coef": {
+          "coef": 0.002494,
+          "se": 0.001945,
+          "t": 1.28,
+          "p": 0.19969
+        },
+        "turnover_coef": {
+          "coef": -0.001725,
+          "se": 0.001437,
+          "t": -1.2,
+          "p": 0.22992
+        },
+        "r2_within": 0.01404,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": -0.000261,
+          "R2_uncontrolled": 0.0,
+          "beta_controlled": 0.002494,
+          "R2_controlled": 0.01404,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.003321,
+            "delta_for_beta0": -3.018
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.00525,
+            "delta_for_beta0": -0.905
+          }
+        }
+      },
+      "boy_stock_file": {
+        "dep": "restate_file",
+        "exposure": "nexp_boy",
+        "controls": [
+          "nalive_boy",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": -0.002764,
+          "se": 0.001508,
+          "t": -1.83,
+          "p": 0.06677
+        },
+        "turnover_coef": {
+          "coef": 0.001416,
+          "se": 0.001461,
+          "t": 0.97,
+          "p": 0.33237
+        },
+        "r2_within": 0.00101,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": -0.00259,
+          "R2_uncontrolled": 0.00031,
+          "beta_controlled": -0.002764,
+          "R2_controlled": 0.00101,
+          "Rmax_1.3x": {
+            "beta_star_delta1": -0.00284,
+            "delta_for_beta0": -36.47
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": -0.003017,
+            "delta_for_beta0": -10.941
+          }
+        }
+      },
+      "boy_stock_onset": {
+        "dep": "restate_onset",
+        "exposure": "nexp_boy",
+        "controls": [
+          "nalive_boy",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.00163,
+          "se": 0.001369,
+          "t": 1.19,
+          "p": 0.23365
+        },
+        "turnover_coef": {
+          "coef": -0.000831,
+          "se": 0.001359,
+          "t": -0.61,
+          "p": 0.54106
+        },
+        "r2_within": 0.00168,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": -0.000889,
+          "R2_uncontrolled": 5e-05,
+          "beta_controlled": 0.00163,
+          "R2_controlled": 0.00168,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.002407,
+            "delta_for_beta0": -2.098
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.00422,
+            "delta_for_beta0": -0.629
+          }
+        }
+      },
+      "lag1_file_exposed5y": {
+        "dep": "restate_file",
+        "exposure": "nexp5_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": -0.002365,
+          "se": 0.002254,
+          "t": -1.05,
+          "p": 0.29423
+        },
+        "turnover_coef": {
+          "coef": 0.00381,
+          "se": 0.0011,
+          "t": 3.46,
+          "p": 0.00053
+        },
+        "r2_within": 0.00118,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.001416,
+          "R2_uncontrolled": 1e-05,
+          "beta_controlled": -0.002365,
+          "R2_controlled": 0.00118,
+          "Rmax_1.3x": {
+            "beta_star_delta1": -0.003512,
+            "delta_for_beta0": -2.06
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": -0.00619,
+            "delta_for_beta0": -0.618
+          }
+        }
+      },
+      "lag1_file_exposed5y_plus_prior": {
+        "dep": "restate_file",
+        "exposure": "nexp5_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa",
+          "had_prior_restate"
+        ],
+        "exposure_coef": {
+          "coef": -0.000798,
+          "se": 0.002232,
+          "t": -0.36,
+          "p": 0.72077
+        },
+        "turnover_coef": {
+          "coef": 0.00348,
+          "se": 0.001095,
+          "t": 3.18,
+          "p": 0.00148
+        },
+        "r2_within": 0.04192,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.001416,
+          "R2_uncontrolled": 1e-05,
+          "beta_controlled": -0.000798,
+          "R2_controlled": 0.04192,
+          "Rmax_1.3x": {
+            "beta_star_delta1": -0.001462,
+            "delta_for_beta0": -1.201
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": -0.003012,
+            "delta_for_beta0": -0.36
+          }
+        }
+      },
+      "lag1_onset_exposed5y_plus_prior": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa",
+          "had_prior_restate"
+        ],
+        "exposure_coef": {
+          "coef": 0.002152,
+          "se": 0.002044,
+          "t": 1.05,
+          "p": 0.2925
+        },
+        "turnover_coef": {
+          "coef": -0.000854,
+          "se": 0.000953,
+          "t": -0.9,
+          "p": 0.37041
+        },
+        "r2_within": 0.01404,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.000347,
+          "R2_uncontrolled": 0.0,
+          "beta_controlled": 0.002152,
+          "R2_controlled": 0.01404,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.002694,
+            "delta_for_beta0": -3.973
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.003958,
+            "delta_for_beta0": -1.192
+          }
+        }
+      },
+      "boy_stock_onset_exposed5y": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_boy",
+        "controls": [
+          "nalive_boy",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.000975,
+          "se": 0.001377,
+          "t": 0.71,
+          "p": 0.47883
+        },
+        "turnover_coef": {
+          "coef": -0.000154,
+          "se": 0.001117,
+          "t": -0.14,
+          "p": 0.8902
+        },
+        "r2_within": 0.00166,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": -0.00084,
+          "R2_uncontrolled": 2e-05,
+          "beta_controlled": 0.000975,
+          "R2_controlled": 0.00166,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.001526,
+            "delta_for_beta0": -1.773
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.00281,
+            "delta_for_beta0": -0.532
+          }
+        }
+      },
+      "boy_stock_onset_exposed5y_plus_prior": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_boy",
+        "controls": [
+          "nalive_boy",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa",
+          "had_prior_restate"
+        ],
+        "exposure_coef": {
+          "coef": 0.001441,
+          "se": 0.001366,
+          "t": 1.05,
+          "p": 0.29152
+        },
+        "turnover_coef": {
+          "coef": -0.000452,
+          "se": 0.001093,
+          "t": -0.41,
+          "p": 0.67889
+        },
+        "r2_within": 0.01404,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": -0.00084,
+          "R2_uncontrolled": 2e-05,
+          "beta_controlled": 0.001441,
+          "R2_controlled": 0.01404,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.002126,
+            "delta_for_beta0": -2.103
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.003725,
+            "delta_for_beta0": -0.631
+          }
+        }
+      },
+      "lag1_onset_inbound_recent5y_plus_prior": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_in_lag1",
+        "controls": [
+          "nnew_in_lag1",
+          "nnew_out_lag1",
+          "nexp5_out_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa",
+          "had_prior_restate"
+        ],
+        "exposure_coef": {
+          "coef": 0.003653,
+          "se": 0.002937,
+          "t": 1.24,
+          "p": 0.21357
+        },
+        "turnover_coef": {
+          "coef": -0.002008,
+          "se": 0.001272,
+          "t": -1.58,
+          "p": 0.11442
+        },
+        "r2_within": 0.01407,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.000143,
+          "R2_uncontrolled": 0.0,
+          "beta_controlled": 0.003653,
+          "R2_controlled": 0.01407,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.004706,
+            "delta_for_beta0": -3.469
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.007163,
+            "delta_for_beta0": -1.041
+          }
+        }
+      },
+      "lag1_onset_exposed5y_no_prior_control": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.001377,
+          "se": 0.002049,
+          "t": 0.67,
+          "p": 0.50169
+        },
+        "turnover_coef": {
+          "coef": -0.00069,
+          "se": 0.000954,
+          "t": -0.72,
+          "p": 0.46937
+        },
+        "r2_within": 0.00166,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.000347,
+          "R2_uncontrolled": 0.0,
+          "beta_controlled": 0.001377,
+          "R2_controlled": 0.00166,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.001686,
+            "delta_for_beta0": -4.452
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.002408,
+            "delta_for_beta0": -1.336
+          }
+        }
+      },
+      "lag1_file_inbound_recent5y_plus_prior": {
+        "dep": "restate_file",
+        "exposure": "nexp5_in_lag1",
+        "controls": [
+          "nnew_in_lag1",
+          "nnew_out_lag1",
+          "nexp5_out_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa",
+          "had_prior_restate"
+        ],
+        "exposure_coef": {
+          "coef": 0.003892,
+          "se": 0.003135,
+          "t": 1.24,
+          "p": 0.21439
+        },
+        "turnover_coef": {
+          "coef": 0.001738,
+          "se": 0.001434,
+          "t": 1.21,
+          "p": 0.22535
+        },
+        "r2_within": 0.04199,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.004493,
+          "R2_uncontrolled": 8e-05,
+          "beta_controlled": 0.003892,
+          "R2_controlled": 0.04199,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.003711,
+            "delta_for_beta0": 21.537
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.00329,
+            "delta_for_beta0": 6.461
+          }
+        }
+      },
+      "lag1_onset_exposed5y": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_lag1",
+        "controls": [
+          "nnew_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.001377,
+          "se": 0.002049,
+          "t": 0.67,
+          "p": 0.50169
+        },
+        "turnover_coef": {
+          "coef": -0.00069,
+          "se": 0.000954,
+          "t": -0.72,
+          "p": 0.46937
+        },
+        "r2_within": 0.00166,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.000347,
+          "R2_uncontrolled": 0.0,
+          "beta_controlled": 0.001377,
+          "R2_controlled": 0.00166,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.001686,
+            "delta_for_beta0": -4.452
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.002408,
+            "delta_for_beta0": -1.336
+          }
+        }
+      },
+      "lag1_file_no_turnover_control": {
+        "dep": "restate_file",
+        "exposure": "nexp_lag1",
+        "controls": [
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.003381,
+          "se": 0.001035,
+          "t": 3.27,
+          "p": 0.00109
+        },
+        "turnover_coef": {
+          "coef": -0.002646,
+          "se": 0.000555,
+          "t": -4.77,
+          "p": 0.0
+        },
+        "r2_within": 0.00111,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.001376,
+          "R2_uncontrolled": 3e-05,
+          "beta_controlled": 0.003381,
+          "R2_controlled": 0.00111,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.004,
+            "delta_for_beta0": -5.465
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.005444,
+            "delta_for_beta0": -1.639
+          }
+        }
+      },
+      "lag1_file_inbound_only": {
+        "dep": "restate_file",
+        "exposure": "nexp_in_lag1",
+        "controls": [
+          "nnew_in_lag1",
+          "nnew_out_lag1",
+          "nexp_out_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": -2.7e-05,
+          "se": 0.003449,
+          "t": -0.01,
+          "p": 0.99369
+        },
+        "turnover_coef": {
+          "coef": 0.003241,
+          "se": 0.002615,
+          "t": 1.24,
+          "p": 0.21527
+        },
+        "r2_within": 0.00118,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": 0.002239,
+          "R2_uncontrolled": 6e-05,
+          "beta_controlled": -2.7e-05,
+          "R2_controlled": 0.00118,
+          "Rmax_1.3x": {
+            "beta_star_delta1": -0.000742,
+            "delta_for_beta0": -0.038
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": -0.00241,
+            "delta_for_beta0": -0.011
+          }
+        }
+      },
+      "lag1_onset_inbound_only": {
+        "dep": "restate_onset",
+        "exposure": "nexp_in_lag1",
+        "controls": [
+          "nnew_in_lag1",
+          "nnew_out_lag1",
+          "nexp_out_lag1",
+          "degree_lag",
+          "betweenness_lag",
+          "size",
+          "leverage",
+          "roa"
+        ],
+        "exposure_coef": {
+          "coef": 0.001127,
+          "se": 0.003083,
+          "t": 0.37,
+          "p": 0.71463
+        },
+        "turnover_coef": {
+          "coef": -0.001436,
+          "se": 0.00238,
+          "t": -0.6,
+          "p": 0.54626
+        },
+        "r2_within": 0.0017,
+        "n": 98644,
+        "oster": {
+          "beta_uncontrolled": -0.000939,
+          "R2_uncontrolled": 1e-05,
+          "beta_controlled": 0.001127,
+          "R2_controlled": 0.0017,
+          "Rmax_1.3x": {
+            "beta_star_delta1": 0.001752,
+            "delta_for_beta0": -1.805
+          },
+          "Rmax_2.0x": {
+            "beta_star_delta1": 0.003209,
+            "delta_for_beta0": -0.541
+          }
+        }
+      }
+    },
+    "between_firm_screening": {
+      "restate_file": {
+        "baseline_auc": 0.6584,
+        "baseline_coef_had_prior_restate": 0.3855,
+        "nexp_lag1": {
+          "coef": 0.0152,
+          "se": 0.0186,
+          "z": 0.82,
+          "auc": 0.6584,
+          "auc_gain": 0.0,
+          "lr_stat": 0.68
+        },
+        "nexp_boy": {
+          "coef": -0.0189,
+          "se": 0.0072,
+          "z": -2.62,
+          "auc": 0.6585,
+          "auc_gain": 0.0001,
+          "lr_stat": 7.0
+        },
+        "nexp5_lag1": {
+          "coef": 0.0071,
+          "se": 0.0177,
+          "z": 0.4,
+          "auc": 0.6584,
+          "auc_gain": 0.0,
+          "lr_stat": 0.16
+        },
+        "nexp5_boy": {
+          "coef": -0.0104,
+          "se": 0.008,
+          "z": -1.29,
+          "auc": 0.6584,
+          "auc_gain": -0.0,
+          "lr_stat": 1.69
+        }
+      },
+      "restate_onset": {
+        "baseline_auc": 0.5975,
+        "baseline_coef_had_prior_restate": 0.3173,
+        "nexp_lag1": {
+          "coef": 0.0302,
+          "se": 0.0216,
+          "z": 1.39,
+          "auc": 0.5976,
+          "auc_gain": 0.0001,
+          "lr_stat": 1.98
+        },
+        "nexp_boy": {
+          "coef": -0.002,
+          "se": 0.0076,
+          "z": -0.26,
+          "auc": 0.5975,
+          "auc_gain": 0.0,
+          "lr_stat": 0.07
+        },
+        "nexp5_lag1": {
+          "coef": 0.0373,
+          "se": 0.02,
+          "z": 1.87,
+          "auc": 0.5975,
+          "auc_gain": 0.0,
+          "lr_stat": 3.47
+        },
+        "nexp5_boy": {
+          "coef": 0.0102,
+          "se": 0.0084,
+          "z": 1.22,
+          "auc": 0.5975,
+          "auc_gain": -0.0,
+          "lr_stat": 1.46
+        }
+      }
+    },
+    "between_firm_screening_out_of_sample": {
+      "train_years": [
+        2005,
+        2016
+      ],
+      "test_years": [
+        2017,
+        2023
+      ],
+      "n_train": 59870,
+      "n_test": 38774,
+      "restate_file": {
+        "baseline_auc_test": 0.5232,
+        "test_event_rate": 0.0747,
+        "nexp_lag1": {
+          "coef_train": -0.0293,
+          "auc_test": 0.5232,
+          "auc_gain_test": -0.0001
+        },
+        "nexp_boy": {
+          "coef_train": -0.032,
+          "auc_test": 0.5258,
+          "auc_gain_test": 0.0025
+        },
+        "nexp5_lag1": {
+          "coef_train": -0.0268,
+          "auc_test": 0.5246,
+          "auc_gain_test": 0.0014
+        },
+        "nexp5_boy": {
+          "coef_train": -0.0333,
+          "auc_test": 0.5242,
+          "auc_gain_test": 0.0009
+        }
+      },
+      "restate_onset": {
+        "baseline_auc_test": 0.5176,
+        "test_event_rate": 0.0635,
+        "nexp_lag1": {
+          "coef_train": 0.0528,
+          "auc_test": 0.5184,
+          "auc_gain_test": 0.0008
+        },
+        "nexp_boy": {
+          "coef_train": 0.001,
+          "auc_test": 0.5176,
+          "auc_gain_test": -0.0
+        },
+        "nexp5_lag1": {
+          "coef_train": 0.0524,
+          "auc_test": 0.5173,
+          "auc_gain_test": -0.0003
+        },
+        "nexp5_boy": {
+          "coef_train": 0.0091,
+          "auc_test": 0.5176,
+          "auc_gain_test": 0.0
+        }
+      }
+    },
+    "nickell_check": {
+      "lag1_onset_exposed5y_plus_prior_yearFE_only": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_lag1",
+        "exposure_coef": {
+          "coef": 0.002765,
+          "se": 0.001905,
+          "t": 1.45,
+          "p": 0.14661
+        },
+        "history_coef": {
+          "coef": 0.02487,
+          "se": 0.00223,
+          "t": 11.16,
+          "p": 0.0
+        },
+        "n": 98644
+      },
+      "lag1_onset_exposed5y_plus_pre2005_history_yearFE_only": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_lag1",
+        "exposure_coef": {
+          "coef": 0.003286,
+          "se": 0.00191,
+          "t": 1.72,
+          "p": 0.0854
+        },
+        "history_coef": {
+          "coef": 0.013495,
+          "se": 0.003831,
+          "t": 3.52,
+          "p": 0.00043
+        },
+        "n": 98644
+      },
+      "lag1_onset_inbound_recent5y_plus_prior_yearFE_only": {
+        "dep": "restate_onset",
+        "exposure": "nexp5_in_lag1",
+        "exposure_coef": {
+          "coef": 0.002858,
+          "se": 0.002746,
+          "t": 1.04,
+          "p": 0.29805
+        },
+        "history_coef": {
+          "coef": 0.024906,
+          "se": 0.002229,
+          "t": 11.17,
+          "p": 0.0
+        },
+        "n": 98644
+      },
+      "lag1_file_exposed5y_plus_prior_yearFE_only": {
+        "dep": "restate_file",
+        "exposure": "nexp5_lag1",
+        "exposure_coef": {
+          "coef": 0.001202,
+          "se": 0.002142,
+          "t": 0.56,
+          "p": 0.57485
+        },
+        "history_coef": {
+          "coef": 0.037274,
+          "se": 0.002404,
+          "t": 15.5,
+          "p": 0.0
+        },
+        "n": 98644
+      }
+    },
+    "onset_rows_2005_2020": {
+      "lag1_onset_exposed5y": {
+        "exposure_coef": {
+          "coef": 0.002326,
+          "se": 0.002381,
+          "t": 0.98,
+          "p": 0.32847
+        },
+        "n": 80965
+      },
+      "lag1_onset_exposed5y_plus_prior": {
+        "exposure_coef": {
+          "coef": 0.003171,
+          "se": 0.002376,
+          "t": 1.33,
+          "p": 0.18212
+        },
+        "n": 80965
+      },
+      "lag1_onset_inbound_recent5y_plus_prior": {
+        "exposure_coef": {
+          "coef": 0.004952,
+          "se": 0.003453,
+          "t": 1.43,
+          "p": 0.15159
+        },
+        "n": 80965
+      },
+      "lag1_onset": {
+        "exposure_coef": {
+          "coef": 0.002303,
+          "se": 0.002334,
+          "t": 0.99,
+          "p": 0.32361
+        },
+        "n": 80965
+      }
+    }
+  },
+  "K5_survival": {
+    "n_edges": 59334,
+    "share_ongoing": 0.4817,
+    "share_prior_any": 0.6653,
+    "share_prior_5y": 0.3596,
+    "terminated_by": {
+      "ongoing": 28583,
+      "destination": 18083,
+      "origin": 11881,
+      "both": 787
+    },
+    "prior_any": {
+      "km_prior": {
+        "n": 39475,
+        "events": 20276,
+        "S5": 0.583,
+        "S10": 0.441,
+        "median": 7.21
+      },
+      "km_clean": {
+        "n": 19859,
+        "events": 10475,
+        "S5": 0.567,
+        "S10": 0.44,
+        "median": 6.35
+      },
+      "logrank_p": 0.019344978781931317,
+      "share_origin_seat_ends_with_firm_continuing": 0.5787,
+      "cox_any_dissolution": {
+        "hr": 0.998,
+        "ci95": [
+          0.957,
+          1.041
+        ],
+        "p": 0.9296141453303636,
+        "events": 30751,
+        "ph_test_p": 0.35162384518895673
+      },
+      "cox_destination_seat_ended": {
+        "hr": 0.98,
+        "ci95": [
+          0.938,
+          1.025
+        ],
+        "p": 0.38129146657597557,
+        "events": 18083,
+        "ph_test_p": 0.24151400754873895
+      },
+      "cox_destination_seat_ended_covariates": {
+        "hr": 0.972,
+        "ci95": [
+          0.93,
+          1.015
+        ],
+        "p": 0.19871002322744472,
+        "events": 18083,
+        "covariate_hr": {
+          "seats_at_birth": 0.984,
+          "dest_prior_any": 1.09,
+          "origin_feed_age": 0.993,
+          "dest_feed_age": 0.969,
+          "origin_tenure_years": 1.013
+        }
+      },
+      "cox_destination_seat_ended_piecewise": {
+        "0_2y": {
+          "hr": 0.918,
+          "ci95": [
+            0.859,
+            0.982
+          ],
+          "p": 0.012503055723132843,
+          "events": 8128,
+          "at_risk": 59334
+        },
+        "2_5y": {
+          "hr": 0.943,
+          "ci95": [
+            0.886,
+            1.003
+          ],
+          "p": 0.06110221760116001,
+          "events": 6325,
+          "at_risk": 45143
+        },
+        "5y_plus": {
+          "hr": 1.17,
+          "ci95": [
+            1.056,
+            1.297
+          ],
+          "p": 0.0026886575807251204,
+          "events": 3630,
+          "at_risk": 26947
+        }
+      },
+      "cox_origin_seat_ended": {
+        "hr": 1.064,
+        "ci95": [
+          0.985,
+          1.15
+        ],
+        "p": 0.11712585606294355,
+        "events": 11881,
+        "ph_test_p": 0.0017320315066982222
+      },
+      "cox_origin_seat_ended_covariates": {
+        "hr": 1.152,
+        "ci95": [
+          1.068,
+          1.243
+        ],
+        "p": 0.00026077206370111235,
+        "events": 11881,
+        "covariate_hr": {
+          "seats_at_birth": 0.967,
+          "dest_prior_any": 1.016,
+          "origin_feed_age": 0.98,
+          "dest_feed_age": 1.0,
+          "origin_tenure_years": 0.888
+        }
+      },
+      "cox_origin_seat_ended_piecewise": {
+        "0_2y": {
+          "hr": 1.09,
+          "ci95": [
+            1.002,
+            1.187
+          ],
+          "p": 0.046022656348019685,
+          "events": 5793,
+          "at_risk": 59334
+        },
+        "2_5y": {
+          "hr": 1.102,
+          "ci95": [
+            0.987,
+            1.23
+          ],
+          "p": 0.08454528781018743,
+          "events": 3544,
+          "at_risk": 45143
+        },
+        "5y_plus": {
+          "hr": 1.365,
+          "ci95": [
+            1.163,
+            1.602
+          ],
+          "p": 0.00014299281193040866,
+          "events": 2544,
+          "at_risk": 26947
+        }
+      },
+      "cox_origin_seat_ended_firm_continues": {
+        "hr": 1.145,
+        "ci95": [
+          1.039,
+          1.262
+        ],
+        "p": 0.006185990953627759,
+        "events": 6876,
+        "ph_test_p": 0.13536860770392814
+      },
+      "cox_origin_seat_ended_firm_exit": {
+        "hr": 0.964,
+        "ci95": [
+          0.859,
+          1.083
+        ],
+        "p": 0.5365904251696274,
+        "events": 5005,
+        "ph_test_p": 0.0059426774420536215
+      }
+    },
+    "prior_5y": {
+      "km_prior": {
+        "n": 21335,
+        "events": 12396,
+        "S5": 0.557,
+        "S10": 0.406,
+        "median": 6.09
+      },
+      "km_clean": {
+        "n": 37999,
+        "events": 18355,
+        "S5": 0.589,
+        "S10": 0.464,
+        "median": 7.79
+      },
+      "logrank_p": 1.838082582633264e-36,
+      "share_origin_seat_ends_with_firm_continuing": 0.5787,
+      "cox_any_dissolution": {
+        "hr": 1.152,
+        "ci95": [
+          1.11,
+          1.196
+        ],
+        "p": 1.624376308500324e-13,
+        "events": 30751,
+        "ph_test_p": 0.003930343118428667
+      },
+      "cox_destination_seat_ended": {
+        "hr": 1.021,
+        "ci95": [
+          0.98,
+          1.063
+        ],
+        "p": 0.3143056871938158,
+        "events": 18083,
+        "ph_test_p": 0.6516332738262862
+      },
+      "cox_destination_seat_ended_covariates": {
+        "hr": 0.998,
+        "ci95": [
+          0.959,
+          1.038
+        ],
+        "p": 0.9169406040275033,
+        "events": 18083,
+        "covariate_hr": {
+          "seats_at_birth": 0.984,
+          "dest_prior_any": 1.089,
+          "origin_feed_age": 0.992,
+          "dest_feed_age": 0.969,
+          "origin_tenure_years": 1.013
+        }
+      },
+      "cox_destination_seat_ended_piecewise": {
+        "0_2y": {
+          "hr": 0.96,
+          "ci95": [
+            0.901,
+            1.022
+          ],
+          "p": 0.20321468829417103,
+          "events": 8128,
+          "at_risk": 59334
+        },
+        "2_5y": {
+          "hr": 0.941,
+          "ci95": [
+            0.887,
+            0.999
+          ],
+          "p": 0.044642848123794855,
+          "events": 6325,
+          "at_risk": 45143
+        },
+        "5y_plus": {
+          "hr": 1.194,
+          "ci95": [
+            1.094,
+            1.304
+          ],
+          "p": 7.485104619849108e-05,
+          "events": 3630,
+          "at_risk": 26947
+        }
+      },
+      "cox_origin_seat_ended": {
+        "hr": 1.425,
+        "ci95": [
+          1.336,
+          1.518
+        ],
+        "p": 1.62911570135472e-27,
+        "events": 11881,
+        "ph_test_p": 0.0022340798018575326
+      },
+      "cox_origin_seat_ended_covariates": {
+        "hr": 1.251,
+        "ci95": [
+          1.176,
+          1.331
+        ],
+        "p": 1.0568835757861272e-12,
+        "events": 11881,
+        "covariate_hr": {
+          "seats_at_birth": 0.968,
+          "dest_prior_any": 1.013,
+          "origin_feed_age": 0.984,
+          "dest_feed_age": 1.001,
+          "origin_tenure_years": 0.891
+        }
+      },
+      "cox_origin_seat_ended_piecewise": {
+        "0_2y": {
+          "hr": 1.172,
+          "ci95": [
+            1.083,
+            1.268
+          ],
+          "p": 7.721911847874977e-05,
+          "events": 5793,
+          "at_risk": 59334
+        },
+        "2_5y": {
+          "hr": 1.244,
+          "ci95": [
+            1.133,
+            1.366
+          ],
+          "p": 4.34469588821633e-06,
+          "events": 3544,
+          "at_risk": 45143
+        },
+        "5y_plus": {
+          "hr": 1.439,
+          "ci95": [
+            1.26,
+            1.643
+          ],
+          "p": 7.542919622800984e-08,
+          "events": 2544,
+          "at_risk": 26947
+        }
+      },
+      "cox_origin_seat_ended_firm_continues": {
+        "hr": 1.453,
+        "ci95": [
+          1.344,
+          1.571
+        ],
+        "p": 7.514375835453185e-21,
+        "events": 6876,
+        "ph_test_p": 0.04804284030083487
+      },
+      "cox_origin_seat_ended_firm_exit": {
+        "hr": 1.386,
+        "ci95": [
+          1.253,
+          1.533
+        ],
+        "p": 2.2465663864938668e-10,
+        "events": 5005,
+        "ph_test_p": 0.008499971728967944
+      }
+    }
+  },
+  "K7_firm_counts": {
+    "D&O universe firms (any board-member event)": 20015,
+    "firms with >=1 tenure spell": 18412,
+    "firms in >=1 edge formed 2004-2023 (pair base firms)": 13011,
+    "firms in yearly networks (any year)": 13224,
+    "panel firms (gvkey, Compustat-linked, 2005-2023)": 11948,
+    "panel firm-years": 98644
+  }
+}

@@ -269,7 +269,7 @@
    {
     "key": "clifford|press#1175483#2016-02-02",
     "status_llm": "unknown",
-    "llm_start_year": NaN,
+    "llm_start_year": null,
     "quote": "The director-nominees currently serve on our Board of Directors."
    },
    {
@@ -329,7 +329,7 @@
    {
     "key": "jack|dean#1736243#2021-06-29",
     "status_llm": "unknown",
-    "llm_start_year": NaN,
+    "llm_start_year": null,
     "quote": "Mr. David P. Luci and Mr. Jack H. Dean constitute Class II, with a term ending at the 2023 annual meeting"
    },
    {

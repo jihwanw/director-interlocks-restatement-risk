@@ -15,7 +15,7 @@ from collections import defaultdict
 import numpy as np, pandas as pd
 from linearmodels.panel import PanelOLS
 
-ap = argparse.ArgumentParser(); ap.add_argument("--suffix", default="_art"); A = ap.parse_args(); SUFFIX = A.suffix
+ap = argparse.ArgumentParser(); ap.add_argument("--suffix", default="_art"); ap.add_argument("--panel-filter", default="none", choices=["none", "feed_covered"]); ap.add_argument("--out-tag", default=""); A = ap.parse_args(); SUFFIX = A.suffix   # Module Q9 options (2026-12-31)
 T0 = time.time()
 def log(m): print(f"[{time.time()-T0:7.1f}s] {m}", flush=True)
 def norm_cik(s): return pd.Series(s).astype(str).str.replace(r"\.0$", "", regex=True).str.lstrip("0")
@@ -97,6 +97,8 @@ OUT["M1_restatement_outcomes_same_pairs"] = {ex: {"did_onset": did(cov, "pre_ons
 
 # ------------------------------------------------------------------ M2 firm-year panel: adverse opinion in t on lagged exposure
 pnl = pd.read_csv(f"data/integrated_panel_k{SUFFIX}.csv", dtype={"cik": str}); pnl["cik"] = norm_cik(pnl["cik"])
+if A.panel_filter == "feed_covered":   # Module Q9: feed-covered firm-years only
+    from feed_coverage import feed_covered; pnl = feed_covered(pnl)
 fy["year"] = fy["fy"].astype(int); pnl = pnl.merge(fy[["cik", "year", "adverse", "new_adverse"]], on=["cik", "year"], how="left")
 pp_ = pnl[pnl.adverse.notna()].copy(); pp_["adverse"] = pp_["adverse"].astype(float); pp_["new_adverse"] = pp_["new_adverse"].fillna(0).astype(float)
 ctrl = ["degree_lag", "betweenness_lag", "size", "leverage", "roa"]
@@ -138,4 +140,4 @@ def did_cont(df, pre, post, x, c1, c2):
 OUT["M3_appointments"]["share_recent_continuous_onset_cohortFE"] = did_cont(agg, "pre_onset", "post_onset", "share_recent", "director", "dst")
 OUT["M3_appointments"]["share_exposed_continuous_onset_cohortFE"] = did_cont(agg, "pre_onset", "post_onset", "share_exposed", "director", "dst")
 log("M3 appointments: " + "; ".join(f"{ex}: onset pre {OUT['M3_appointments'][ex]['pre_onset']['diff_pp']:+.2f} post {OUT['M3_appointments'][ex]['post_onset']['diff_pp']:+.2f} yfe change {OUT['M3_appointments'][ex]['did_onset_cohortFE']['diff_in_gaps_pp']:+.2f} ({OUT['M3_appointments'][ex]['did_onset_cohortFE']['se_pp']:.2f})" for ex in ("any_exposed", "any_recent", "all_recent")))
-json.dump(OUT, open(f"results_rebuild/M_icfr{SUFFIX}.json", "w"), indent=1, default=float); log(f"saved results_rebuild/M_icfr{SUFFIX}.json")
+json.dump(OUT, open(f"results_rebuild/M_icfr{SUFFIX}{A.out_tag}.json", "w"), indent=1, default=float); log(f"saved results_rebuild/M_icfr{SUFFIX}{A.out_tag}.json")

@@ -638,6 +638,16 @@
    "sentence": "other exposed pairs -2.09 (SE 0.81) adjusted, -1.67 unadjusted; carriers against unexposed -0.21 adjusted and +0.63 unadjusted",
    "holds": true,
    "evidence": ""
+  },
+  "C108_within_firm_on_feed_covered_years": {
+   "sentence": "flow 0.32 (SE 0.26), stock 0.26 (SE 0.18), inbound 0.43 (SE 0.38) on 91,903 firm-years; none distinguishable; 19,519 firm-years without a feed event and 21,809 before the first event",
+   "holds": true,
+   "evidence": ""
+  },
+  "C109_other_firm_year_estimates_on_feed_covered_years": {
+   "sentence": "no-turnover filings 0.19 (t 1.4) / 0.39 (t 2.8), with turnover 0.55 / -0.18; year effects only 0.38 (t 1.6) and 0.45 (t 1.8); 2005-2020 0.41 and 0.49; two-step 0.6 (SE 0.6), ties 0.31, direct 0.09 (SE 0.48), two-step alt 0.53 (SE 0.64); 299 of 303 ranges held",
+   "holds": true,
+   "evidence": ""
   }
  },
  "derived": {
@@ -962,7 +972,7 @@
   }
  },
  "summary": {
-  "claims": 126,
+  "claims": 128,
   "failed": 0
  }
 }
