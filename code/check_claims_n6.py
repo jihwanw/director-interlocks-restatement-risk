@@ -580,6 +580,16 @@ claim("C109_other_firm_year_estimates_on_feed_covered_years",
       and _t1["full"]["t"] > 1.96 and abs(_t1["s1"]["t"]) < 1.96 and abs(_o1["s1"]["t"]) < 1.96 and abs(_o2["s1"]["t"]) < 1.96
       and len(_Q9["expected_range_check"]["outside"]) == 4 and all(":contemporaneous_file (old timing):" in k_ for k_ in _Q9["expected_range_check"]["outside"]), "")
 
+# 2027-01-03 module Q10 (PREREG_Q10_prefiled_onsets): the pre-gap on onsets filed before the appointment (reading rule 1)
+_Q10 = json.load(open(f"{R}/Q10_prefiled_onsets{S}.json")); _e10 = _Q10["estimates"]; _b10 = _e10["exposed:pre_onset_filed_before"]; _a10 = _e10["exposed:pre_onset_filed_after"]; _r10 = _e10["exposed5y:pre_onset_filed_before"]
+claim("C110_pregap_on_onsets_filed_before_appointment", f"filed before {_b10['unadjusted']['diff_pp']:.2f} (SE {_b10['unadjusted']['se_pp']:.2f}), {_b10['formation_year_fe']['diff_pp']:.2f} (SE {_b10['formation_year_fe']['se_pp']:.2f}) with formation-year effects; recent {_r10['unadjusted']['diff_pp']:.2f} (SE {_r10['unadjusted']['se_pp']:.2f}); filed after {_a10['unadjusted']['diff_pp']:.2f} (SE {_a10['unadjusted']['se_pp']:.2f}); share {100*_Q10['share_pre_onset_pairs_with_a_filed_before_onset']:.1f}",
+      all(v["pass"] for v in _Q10["known_answers"].values()) and _Q10["reading_rule_outcome"] == 1 and _b10["unadjusted"]["t"] > 1.96 and _b10["formation_year_fe"]["t"] > 1.96 and _r10["unadjusted"]["t"] > 1.96 and abs(_a10["unadjusted"]["t"]) < 1.96, "")
+
+# 2027-01-03 module Q11 (PREREG_Q11_lifeoftie_yearfe): adjusted life-of-tie references (reading rule 2)
+_Q11 = json.load(open(f"{R}/Q11_lifeoftie_yearfe{S}.json")); _a11 = _Q11["estimates"]["all_pairs:exposed"]["formation_year_fe"]; _r11 = _Q11["estimates"]["all_pairs:exposed5y"]["formation_year_fe"]
+claim("C111_lifeoftie_references_with_formation_year_effects", f"any {_a11['diff_pp']:.2f} (SE {_a11['se_pp']:.2f}), recent {_r11['diff_pp']:.2f} (SE {_r11['se_pp']:.2f}); mature limits recent 2.18/2.55 not below {_r11['diff_pp']:.2f}; any 1.98/2.30 below {_a11['diff_pp']:.2f}",
+      all(v["pass"] for v in _Q11["known_answers"].values()) and _Q11["reading_rule_outcome"] == 2 and _r11["diff_pp"] < 2.18 and _a11["diff_pp"] > 2.30 and min(_Q11["estimates"]["formed_by_2019:exposed"]["formation_year_fe"]["diff_pp"], _Q11["estimates"]["formed_by_2019:exposed5y"]["formation_year_fe"]["diff_pp"]) > 2.55, "by-2019 adjusted references 3.88 and 2.70 above all mature limits")
+
 OUT["summary"] = {"claims": len(OUT["claims"]), "failed": len(fails)}
 os.makedirs(R, exist_ok=True); json.dump(OUT, open(f"{R}/N_claims{S}.json", "w"), indent=1)
 print(f"wrote {R}/N_claims{S}.json; {len(OUT['claims'])} claims, {len(fails)} failed")

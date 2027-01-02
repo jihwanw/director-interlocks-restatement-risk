@@ -18,7 +18,7 @@ def strip(x, drop=()):
 rows = []   # one row per printed-candidate estimate: module, sample, block, name, term, full, s1 (pp), kind
 def add(module, sample, block, name, term, f, s, kind):
     rows.append({"module": module, "sample": sample, "block": block, "name": name, "term": term, "kind": kind, "full": f, "s1": s})
-def pp_k(c): return {"coef_pp": round(100 * c["coef"], 3), "se_pp": round(100 * c["se"], 3), "t": c["t"]}
+def pp_k(c): return {"coef_pp": round(100 * c["coef"], 4), "se_pp": round(100 * c["se"], 4), "t": c["t"]}   # 4 decimals: a 3-decimal store of 0.3146 prints as 0.32
 KS = ["_art", "_full", "_le6", "_artns", "_art_name", "_art_noest"]
 KA = {}
 for sfx in KS:

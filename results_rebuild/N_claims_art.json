@@ -648,6 +648,16 @@
    "sentence": "no-turnover filings 0.19 (t 1.4) / 0.39 (t 2.8), with turnover 0.55 / -0.18; year effects only 0.38 (t 1.6) and 0.45 (t 1.8); 2005-2020 0.41 and 0.49; two-step 0.6 (SE 0.6), ties 0.31, direct 0.09 (SE 0.48), two-step alt 0.53 (SE 0.64); 299 of 303 ranges held",
    "holds": true,
    "evidence": ""
+  },
+  "C110_pregap_on_onsets_filed_before_appointment": {
+   "sentence": "filed before 2.09 (SE 0.53), 1.78 (SE 0.52) with formation-year effects; recent 1.74 (SE 0.54); filed after 0.69 (SE 0.60); share 56.1",
+   "holds": true,
+   "evidence": ""
+  },
+  "C111_lifeoftie_references_with_formation_year_effects": {
+   "sentence": "any 2.71 (SE 0.62), recent 1.84 (SE 0.59); mature limits recent 2.18/2.55 not below 1.84; any 1.98/2.30 below 2.71",
+   "holds": true,
+   "evidence": "by-2019 adjusted references 3.88 and 2.70 above all mature limits"
   }
  },
  "derived": {
@@ -972,7 +982,7 @@
   }
  },
  "summary": {
-  "claims": 128,
+  "claims": 130,
   "failed": 0
  }
 }

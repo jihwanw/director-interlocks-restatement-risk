@@ -18,10 +18,12 @@ These are the internal memoranda that the manuscript's Appendix D and its pre-re
 | Eleventh set | `PREREG_Q7_round13_contrasts_2026-12-30.md` | `Q7_round13_contrasts_art.json` | — |
 | Twelfth set | `PREREG_Q8_feed_coverage_2026-12-31.md` | `Q8_feed_coverage_art.json` | — |
 | Thirteenth set | `PREREG_Q9_feed_coverage_all_panel_2026-12-31.md` | `Q9_feed_coverage_all_art.json` (and the `_fc` files of modules K, L, M) | deviations D1–D4 and outcome in the memo |
+| Fourteenth set | `PREREG_Q10_prefiled_onsets_2027-01-03.md` | `Q10_prefiled_onsets_art.json` | outcome in the memo |
+| Fifteenth set | `PREREG_Q11_lifeoftie_yearfe_2027-01-03.md` | `Q11_lifeoftie_yearfe_art.json` | outcome and one deviation in the memo |
 
 ## Hashes recorded before the first run
 
-For eleven memos, a SHA-256 hash was recorded in the module code or result file before the first run. Deviations were later appended as `## Deviation …` sections (for Q6, an `## Outcome note`), each dated, at the end of the memo. The recorded hash is the hash of the memo text up to, but not including, the newline before its first `## Deviation` or `## Outcome` heading. It can be checked with:
+For thirteen memos, a SHA-256 hash was recorded in the module code or result file before the first run. Deviations were later appended as `## Deviation …` sections (for Q6, an `## Outcome note`), each dated, at the end of the memo. The recorded hash is the hash of the memo text up to, but not including, the newline before its first `## Deviation` or `## Outcome` heading. It can be checked with:
 
 ```
 python3 - <<'EOF'
@@ -29,7 +31,8 @@ import hashlib, re
 for f in ["PREREG_N10_estimations_2026-12-24.md", "PREREG_N10b_addendum_2026-12-24.md", "PREREG_Q1_feed_dating_2026-12-25.md",
           "PREREG_Q2_formation_date_rebuild_2026-12-25.md", "PREREG_Q3_followups_2026-12-26.md", "PREREG_Q4_flag_validation_2026-12-26.md", "PREREG_Q5_histsic_baseline_2026-12-30.md",
           "PREREG_Q6_icfr_size_2026-12-30.md", "PREREG_Q7_round13_contrasts_2026-12-30.md",
-          "PREREG_Q8_feed_coverage_2026-12-31.md", "PREREG_Q9_feed_coverage_all_panel_2026-12-31.md"]:
+          "PREREG_Q8_feed_coverage_2026-12-31.md", "PREREG_Q9_feed_coverage_all_panel_2026-12-31.md",
+          "PREREG_Q10_prefiled_onsets_2027-01-03.md", "PREREG_Q11_lifeoftie_yearfe_2027-01-03.md"]:
     s = open(f, "rb").read(); m = re.search(rb"\n## (Deviation|Outcome)", s); cut = m.start() if m else len(s)
     print(f, hashlib.sha256(s[:cut]).hexdigest()[:8])
 EOF
@@ -48,6 +51,8 @@ EOF
 | `PREREG_Q7_round13_contrasts_2026-12-30.md` | 3391ba6a | none |
 | `PREREG_Q8_feed_coverage_2026-12-31.md` | ee67bd7d | none |
 | `PREREG_Q9_feed_coverage_all_panel_2026-12-31.md` | f338984e (also committed as f1583bb before any Q9 code) | 1 (D1–D4) and an outcome section |
+| `PREREG_Q10_prefiled_onsets_2027-01-03.md` | 6566f3e2 (committed as 8c7aeeb before any Q10 code) | an outcome section |
+| `PREREG_Q11_lifeoftie_yearfe_2027-01-03.md` | 599e7073 (committed as 4ca8fb5 before any Q11 code) | an outcome section and one deviation |
 
 No hash was recorded for the N6 to N9 memos when they were written.
 

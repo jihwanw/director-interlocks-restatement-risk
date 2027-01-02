@@ -23,7 +23,7 @@ for ex, lab in (("exposed", "Any exposure"), ("exposed5y", "Recent exposure")):
 rows += [r"\multicolumn{3}{@{}l}{\emph{Panel B. Excess co-timing over the industry-matched benchmark, same minus different (SE treats the groups as independent)}} \\"]
 for car, cl in (("industry", "Industry"), ("auditor", "Auditor at the data extract")):
     for w, wl in (("twelve_months", "within twelve months"), ("same_day", "same day (exploratory)")):
-        d = T[car][w]; rows.append(f"{cl}, {wl}: same {d['same_pp']:+.2f} ({d['se_same_pp']:.2f}), different {d['different_pp']:+.2f} ({d['se_different_pp']:.2f}) & {c(d['contrast_pp'], d['se_pp_independent_approx'], d['t'])} & \\\\")
+        d = T[car][w]; rows.append(f"{cl}, {wl}: same {d['same_pp']:+.2f} ({d['se_same_pp']:.2f}), different {d['different_pp']:+.2f} ({d['se_different_pp']:.2f}) & ${d['contrast_pp']:+.2f}$ ({d['se_pp_independent_approx']:.2f}) & \\\\")   # 2027-01-03 (round 24): no stars, the SE ignores cross-group covariance
 rows += [r"\multicolumn{3}{@{}l}{\emph{Panel C. Ineffective internal control: change for directors present during the origin's misstatement minus other exposed pairs}} \\"]
 for k, kl in (("unadjusted", "Unadjusted"), ("formation_year_fe", "Formation-year effects")):
     d = I[k]; rows.append(f"{kl} ($N={d['n_pairs']:,}$; {d['n_carrier']:,} carrier, {d['n_noncarrier_exposed']:,} other exposed) & {c(d['contrast_carrier_minus_noncarrier_pp'], d['se_pp'], d['t'])} & {c(d['delta_noncarrier_exposed_pp'], d['se_noncarrier_pp'], d['delta_noncarrier_exposed_pp'] / d['se_noncarrier_pp'])} \\\\")
@@ -37,6 +37,6 @@ tex = r"""\begin{table}[htbp]\centering\def\baselinestretch{1}\footnotesize\setl
  & Contrast, pp (SE) & Reference cell, pp (SE) \\\midrule
 """ + "\n".join(rows) + r"""
 \bottomrule\end{tabular}}\par\vspace{3pt}
-\begin{minipage}{\textwidth}\footnotesize \emph{Notes.} Reference cell: Panels A and C, the gap or change in the comparison group; Panel D, the change among other appointments. Two-way (origin, destination) clustered SE except Panel B (destination-clustered group SEs). *** $|t|>2.58$, ** $|t|>1.96$, * $|t|>1.645$.\end{minipage}\end{table}
+\begin{minipage}{\textwidth}\footnotesize \emph{Notes.} Reference cell: Panels A and C, the gap or change in the comparison group; Panel D, the change among other appointments. Two-way (origin, destination) clustered SE except Panel B (destination-clustered group SEs; the contrast SE treats the groups as independent, so Panel B carries no stars). *** $|t|>2.58$, ** $|t|>1.96$, * $|t|>1.645$.\end{minipage}\end{table}
 """
 (OUT / "tab_q7_contrasts.tex").write_text(tex); print("wrote tab_q7_contrasts.tex")
