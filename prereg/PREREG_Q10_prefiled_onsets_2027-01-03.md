@@ -21,3 +21,9 @@ Any exposure, unadjusted, filed before: +0.5 to +2.0 points, SE 0.4 to 0.8. File
 1. If the filed-before gap for any exposure is positive with |t| >= 1.96, the text says that the pre-appointment gap is present on onsets already filed at the appointment, which an arriving director cannot have revealed, and Table 10A drops the revelation qualifier for those onsets.
 2. Otherwise the text reports the filed-before gap as found, with its SE, and Table 10A keeps the qualifier "revelation after arrival not excluded".
 3. Both gaps are reported in Section 4.2 and in an Online Appendix table, unadjusted and with formation-year effects, for any and recent exposure.
+
+## Outcome (written 2027-01-03 01:32 KST, after the first run, before any Q10 number is used in the paper)
+K1 and K2 pass (0 mismatches; the full gap reproduces 1.787, SE 0.718). Four of six range items hold. Two do not, and both were inspected as possible errors before reading:
+- The filed-before gap for any exposure is 2.09 points (SE 0.53), 0.09 above the range. The group means were recomputed directly (15.26 against 13.17 percent) and agree.
+- The sum check was mis-specified in this memo: the two gaps overlap in pairs with onsets of both kinds, so the full gap equals the filed-before gap plus the filed-after gap minus the gap in pairs with both (2.09 + 0.69 - 0.99 = 1.79), which holds exactly; the unadjusted sum of 2.78 is not a test of anything.
+No coding error was found. Reading rule 1 applies (t = 3.96): the pre-appointment gap is present on onsets whose restatement had been filed before the appointment. 56.1 percent of pairs with a pre-window onset have at least one such onset.

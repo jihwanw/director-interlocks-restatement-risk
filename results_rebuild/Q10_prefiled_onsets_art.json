@@ -1,0 +1,104 @@
+{
+ "generated": "2027-01-03 01:25",
+ "prereg": "prereg/PREREG_Q10_prefiled_onsets_2027-01-03.md (sha256 6566f3e2\u2026)",
+ "n_pairs": 31643,
+ "share_pre_onset_pairs_with_a_filed_before_onset": 0.5606,
+ "known_answers": {
+  "K1_rebuilt_equals_stored": {
+   "mismatches": 0,
+   "pass": true
+  },
+  "K1_union_equals_rebuilt": {
+   "mismatches": 0,
+   "pass": true
+  },
+  "K2_full_gap_reproduced": {
+   "found": [
+    1.7866,
+    0.7183
+   ],
+   "stored": [
+    1.787,
+    0.718
+   ],
+   "pass": true
+  }
+ },
+ "estimates": {
+  "exposed:pre_onset_filed_before": {
+   "unadjusted": {
+    "exposed_rate": 0.1526,
+    "clean_rate": 0.1317,
+    "diff_pp": 2.0897,
+    "se_pp": 0.5279,
+    "t": 3.96,
+    "n_rows": 31643
+   },
+   "formation_year_fe": {
+    "diff_pp": 1.7835,
+    "se_pp": 0.5214,
+    "t": 3.42
+   }
+  },
+  "exposed:pre_onset_filed_after": {
+   "unadjusted": {
+    "exposed_rate": 0.1546,
+    "clean_rate": 0.1477,
+    "diff_pp": 0.6908,
+    "se_pp": 0.6045,
+    "t": 1.14,
+    "n_rows": 31643
+   },
+   "formation_year_fe": {
+    "diff_pp": 0.9422,
+    "se_pp": 0.5796,
+    "t": 1.63
+   }
+  },
+  "exposed5y:pre_onset_filed_before": {
+   "unadjusted": {
+    "exposed_rate": 0.1568,
+    "clean_rate": 0.1394,
+    "diff_pp": 1.7439,
+    "se_pp": 0.535,
+    "t": 3.26,
+    "n_rows": 31643
+   },
+   "formation_year_fe": {
+    "diff_pp": 1.5119,
+    "se_pp": 0.5169,
+    "t": 2.93
+   }
+  },
+  "exposed5y:pre_onset_filed_after": {
+   "unadjusted": {
+    "exposed_rate": 0.1591,
+    "clean_rate": 0.1482,
+    "diff_pp": 1.0889,
+    "se_pp": 0.52,
+    "t": 2.09,
+    "n_rows": 31643
+   },
+   "formation_year_fe": {
+    "diff_pp": 0.1825,
+    "se_pp": 0.5367,
+    "t": 0.34
+   }
+  }
+ },
+ "sum_of_two_gaps_pp": 2.7805,
+ "preregistration_check": {
+  "items": {
+   "exposed:pre_onset_filed_before_in_[0.5,2.0]": false,
+   "exposed:pre_onset_filed_before_se_in_[0.4,0.8]": true,
+   "exposed:pre_onset_filed_after_in_[-0.5,1.5]": true,
+   "exposed:pre_onset_filed_after_se_in_[0.3,0.7]": true,
+   "exposed5y:pre_onset_filed_before_in_[0.2,2.0]": true,
+   "sum_within_0.5_of_1.787": false
+  },
+  "passed": 4,
+  "total": 6
+ },
+ "bug_boundary_flags": [],
+ "reading_rule_outcome": 1
+}
