@@ -1,0 +1,103 @@
+{
+ "generated": "2027-01-03 02:05",
+ "prereg": "prereg/PREREG_Q11_lifeoftie_yearfe_2027-01-03.md (sha256 599e7073\u2026)",
+ "n_pairs": 33735,
+ "known_answers": {
+  "K1_exposed": {
+   "found": [
+    1.9177,
+    0.6546
+   ],
+   "stored": [
+    1.918,
+    0.655
+   ],
+   "pass": true
+  },
+  "K1_exposed5y": {
+   "found": [
+    5.6406,
+    0.6269
+   ],
+   "stored": [
+    5.641,
+    0.627
+   ],
+   "pass": true
+  }
+ },
+ "estimates": {
+  "all_pairs:exposed": {
+   "unadjusted": {
+    "exposed_rate": 0.2159,
+    "clean_rate": 0.1967,
+    "diff_pp": 1.9177,
+    "se_pp": 0.6546,
+    "t": 2.93,
+    "n_rows": 33735
+   },
+   "formation_year_fe": {
+    "diff_pp": 2.7125,
+    "se_pp": 0.6217,
+    "t": 4.36
+   }
+  },
+  "all_pairs:exposed5y": {
+   "unadjusted": {
+    "exposed_rate": 0.245,
+    "clean_rate": 0.1886,
+    "diff_pp": 5.6406,
+    "se_pp": 0.6269,
+    "t": 9.0,
+    "n_rows": 33735
+   },
+   "formation_year_fe": {
+    "diff_pp": 1.8374,
+    "se_pp": 0.5938,
+    "t": 3.09
+   }
+  },
+  "formed_by_2019:exposed": {
+   "unadjusted": {
+    "exposed_rate": 0.263,
+    "clean_rate": 0.239,
+    "diff_pp": 2.3983,
+    "se_pp": 0.8173,
+    "t": 2.93,
+    "n_rows": 24626
+   },
+   "formation_year_fe": {
+    "diff_pp": 3.8837,
+    "se_pp": 0.8034,
+    "t": 4.83
+   }
+  },
+  "formed_by_2019:exposed5y": {
+   "unadjusted": {
+    "exposed_rate": 0.2796,
+    "clean_rate": 0.2377,
+    "diff_pp": 4.1875,
+    "se_pp": 0.7369,
+    "t": 5.68,
+    "n_rows": 24626
+   },
+   "formation_year_fe": {
+    "diff_pp": 2.7022,
+    "se_pp": 0.7406,
+    "t": 3.65
+   }
+  }
+ },
+ "preregistration_check": {
+  "items": {
+   "any_fe_in_[0.5,2.5]": false,
+   "any_fe_se_in_[0.5,1.0]": true,
+   "recent_fe_in_[1.5,5.5]": true,
+   "recent_fe_se_in_[0.6,1.2]": false
+  },
+  "passed": 2,
+  "total": 4
+ },
+ "bug_boundary_flags": [],
+ "reading_rule_outcome": 2
+}
